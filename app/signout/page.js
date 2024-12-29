@@ -1,10 +1,11 @@
+'use client';
+
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useUser } from "@/context/UserContext";
-
+import { redirect as navigate } from "next/navigation";
 const LogoutPage = () => {
     const { signOut } = useUser();
-    const navigate = useNavigate();
 
     useEffect(() => {
         const handleLogout = async () => {

@@ -2,18 +2,13 @@ import React, { useEffect, useState } from "react";
 import Game from "@/components/Game";
 import { fetchNasdaqSymbols, fetchPopularNasdaqSymbols } from "@/services/api";
 import { useHighscore } from "@/context/HighscoreContex";
-import {
-    useParams,
-    Link,
-    useSearchParams,
-} from "react-router-dom";
-import { useRouter } from 'next/router';
-import { Helmet } from 'react-helmet-async';
+
 import Loader from "@/components/Loader";
-export default function NasdaqPriceGame({ variantParam }) {
+import Link from "next/link";
+export default function NasdaqPriceGame({ variantParam, searchParams }) {
     console.info("NasdaqPriceGame Component Rendered");
-    const router = useRouter();
-    const searchParams = new URLSearchParams(router.asPath.split('?')[1]);
+    // console.log(router);
+    // const searchParams = new URLSearchParams(router.asPath.split('?')[1]);
     const [symbols, setSymbols] = useState(null);
     const { highscores, updateHighscore } = useHighscore();
     const [variant, setVariant] = useState(variantParam);
@@ -60,10 +55,7 @@ export default function NasdaqPriceGame({ variantParam }) {
     const generateRestartKey = () => `${Date.now()}-${Math.random()}`;
     return (
         <>
-            <Helmet>
-                <title>NASDAQ Stock-Price | Battle Compare</title>
-                <meta name="description" content="Play fun and engaging NASDAQ stock price comparison games, test your knowledge, and challenge others!" />
-            </Helmet>
+
             {!variant && (
                 <div className="flex flex-col gap-4 items-center justify-center min-h-screen">
                     <div className="text-3xl font-bold text-gray-700">
@@ -76,10 +68,9 @@ export default function NasdaqPriceGame({ variantParam }) {
                     <div className="flex justify-center items-center gap-6">
                         <div>
                             <Link
-                                to={`/game/nasdaq-price/easy?again=${generateRestartKey()}`}
+                                href={`/game/nasdaq-price/easy?again=${generateRestartKey()}`}
                             >
                                 <button
-                                    // onClick={() => navigate("/game/nasdaq-price/easy?restartKey=" + generateRestartKey())}
                                     className="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded mr-4"
                                 >
                                     Take it Easy
@@ -91,11 +82,10 @@ export default function NasdaqPriceGame({ variantParam }) {
                         </div>
                         <div>
                             <Link
-                                to={`/game/nasdaq-price/difficult?again=${generateRestartKey()}`}
+                                href={`/game/nasdaq-price/difficult?again=${generateRestartKey()}`}
                             >
                                 <button
                                     className="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded"
-                                // onClick={() => navigate("/game/nasdaq-price/difficult?restartKey=" + generateRestartKey())}
                                 >
                                     Start Difficult Game
                                 </button>
@@ -103,17 +93,17 @@ export default function NasdaqPriceGame({ variantParam }) {
                             <p className=" text-black text-lg font-bold">
                                 High Score : {highscores.nasdaqStocks.difficult}
                             </p>
-                        </div>{" "}
+                        </div>
                     </div>
-                    <Link to="/" className="mt-4">
+                    <Link href="/" className="mt-4">
                         <button className="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded">
                             Try Another Game
                         </button>
-                    </Link>                                    </div>
+                    </Link>
+                </div>
             )}
             {variant && !symbols && <Loader />}
             {variant && symbols && (
-                // <Header />
                 <Game stockSymbols={symbols} stopGame={stopGame} variant={variant} />
             )}
         </>

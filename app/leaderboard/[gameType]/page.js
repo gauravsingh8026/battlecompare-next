@@ -1,10 +1,11 @@
+'use client';
+
 import React, { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
 import { collection, query, orderBy, getDocs } from "firebase/firestore";
 import { db } from "@/services/firebase";
 import { gameVarinats } from "@/services/gameVariants";
-const LeaderboardPage = () => {
-    const { gameType } = useParams(); // Fetch the gameType from the URL
+const LeaderboardPage = ({ params }) => {
+    const { gameType } = React.use(params); // Fetch the gameType from the URL
     const [activeTab, setActiveTab] = useState(0);
     const [leaderboardData, setLeaderboardData] = useState([]);
     const [loading, setLoading] = useState(true);

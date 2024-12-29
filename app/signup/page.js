@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useEffect, useState } from "react";
 import { auth } from "@/services/firebase";
 import {
@@ -7,9 +9,9 @@ import {
     GoogleAuthProvider,
 } from "firebase/auth";
 import { useUser } from '@/context/UserContext';
-import { Link, useNavigate } from "react-router-dom";
+import { redirect as navigate } from "next/navigation";
+import Link from "next/link";
 const SignupPage = () => {
-    const navigate = useNavigate();
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -96,7 +98,7 @@ const SignupPage = () => {
                     >
                         Sign Up
                     </button>
-                    <Link to="/login">Already have an account? Login</Link>
+                    <Link href="/login">Already have an account? Login</Link>
                 </form>
 
                 <button
