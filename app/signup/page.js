@@ -1,0 +1,115 @@
+import React, { useEffect, useState } from "react";
+import { auth } from "@/services/firebase";
+import {
+    createUserWithEmailAndPassword,
+
+    signInWithPopup,
+    GoogleAuthProvider,
+} from "firebase/auth";
+import { useUser } from '@/context/UserContext';
+import { Link, useNavigate } from "react-router-dom";
+const SignupPage = () => {
+    const navigate = useNavigate();
+
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [error, setError] = useState("");
+    const { user, signOut } = useUser();
+
+    useEffect(() => {
+        if (user) {
+
+            signOut();
+        }
+    }, [])
+
+    const handleAuth = async () => {
+        try {
+
+            await createUserWithEmailAndPassword(auth, email, password);
+            console.log("User signed up");
+
+            // setError("");
+            // window.location = "/";
+            navigate("/"); // Navigate without reloading the app.
+        } catch (err) {
+            setError(err.message);
+        }
+    };
+
+
+
+    const handleGoogleSignIn = async () => {
+        const provider = new GoogleAuthProvider();
+        try {
+            await signInWithPopup(auth, provider);
+            console.log("User signed in with Google");
+            // window.location = "/";
+            navigate("/"); // Navigate without reloading the app.
+
+        } catch (err) {
+            setError(err.message);
+        }
+    };
+
+    return (
+        <div className="">
+            <div className="max-w-md mx-auto p-6 bg-white shadow-lg rounded-lg mb-4">
+                <h2 className="text-2xl font-bold text-center mb-6">
+                    Sign Up
+                </h2>
+                {error && <p className="text-red-500 text-sm mb-4">{error}</p>}
+                <form
+                    onSubmit={(e) => {
+                        e.preventDefault();
+                        handleAuth();
+                    }}
+                    className="space-y-4"
+                >
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">
+                            Email
+                        </label>
+                        <input
+                            type="email"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            required
+                            className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+                    </div>
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">
+                            Password
+                        </label>
+                        <input
+                            type="password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            required
+                            className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+                    </div>
+                    <button
+                        type="submit"
+                        className="w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600"
+                    >
+                        Sign Up
+                    </button>
+                    <Link to="/login">Already have an account? Login</Link>
+                </form>
+
+                <button
+                    onClick={handleGoogleSignIn}
+                    className="w-full mt-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600"
+                >
+                    Sign in with Google
+                </button>
+
+            </div>
+
+        </div>
+    );
+};
+
+export default SignupPage;

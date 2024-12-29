@@ -1,0 +1,58 @@
+import axios from "axios";
+
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000"; // Replace with your backend URL
+
+export const fetchStockData = async (symbol) => {
+  try {
+    const response = await axios.get(`${API_BASE_URL}/game-data`, {
+      params: { symbol },
+    });
+    console.log(response);
+    return response.data;
+  } catch (error) {
+    console.error("Error fetching stock data:", error);
+    throw error;
+  }
+};
+export const fetchNasdaqSymbols = async () => {
+  try {
+    const response = await axios.get(`${API_BASE_URL}/nasdaq-symbols`);
+    return response.data;
+  } catch (error) {
+    console.error("Error fetching symbols:", error);
+    throw error;
+  }
+};
+export const fetchPopularNasdaqSymbols = async () => {
+  try {
+    const response = await axios.get(`${API_BASE_URL}/popular-nasdaq`);
+    return response.data;
+  } catch (error) {
+    console.error("Error fetching symbols:", error);
+    throw error;
+  }
+};
+
+export const wakeupRender = async () => {
+  try {
+    const response = await axios.get(`${API_BASE_URL}/`);
+    return response.status;
+  } catch (error) {
+    console.error("Error fetching symbols:", error);
+    throw error;
+  }
+};
+
+export const stockSymbols = [
+  "AAPL", // Apple Inc.
+  "MSFT", // Microsoft Corporation
+  "GOOGL", // Alphabet Inc. (Google)
+  "AMZN", // Amazon.com, Inc.
+  "TSLA", // Tesla, Inc.
+  "META", // Meta Platforms, Inc. (Facebook)
+  "NFLX", // Netflix, Inc.
+  "NVDA", // NVIDIA Corporation
+  "BABA", // Alibaba Group Holding Limited
+  "ORCL", // Oracle Corporation
+];
