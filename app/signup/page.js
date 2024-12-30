@@ -1,14 +1,14 @@
 'use client';
 
 import React, { useEffect, useState } from "react";
-import { auth } from "@/services/firebase";
+import { auth } from "@/app/services/firebase";
 import {
     createUserWithEmailAndPassword,
 
     signInWithPopup,
     GoogleAuthProvider,
 } from "firebase/auth";
-import { useUser } from '@/context/UserContext';
+import { useUser } from '@/app/context/UserContext';
 import { redirect as navigate } from "next/navigation";
 import Link from "next/link";
 const SignupPage = () => {

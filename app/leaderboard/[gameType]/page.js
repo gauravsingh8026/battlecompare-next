@@ -2,8 +2,8 @@
 
 import React, { useState, useEffect } from "react";
 import { collection, query, orderBy, getDocs } from "firebase/firestore";
-import { db } from "@/services/firebase";
-import { gameVarinats } from "@/services/gameVariants";
+import { db } from "@/app/services/firebase";
+import { gameVarinats } from "@/app/services/gameVariants";
 const LeaderboardPage = ({ params }) => {
     const { gameType } = React.use(params); // Fetch the gameType from the URL
     const [activeTab, setActiveTab] = useState(0);

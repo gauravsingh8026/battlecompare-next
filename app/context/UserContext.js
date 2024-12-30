@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "../services/firebase";
-import Loader from "../components/Loader";
+import Loader from "../ui/Loader";
 const UserContext = createContext();
 
 export const useUser = () => useContext(UserContext);
@@ -31,7 +31,7 @@ export const UserProvider = ({ children }) => {
     auth.signOut();
   };
 
-  
+
   return (
     <UserContext.Provider value={{ user, setUser, loggedIn, signOut }}>
       {children}

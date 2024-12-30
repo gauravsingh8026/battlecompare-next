@@ -1,10 +1,10 @@
 'use client';
 
 import Link from "next/link";
-import { useHighscore } from '@/context/HighscoreContex';
+import { useHighscore } from '@/app/context/HighscoreContex';
 // import { Helmet } from 'react-helmet-async';
-import { useUser } from '@/context/UserContext';
-import { gameVarinats } from '@/services/gameVariants';
+import { useUser } from '@/app/context/UserContext';
+import { gameVarinats } from '@/app/services/gameVariants';
 
 const GameSelectionPage = () => {
     const { user, loggedIn } = useUser();

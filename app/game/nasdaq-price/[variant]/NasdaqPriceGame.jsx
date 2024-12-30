@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
-import Game from "@/components/Game";
-import { fetchNasdaqSymbols, fetchPopularNasdaqSymbols } from "@/services/api";
-import { useHighscore } from "@/context/HighscoreContex";
+import Game from "./Game";
+import { fetchNasdaqSymbols, fetchPopularNasdaqSymbols } from "@/app/services/api";
+import { useHighscore } from "@/app/context/HighscoreContex";
 
-import Loader from "@/components/Loader";
+import Loader from "@/app/ui/Loader";
 import Link from "next/link";
 export default function NasdaqPriceGame({ variantParam, searchParams }) {
     console.info("NasdaqPriceGame Component Rendered");

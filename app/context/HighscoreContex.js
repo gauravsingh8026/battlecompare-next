@@ -60,9 +60,9 @@ export const HighscoreProvider = ({ children }) => {
         await setDoc(userDocRef, { scores: newScores }, { merge: true });
 
         try {
-          
+
           const docRef = doc(db, "leaderboards", game, variant, user.uid);
-  
+
           await setDoc(docRef, {
             userId: user.uid,
             userName: user.displayName,
@@ -70,7 +70,7 @@ export const HighscoreProvider = ({ children }) => {
             timestamp: Date.now()
           }, { merge: true }); // Use merge to prevent overwriting other fields.
         }
-        catch(e) {
+        catch (e) {
           console.error("Error adding document: ", e);
         }
       } else {

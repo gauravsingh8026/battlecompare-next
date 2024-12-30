@@ -1,6 +1,6 @@
 'use client';
 
-import NasdaqPriceGame from '@/components/NasdaqPriceGame';
+import NasdaqPriceGame from './NasdaqPriceGame';
 import React from 'react';
 import { useRouter } from 'next/navigation';
 import { useSearchParams } from "next/navigation";

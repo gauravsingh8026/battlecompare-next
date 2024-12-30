@@ -1,9 +1,9 @@
 // Game Component Progress
 import React, { useState, useEffect, useCallback } from "react";
-import { fetchStockData } from "../services/api";
+import { fetchStockData } from "../../../services/api";
 import Card from "./Card";
-import { useHighscore } from "../context/HighscoreContex";
-import Loader from "./Loader";
+import { useHighscore } from "../../../context/HighscoreContex";
+import Loader from "../../../ui/Loader";
 
 const Game = ({ stockSymbols, stopGame, variant }) => {
     console.info("Game Component Rendered");
@@ -23,6 +23,7 @@ const Game = ({ stockSymbols, stopGame, variant }) => {
             return;
         }
         try {
+            // setNextCompany(null);
             const response = await fetchStockData(stockSymbols[nextCounter]);
             setTimeout(function () {
                 setShowNextCompanyPrice(false);

@@ -1,12 +1,26 @@
+import Loader from "@/app/loader";
+import Image from "next/image";
+import { Suspense } from "react";
+
 export default function Card({ company, known, handleHigherClick, handleLowerClick }) {
-    return <div className={`relative bg-gradient-to-b ${known ? 'from-blue-300 to-blue-600' : 'from-fuchsia-300 to-fuchsia-600'}  p-4 rounded shadow-md w-full text-center flex flex-col items-center justify-center`} >
+    return <Suspense fallback={<div className="animate-spin h-8 w-8 border-4 border-blue-500 border-t-transparent rounded-full"></div>}><div className={`relative bg-gradient-to-b ${known ? 'from-blue-300 to-blue-600' : 'from-fuchsia-300 to-fuchsia-600'}  p-4 rounded shadow-md w-full text-center flex flex-col items-center justify-center`} >
         {/* Centered Logo */}
         <div className="absolute top-[10px] left-1/2 transform -translate-x-1/2">
-            <img
+
+            <Image
+                src={company.image}
+                alt="Logo"
+                width={100}
+                height={100}
+                className="w-20 h-20 sm:w-32 sm:h-32"
+
+            />
+
+            {/* <img
                 src={company.image}
                 alt="Logo"
                 className="w-20 h-20 sm:w-32 sm:h-32"
-            />
+            /> */}
         </div>
 
         {/* Content */}
@@ -32,5 +46,5 @@ export default function Card({ company, known, handleHigherClick, handleLowerCli
                 Lower
             </button>
         </div>}
-    </div>
+    </div>  </Suspense >
 }
