@@ -1,16 +1,24 @@
+'use client';
+
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "../services/firebase";
 import Loader from "../ui/Loader";
 const UserContext = createContext();
 
-export const useUser = () => useContext(UserContext);
-
+// export const useUser = () => useContext(UserContext);
+export const useUser = () => {
+  const context = useContext(UserContext)
+  if (context === undefined) {
+    throw new Error('useAuth must be used within an AuthProvider')
+  }
+  return context
+}
 export const UserProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loggedIn, setLoggedIn] = useState(null);
   useEffect(() => {
-    onAuthStateChanged(auth, (user) => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
       if (user) {
         setLoggedIn(true);
         const { displayName, email, photoURL, uid } = user;
@@ -20,6 +28,7 @@ export const UserProvider = ({ children }) => {
         setUser({ displayName: "Guest" });
       }
     });
+    return () => unsubscribe()
   }, []);
   if (loggedIn === null) {
     return <Loader />;
