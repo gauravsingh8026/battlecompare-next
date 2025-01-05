@@ -2,15 +2,21 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Default (Light Theme) */
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --primary: #4CAF50;
+  --secondary: #2C3E50;
 }
 
+/* Dark Theme */
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+    --primary: #76C7C0;
+    --secondary: #34495E;
   }
 }
 

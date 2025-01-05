@@ -2,8 +2,11 @@
 
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import "@/app/styles/theme.css";
 import { UserProvider } from "@/app/context/UserContext";
 import { HighscoreProvider } from "@/app/context/HighscoreContex";
+import { ThemeProvider } from "./context/ThemeContext";
+import Header from "./ui/Header";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,7 +30,12 @@ export default function RootLayout({ children }) {
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <UserProvider>
-          <HighscoreProvider>{children}</HighscoreProvider>
+          <HighscoreProvider>
+            <ThemeProvider>
+              <Header />
+              <main className="h-mainheight theme-bg">{children}</main>
+            </ThemeProvider>
+          </HighscoreProvider>
         </UserProvider>
       </body>
     </html>

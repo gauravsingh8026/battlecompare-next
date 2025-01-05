@@ -9,10 +9,10 @@ import {
     GoogleAuthProvider,
 } from "firebase/auth";
 import { useUser } from '@/app/context/UserContext';
-import { redirect as navigate } from "next/navigation";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 const SignupPage = () => {
-
+    const navigate = useRouter(); // Initialize useRouter
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
@@ -33,7 +33,7 @@ const SignupPage = () => {
 
             // setError("");
             // window.location = "/";
-            navigate("/"); // Navigate without reloading the app.
+            navigate.replace("/"); // Navigate without reloading the app.
         } catch (err) {
             setError(err.message);
         }

@@ -12,7 +12,7 @@ const firebaseConfig = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
   measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENTID,
 };
-
+console.log(firebaseConfig);
 // const app = initializeApp(firebaseConfig);
 // export const db = getFirestore(app);
 // export const analytics = getAnalytics(app);

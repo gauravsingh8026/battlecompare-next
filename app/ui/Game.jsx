@@ -1,9 +1,9 @@
 // Game Component Progress
 import React, { useState, useEffect, useCallback } from "react";
-import { fetchStockData } from "../../../services/api";
-import Card from "./Card";
-import { useHighscore } from "../../../context/HighscoreContex";
-import Loader from "../../../ui/Loader";
+import { fetchStockData } from "@/app/services/api";
+import Card from "@/app/ui/Card";
+import { useHighscore } from "@/app/context/HighscoreContex";
+import Loader from "@/app/ui/Loader";
 
 const Game = ({ stockSymbols, stopGame, variant }) => {
     console.info("Game Component Rendered");
@@ -93,10 +93,8 @@ const Game = ({ stockSymbols, stopGame, variant }) => {
 
     return (
         <>
-            <div className="h-screen flex flex-col">
-                <div className="hidden sm:flex flex-none p-4 bg-white shadow-md">
-                    <h4 className="text-lg sm:text-xl font-semibold">NASDAQ Stock Price Guess - {variant}</h4>
-                </div>
+            <div className=" flex flex-col h-full">
+               
                 {/* Game Content */}
                 <div className="flex-grow grid grid-cols-1 sm:grid-cols-2 bg-gray-100">
                     {currentCompany && (

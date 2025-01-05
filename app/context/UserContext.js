@@ -2,8 +2,8 @@
 
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "../services/firebase";
-import Loader from "../ui/Loader";
+import { auth } from "@/app/services/firebase";
+import Loader from "@/app/ui/Loader";
 const UserContext = createContext();
 
 // export const useUser = () => useContext(UserContext);

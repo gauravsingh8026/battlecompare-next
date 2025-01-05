@@ -3,8 +3,8 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 import Cookies from "js-cookie";
 import { doc, getDoc, setDoc } from "firebase/firestore";
-import { db } from "../services/firebase"; // Import Firebase Firestore
-import { useUser } from "./UserContext";
+import { db } from "@/app/services/firebase"; // Import Firebase Firestore
+import { useUser } from "@/app/context/UserContext";
 
 // Define your game and variant structure
 const initialScores = {

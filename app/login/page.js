@@ -9,10 +9,10 @@ import {
     GoogleAuthProvider,
 } from "firebase/auth";
 import { useUser } from '@/app/context/UserContext';
-import { redirect as navigate } from "next/navigation";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
-
 const LoginPage = () => {
+    const router = useRouter(); // Initialize useRouter
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
@@ -29,10 +29,7 @@ const LoginPage = () => {
 
             await signInWithEmailAndPassword(auth, email, password);
             console.log("User logged in");
-
-            // setError("");
-            // window.location = "/";
-            navigate("/"); // Navigate without reloading the app.
+            router.push("/"); // Navigate without reloading the app.
         } catch (err) {
             setError(err.message);
         }

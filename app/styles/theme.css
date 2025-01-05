@@ -1,0 +1,34 @@
+/* Global Theme Classes */
+.theme-bg {
+  @apply bg-[var(--background)] text-[var(--foreground)];
+}
+
+.theme-heading {
+  @apply text-2xl font-bold text-[var(--foreground)];
+}
+
+.theme-paragraph {
+  @apply text-lg text-[var(--foreground)] opacity-80;
+}
+
+/* Common Buttons */
+.theme-btn {
+  @apply px-6 py-2 rounded-lg font-semibold transition-all;
+}
+
+.theme-btn-primary {
+  @apply theme-btn bg-[var(--primary)] text-white hover:bg-opacity-80;
+}
+
+.theme-btn-secondary {
+  @apply theme-btn bg-[var(--secondary)] text-white hover:bg-opacity-80;
+}
+
+/* Special Gameplay Buttons */
+.btn-higher {
+  @apply theme-btn text-white bg-green-500 hover:bg-green-600;
+}
+
+.btn-lower {
+  @apply theme-btn text-white bg-red-500 hover:bg-red-600;
+}

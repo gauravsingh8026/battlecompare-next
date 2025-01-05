@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import Game from "./Game";
+import Game from "@/app/ui/Game";
 import { fetchNasdaqSymbols, fetchPopularNasdaqSymbols } from "@/app/services/api";
 import { useHighscore } from "@/app/context/HighscoreContex";
 
@@ -57,7 +57,7 @@ export default function NasdaqPriceGame({ variantParam, searchParams }) {
         <>
 
             {!variant && (
-                <div className="flex flex-col gap-4 items-center justify-center min-h-screen">
+                <div className="flex flex-col gap-4 items-center justify-center ">
                     <div className="text-3xl font-bold text-gray-700">
                         Score - {currentScore}
                     </div>
