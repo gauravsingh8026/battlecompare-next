@@ -58,9 +58,9 @@ const LoginPage = () => {
     };
 
     return (
-        <div className="">
-            <div className="max-w-md mx-auto p-6 bg-white shadow-lg rounded-lg mb-4">
-                <h2 className="text-2xl font-bold text-center mb-6">
+        <div className="pt-4">
+            <div className="max-w-md mx-auto p-6 theme-bg shadow-lg rounded-lg mb-2">
+                <h2 className="text-2xl font-bold text-center mb-6 theme-heading">
                     Login
                 </h2>
                 {error && <p className="text-red-500 text-sm mb-4">{error}</p>}
@@ -72,7 +72,7 @@ const LoginPage = () => {
                     className="space-y-4"
                 >
                     <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">
+                        <label className="block text-sm font-medium  mb-1">
                             Email
                         </label>
                         <input
@@ -84,7 +84,7 @@ const LoginPage = () => {
                         />
                     </div>
                     <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">
+                        <label className="block text-sm font-medium  mb-1">
                             Password
                         </label>
                         <input
@@ -97,20 +97,22 @@ const LoginPage = () => {
                     </div>
                     <button
                         type="submit"
-                        className="w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600"
+                        className="w-full text-white py-2 rounded-lg theme-btn-primary"
                     >
                         Log In
                     </button>
-                    <Link href="/signup">Don't have an account? Sign Up</Link>
+                    <div>
+                        <Link href="/signup" className="theme-link">Don't have an account? Sign Up</Link>
+                    </div>
                 </form>
 
                 <button
                     onClick={handleGoogleSignIn}
-                    className="w-full mt-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600"
+                    className="w-full mt-4 py-2 text-white rounded-lg theme-btn-secondary"
                 >
                     Sign in with Google
                 </button>
-                <p className="mt-4 text-center text-sm text-blue-500">
+                <p className="mt-4 text-center text-sm theme-link-secondary">
                     <a
                         href="#"
                         onClick={(e) => {
@@ -125,7 +127,7 @@ const LoginPage = () => {
 
             </div>
             <div className="max-w-md mx-auto text-center">
-                <Link href={"/"} className=""><span className="text-sm text-center text-gray-500 font-semibold">Continue as Guest</span></Link>
+                <Link href={"/"} className=""><span className="text-sm text-center theme-link-secondary font-semibold">Continue as Guest</span></Link>
             </div>
         </div>
     );

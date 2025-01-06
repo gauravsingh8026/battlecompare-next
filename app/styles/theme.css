@@ -1,14 +1,18 @@
 /* Global Theme Classes */
 .theme-bg {
-  @apply bg-[var(--background)] text-[var(--foreground)];
+  @apply bg-[var(--primary-content)] text-[var(--primary-text)];
 }
 
 .theme-heading {
-  @apply text-2xl font-bold text-[var(--foreground)];
+  @apply text-2xl font-bold text-[var(--primary-text)];
 }
 
 .theme-paragraph {
-  @apply text-lg text-[var(--foreground)] opacity-80;
+  @apply text-lg text-[var(--primary-text)] opacity-80;
+}
+
+.theme-secondary-bg {
+  @apply bg-[var(--secondary-content)] text-[var(--secondary-text)];
 }
 
 /* Common Buttons */
@@ -17,11 +21,18 @@
 }
 
 .theme-btn-primary {
-  @apply theme-btn bg-[var(--primary)] text-white hover:bg-opacity-80;
+  @apply theme-btn bg-[var(--primary)] text-[var(--on-primary)] hover:bg-opacity-80;
 }
 
 .theme-btn-secondary {
-  @apply theme-btn bg-[var(--secondary)] text-white hover:bg-opacity-80;
+  @apply theme-btn bg-[var(--secondary)] text-[var(--on-secondary)] hover:bg-opacity-80;
+}
+
+.theme-link {
+  @apply text-[var(--primary-text)] hover:underline;
+}
+.theme-link-secondary {
+  @apply text-[var(--secondary-text)] hover:underline;
 }
 
 /* Special Gameplay Buttons */

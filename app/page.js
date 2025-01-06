@@ -28,7 +28,7 @@ const GameSelectionPage = () => {
                     className="flex flex-col items-center"
                   >
                     <Link href={`/game/${game.path}/${variant}`}>
-                      <button className="px-4 py-2 rounded mb-2 w-full capitalize theme-btn-secondary">
+                      <button className="px-4 py-2 rounded mb-2 w-full capitalize theme-btn-primary">
                         {variant}
                       </button>
                     </Link>
@@ -40,7 +40,7 @@ const GameSelectionPage = () => {
 
               <div className="flex flex-col items-center">
                 <Link href={"/leaderboard/nasdaq-price"}>
-                  <button className="px-4 py-2 rounded mb-2 w-full theme-btn-primary">
+                  <button className="px-4 py-2 rounded mb-2 w-full theme-btn-secondary">
                     Leaderboard
                   </button>
                 </Link>
@@ -50,7 +50,7 @@ const GameSelectionPage = () => {
           </div>
         ))}
 
-        <p className="text-sm text-gray-500">Indian version coming soon!</p>
+        <p className="text-sm theme-secondary">Indian version coming soon!</p>
       </div>
     </>
   );

@@ -47,7 +47,7 @@ const LeaderboardPage = ({ params }) => {
     };
 
     return (
-        <div className="w-full p-6">
+        <div className="w-full p-6 theme-bg rounded-lg shadow-lg">
             <h1 className="text-2xl font-bold mb-6">
                 {`Leaderboard for ${game.name}`}
             </h1>

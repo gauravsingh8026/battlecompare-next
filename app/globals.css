@@ -4,20 +4,70 @@
 
 /* Default (Light Theme) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-  --primary: #4CAF50;
-  --secondary: #2C3E50;
+  --background: #ECEFF1;
+  --primary-content: #FFFFFF;
+  --secondary-content: #E0F2F1;
+
+  --foreground: #212121;
+  --primary-text: #212121;
+  --secondary-text: #333333;
+
+  --primary: #673AB7;
+  --secondary: #009688;
+
+  --on-primary: #ffffff;
+  --on-secondary: #ffffff;
+
+
 }
 
 /* Dark Theme */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
+    --background: #111827;
+    --primary-content: #1f2937;
+    --secondary-content: #1f2937;
     --foreground: #ededed;
-    --primary: #76C7C0;
-    --secondary: #34495E;
+    --primary: #34495E;
+    --secondary: #76C7C0;
+    --primary-text: #ffffff;
+    --secondary-text: #76C7C0;
+    --on-primary: #ffffff;
+    --on-secondary: #1f2937;
   }
+}
+
+/* Red & Gold */
+[data-theme="red-gold"] {
+  --background: #FAF3E0;
+  --primary-content: #FFFFFF;
+  --secondary-content: #FFF5CC;
+
+  --foreground: #2D2D2D;
+  --primary-text: #2D2D2D;
+  --secondary-text: #444444;
+
+  --primary: #D32F2F;
+  --secondary: #FFD700;
+
+  --on-primary: #ffffff;
+  --on-secondary: #222222;
+}
+
+[data-theme="dark-2"]{
+  --background: #171717;
+    --primary-content: #222222;
+    --secondary-content: #2A2A2A;
+
+    --foreground: #E0E0E0;
+    --primary-text: #E0E0E0;
+    --secondary-text: #BDBDBD;
+
+    --primary: #90CAF9;
+    --secondary: #B39DDB;
+
+    --on-primary: #000000;
+    --on-secondary: #ffffff;
 }
 
 body {

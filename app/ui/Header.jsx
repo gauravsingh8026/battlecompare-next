@@ -13,7 +13,7 @@ export default function Header() {
     const gameType = pathname.startsWith("/game/") ? pathname.split("/")[2] : null;
 
     return (
-        <header className="theme-bg p-4 flex justify-between items-center shadow-md">
+        <header className=" p-4 flex justify-between items-center shadow-md">
             <div className="flex gap-4 items-center">
                 {/* Home Button */}
 
