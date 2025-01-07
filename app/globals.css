@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 /* Default (Light Theme) */
-:root {
+:root , [data-theme="light"] {
   --background: #ECEFF1;
   --primary-content: #FFFFFF;
   --secondary-content: #E0F2F1;
@@ -23,7 +23,7 @@
 
 /* Dark Theme */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root , [data-theme="dark"] {
     --background: #111827;
     --primary-content: #1f2937;
     --secondary-content: #1f2937;
@@ -54,7 +54,7 @@
   --on-secondary: #222222;
 }
 
-[data-theme="dark-2"]{
+[data-theme="midnight"]{
   --background: #171717;
     --primary-content: #222222;
     --secondary-content: #2A2A2A;
@@ -69,9 +69,14 @@
     --on-primary: #000000;
     --on-secondary: #ffffff;
 }
+:root, [data-theme] {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
 
 body {
   color: var(--foreground);
   background: var(--background);
   font-family: Arial, Helvetica, sans-serif;
+   transition: background-color 0.4s ease-in-out, color 0.4s ease-in-out;
 }
+

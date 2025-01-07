@@ -6,7 +6,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import ThemeSwitcher from "./ThemeSwitcher";
-
+import { CgLogIn } from "react-icons/cg";
+import { FaHome } from "react-icons/fa";
 export default function Header() {
     const { pageTitle } = useTheme();
     const { user, signOut, loggedIn } = useUser();
@@ -19,7 +20,7 @@ export default function Header() {
                 {/* Home Button */}
 
             <Link href="/" className="theme-btn-secondary rounded-md">
-                🏠
+                    <FaHome />
             </Link>
             {/* Animated Title */}
             <motion.h1
@@ -36,12 +37,12 @@ export default function Header() {
 
             <div className="flex gap-4 items-center">
                 <ThemeSwitcher/>
-                {/* Conditionally Show Leaderboard Button */}
+                {/* Conditionally Show Leaderboard Button
                 {gameType && (
                     <Link href={`/leaderboard/${gameType}`} className="theme-btn-secondary px-4 py-2 rounded-md">
                         Leaderboard
                     </Link>
-                )}
+                )} */}
                 
                 {/* Profile/Login */}
                 {loggedIn ? (
@@ -58,7 +59,9 @@ export default function Header() {
                         </Link>
                     </div>
                 ) : (
-                        <Link href="/login" className="theme-btn-secondary px-4 py-2 rounded-md">Login</Link>
+                        <Link href="/login" className="theme-btn-secondary flex gap-2 items-center px-4 py-2 rounded-md"><CgLogIn /><span className="hidden sm:inline capitalize">
+                            Login
+                        </span></Link>
                 )}
             </div>
         </header>

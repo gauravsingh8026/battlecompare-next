@@ -24,7 +24,7 @@
 
 /* Common Buttons */
 .theme-btn {
-  @apply px-4 sm:px-6 py-2 rounded-lg font-semibold transition-all;
+  @apply px-4 sm:px-4 py-2 rounded-lg font-semibold transition-all;
 }
 
 .theme-btn-primary {

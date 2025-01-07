@@ -10,7 +10,10 @@ const GameSelectionPage = () => {
   const { highscores: scores } = useHighscore();
   const {setPageTitle} = useTheme();
   useEffect(() => {
-    setPageTitle("Welcome to BattleCompare"); // Change title dynamically
+    const unsubscribe = () => {
+        setPageTitle("BattleCompare"); // Change title dynamically
+    }
+    return unsubscribe;
   }, []);
   return (
     <>
