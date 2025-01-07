@@ -5,6 +5,7 @@ import { useUser } from "@/app/context/UserContext";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
+import ThemeSwitcher from "./ThemeSwitcher";
 
 export default function Header() {
     const { pageTitle } = useTheme();
@@ -17,7 +18,7 @@ export default function Header() {
             <div className="flex gap-4 items-center">
                 {/* Home Button */}
 
-            <Link href="/" className="theme-btn-secondary px-4 py-2 rounded-md">
+            <Link href="/" className="theme-btn-secondary rounded-md">
                 🏠
             </Link>
             {/* Animated Title */}
@@ -34,9 +35,10 @@ export default function Header() {
             </div>
 
             <div className="flex gap-4 items-center">
+                <ThemeSwitcher/>
                 {/* Conditionally Show Leaderboard Button */}
                 {gameType && (
-                    <Link href={`/leaderboard/${gameType}`} className="thm-btn-primary px-4 py-2 rounded-md">
+                    <Link href={`/leaderboard/${gameType}`} className="theme-btn-secondary px-4 py-2 rounded-md">
                         Leaderboard
                     </Link>
                 )}
@@ -46,12 +48,12 @@ export default function Header() {
                     <div className="flex items-center gap-3">
                         <motion.img
                             src={user.photoURL || "/globe.svg"}
-                            className="w-10 h-10 rounded-full border-2 border-blue-500"
+                            className="w-10 h-10 rounded-full border-2"
                             initial={{ opacity: 0, scale: 0.8 }}
                             animate={{ opacity: 1, scale: 1 }}
                             transition={{ duration: 0.3 }}
                         />
-                        <Link href="/signout" className="thm-btn-primary px-4 py-2 rounded-md">
+                        <Link href="/signout" className="theme-btn-secondary px-4 py-2 rounded-md">
                             Logout
                         </Link>
                     </div>

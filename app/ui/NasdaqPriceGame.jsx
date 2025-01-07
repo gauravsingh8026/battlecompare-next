@@ -58,10 +58,10 @@ export default function NasdaqPriceGame({ variantParam, searchParams }) {
 
             {!variant && (
                 <div className="flex flex-col gap-4 items-center justify-center ">
-                    <div className="text-3xl font-bold text-gray-700">
+                    <div className="text-3xl font-bold primary-text">
                         Score - {currentScore}
                     </div>
-                    <div className="text-2xl font-semibold text-gray-500">
+                    <div className="text-2xl font-semibold secondary-text">
                         Game Over! Start again?
                     </div>
 
@@ -71,12 +71,12 @@ export default function NasdaqPriceGame({ variantParam, searchParams }) {
                                 href={`/game/nasdaq-price/easy?again=${generateRestartKey()}`}
                             >
                                 <button
-                                    className="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded mr-4"
+                                    className="theme-btn-primary font-bold py-2 px-4 rounded mr-4"
                                 >
-                                    Take it Easy
+                                    Easy
                                 </button>
                             </Link>
-                            <p className=" text-black text-lg font-bold">
+                            <p className=" primary-text text-sm font-bold">
                                 High Score : {highscores.nasdaqStocks.easy}
                             </p>
                         </div>
@@ -85,18 +85,18 @@ export default function NasdaqPriceGame({ variantParam, searchParams }) {
                                 href={`/game/nasdaq-price/difficult?again=${generateRestartKey()}`}
                             >
                                 <button
-                                    className="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded"
+                                    className="theme-btn-primary font-bold py-2 px-4 rounded"
                                 >
-                                    Start Difficult Game
+                                    Difficult
                                 </button>
                             </Link>
-                            <p className=" text-black text-lg font-bold">
+                            <p className="primary-text text-sm font-bold">
                                 High Score : {highscores.nasdaqStocks.difficult}
                             </p>
                         </div>
                     </div>
                     <Link href="/" className="mt-4">
-                        <button className="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded">
+                        <button className="theme-btn-secondary font-bold py-2 px-4 rounded">
                             Try Another Game
                         </button>
                     </Link>
