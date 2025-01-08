@@ -50,3 +50,12 @@
 .btn-lower {
   @apply theme-btn text-white bg-red-500 hover:bg-red-600;
 }
+
+.btn-game-play {
+  @apply theme-btn bg-transparent border-2 border-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--on-primary)] transition-all;
+}
+
+.btn-game-play:hover {
+  border-color: transparent;
+  box-shadow: 0 0 10px var(--primary);
+}
