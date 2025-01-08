@@ -8,7 +8,7 @@ export const fetchStockData = async (symbol) => {
     const response = await axios.get(`${API_BASE_URL}/game-data`, {
       params: { symbol },
     });
-    console.log(response);
+    // console.log(response);
     return response.data;
   } catch (error) {
     console.error("Error fetching stock data:", error);
