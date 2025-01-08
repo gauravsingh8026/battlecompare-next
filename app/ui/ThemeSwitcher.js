@@ -1,7 +1,7 @@
 import { useTheme } from "@/app/context/ThemeContext";
 import { FaDesktop, FaSun, FaMoon, FaPalette } from "react-icons/fa";
 
-const themes = ["system", "light", "dark", "red-gold", "midnight"];
+const themes = ["light-light", "dark-dark", "light-red-gold", "dark-midnight"];
 const ThemeSwitcher = () => {
   const { theme, setTheme } = useTheme();
   // Get next theme in order
@@ -14,13 +14,13 @@ const ThemeSwitcher = () => {
   // Select icon based on theme
   const getIcon = () => {
     switch (theme) {
-      case "light":
+      case "light-light":
         return <FaSun className="text-yellow-500" />;
-      case "dark":
+      case "dark-dark":
         return <FaMoon className="text-gray-900" />;
-      case "red-gold":
+      case "light-red-gold":
         return <FaPalette className="text-red-500" />;
-      case "midnight":
+      case "dark-midnight":
         return <FaPalette className="text-[#90CAF9]" />;
       default:
         return <FaDesktop className="text-blue-500" />;
