@@ -29,7 +29,7 @@ const LoginPage = () => {
 
             await signInWithEmailAndPassword(auth, email, password);
             console.log("User logged in");
-            router.push("/"); // Navigate without reloading the app.
+            router.replace("/"); // Navigate without reloading the app.
         } catch (err) {
             setError(err.message);
         }
@@ -47,11 +47,10 @@ const LoginPage = () => {
     const handleGoogleSignIn = async () => {
         const provider = new GoogleAuthProvider();
         try {
-            await signInWithPopup(auth, provider);
-            console.log("User signed in with Google");
-            // window.location = "/";
-            navigate("/"); // Navigate without reloading the app.
-
+          await signInWithPopup(auth, provider);
+          console.log("User signed in with Google");
+          // window.location = "/";
+          router.replace("/"); // Navigate without reloading the app.
         } catch (err) {
             setError(err.message);
         }

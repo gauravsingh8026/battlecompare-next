@@ -10,6 +10,15 @@
 .theme-paragraph {
   @apply text-lg text-[var(--primary-text)] opacity-80;
 }
+.theme-gold-bg{
+  @apply bg-yellow-500 text-black;
+}
+.theme-silver-bg{
+  @apply bg-gray-500 text-black;
+}
+.theme-bronze-bg{
+  @apply bg-yellow-800 text-white;
+}
 
 .theme-secondary-bg {
   @apply bg-[var(--secondary-content)] text-[var(--secondary-text)];
@@ -24,7 +33,7 @@
 
 /* Common Buttons */
 .theme-btn {
-  @apply px-4 sm:px-4 py-2 rounded-lg font-semibold transition-all;
+  @apply px-4 sm:px-6 py-2 rounded-lg font-semibold transition-all;
 }
 
 .theme-btn-primary {
@@ -42,11 +51,69 @@
   @apply text-[var(--secondary-text)] hover:underline;
 }
 
-/* Special Gameplay Buttons */
-.btn-higher {
-  @apply theme-btn text-white bg-green-500 hover:bg-green-600;
+@keyframes borderAnimation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
-.btn-lower {
-  @apply theme-btn text-white bg-red-500 hover:bg-red-600;
+.theme-btn-game {
+  @apply theme-btn relative border-2 border-transparent text-[var(--foreground)/[0.9]]
+  bg-transparent cursor-pointer overflow-hidden;
+  
+  /* Apply the gradient border */
+  background-image: linear-gradient(var(--background), var(--background)),
+                    linear-gradient(45deg, var(--primary), var(--secondary), var(--secondary-content));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  background-size: 200% 200%;
+
+  /* Smooth transition */
+  @apply transition-all duration-300 ease-in-out;
 }
+
+/* Hover Effect */
+.theme-btn-game:hover {
+  @apply text-[var(--primary-text)] ;
+   animation: borderAnimation 2s linear infinite;
+  /* border-width: 3px; */
+  /* box-shadow: 0 0 10px var(--primary); */
+}
+.logo {
+  transition: filter 0.3s ease-in-out;
+}
+
+/* 1️⃣ Default (When `data-theme` is not set) */
+body:not([data-theme]) .logo {
+  filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.3)); /* Neutral shadow */
+}
+
+/* 2️⃣ All Light Themes */
+body[data-theme^="light-"] .logo {
+  filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.5));
+}
+
+/* 3️⃣ All Dark Themes */
+body[data-theme^="dark-"] .logo {
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.5));
+}
+
+.logo-container {
+  display: inline-block;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+body:not([data-theme]) .logo-container {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+body[data-theme^="dark"] .logo-container {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Customize for theme3 and theme4 */
+body[data-theme^="light"] .logo-container {
+  background: rgba(100, 100, 255, 0.1);
+}
+

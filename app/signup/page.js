@@ -47,7 +47,7 @@ const SignupPage = () => {
             await signInWithPopup(auth, provider);
             console.log("User signed in with Google");
             // window.location = "/";
-            navigate("/"); // Navigate without reloading the app.
+            navigate.replace("/"); // Navigate without reloading the app.
 
         } catch (err) {
             setError(err.message);

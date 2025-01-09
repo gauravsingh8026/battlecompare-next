@@ -1,7 +1,14 @@
 import { useTheme } from "@/app/context/ThemeContext";
 import { FaDesktop, FaSun, FaMoon, FaPalette } from "react-icons/fa";
 
-const themes = ["system", "light", "dark", "red-gold", "midnight"];
+const themes = [
+  "light-light",
+  "dark-dark",
+  "light-red_gold",
+  "dark-midnight",
+  "light-fiery_blaze",
+  "dark-blue_black",
+];
 const ThemeSwitcher = () => {
   const { theme, setTheme } = useTheme();
   // Get next theme in order
@@ -14,16 +21,16 @@ const ThemeSwitcher = () => {
   // Select icon based on theme
   const getIcon = () => {
     switch (theme) {
-      case "light":
+      case "light-light":
         return <FaSun className="text-yellow-500" />;
-      case "dark":
+      case "dark-dark":
         return <FaMoon className="text-gray-900" />;
-      case "red-gold":
+      case "light-red_gold":
         return <FaPalette className="text-red-500" />;
-      case "midnight":
-        return <FaPalette className="text-[#90CAF9]" />;
+      case "dark-midnight":
+        return <FaPalette className="text-[var(--background)]" />;
       default:
-        return <FaDesktop className="text-blue-500" />;
+        return <FaPalette className="text-[var(--background)]" />;
     }
   };
   return (
@@ -33,7 +40,7 @@ const ThemeSwitcher = () => {
     >
         {getIcon()}
         <span className="hidden sm:inline capitalize">
-          {theme.replace("-", " ")}
+          {theme.split('-')[1].replace("_", " ")}
         </span>
      
     </button>
