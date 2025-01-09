@@ -29,7 +29,7 @@ export default function Card({ company, known, handleHigherClick, handleLowerCli
             <h2 className="text-base sm:text-2xl font-bold primary-text">{company.companyName}</h2>
             <p className="primary-text font-semibold text-base sm:text-2xl">{company.industry}</p>
                 <p className="primary-text text-base">{company.country}</p>
-            {known && <p className=" text-2xl sm:text-3xl font-bold primary-text mt-2 sm:mt-4">Current Price: ${company.price.toFixed(2)}</p>}
+                {(known || process.env.NODE_ENV === 'development') && <p className=" text-2xl sm:text-3xl font-bold primary-text mt-2 sm:mt-4">Current Price: ${company.price.toFixed(2)}</p>}
         </div>
 
         {/* Buttons */}

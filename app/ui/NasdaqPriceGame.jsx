@@ -76,7 +76,7 @@ export default function NasdaqPriceGame({ variantParam, searchParams }) {
                                     Easy
                                 </button>
                             </Link>
-                            <p className=" primary-text text-sm font-bold">
+                            <p className=" primary-text text-sm font-bold text-center">
                                 High Score : {highscores.nasdaqStocks.easy}
                             </p>
                         </div>
@@ -90,8 +90,22 @@ export default function NasdaqPriceGame({ variantParam, searchParams }) {
                                     Difficult
                                 </button>
                             </Link>
-                            <p className="primary-text text-sm font-bold">
+                            <p className="primary-text text-sm font-bold text-center">
                                 High Score : {highscores.nasdaqStocks.difficult}
+                            </p>
+                        </div>
+                        <div>
+                            <Link
+                                href={`/leaderboard/nasdaq-price/`}
+                            >
+                                <button
+                                    className="theme-btn-secondary font-bold rounded"
+                                >
+                                    Leaderboard
+                                </button>
+                            </Link>
+                            <p className="primary-text text-sm font-bold text-center">
+                                Rank : 1
                             </p>
                         </div>
                     </div>

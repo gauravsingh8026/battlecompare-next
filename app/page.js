@@ -17,7 +17,7 @@ const GameSelectionPage = () => {
   }, []);
   return (
     <>
-      <div className="flex flex-col items-center p-8">
+      <div className="flex flex-col items-center ">
         {gameVarinats.map((game) => (
           <div key={game.key} className="mb-12 w-full max-w-md">
             <div className="text-2xl font-semibold mb-4 theme-heading">
@@ -28,10 +28,10 @@ const GameSelectionPage = () => {
                 game.variants.map((variant) => (
                   <div
                     key={`${game.key}-${variant}`}
-                    className="flex flex-col items-center"
+                    className="flex flex-col items-stretched"
                   >
                     <Link href={`/game/${game.path}/${variant}`}>
-                      <button className="px-4 py-2 rounded mb-2 w-full capitalize theme-btn-primary">
+                      <button className="rounded mb-2 w-full capitalize theme-btn-primary">
                         {variant}
                       </button>
                     </Link>
@@ -42,8 +42,8 @@ const GameSelectionPage = () => {
                 ))}
 
               <div className="flex flex-col items-center">
-                <Link href={"/leaderboard/nasdaq-price"}>
-                  <button className="px-4 py-2 rounded mb-2 w-full theme-btn-secondary">
+                <Link href={`/leaderboard/${game.path}`}>
+                  <button className="w-full rounded mb-2 w-full theme-btn-secondary">
                     Leaderboard
                   </button>
                 </Link>

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import ThemeSwitcher from "./ThemeSwitcher";
-import { CgLogIn } from "react-icons/cg";
+import { CgLogIn, CgLogOff, CgLogOut } from "react-icons/cg";
 import { FaHome } from "react-icons/fa";
 export default function Header() {
     const { pageTitle } = useTheme();
@@ -48,18 +48,19 @@ export default function Header() {
                 {loggedIn ? (
                     <div className="flex items-center gap-3">
                         <motion.img
-                            src={user.photoURL || "/globe.svg"}
-                            className="w-10 h-10 rounded-full border-2"
+                            src={user.photoURL || "/avatar.svg"}
+                            className="max-w-10 h-10 rounded-full border-2 object-cover"
                             initial={{ opacity: 0, scale: 0.8 }}
                             animate={{ opacity: 1, scale: 1 }}
                             transition={{ duration: 0.3 }}
                         />
-                        <Link href="/signout" className="theme-btn-secondary px-4 py-2 rounded-md">
-                            Logout
+                        <Link href="/signout" className="hidden sm:flex theme-btn-secondary rounded-md  gap-2 items-center">
+                            <CgLogOff />
+                            <span className="hidden sm:inline">Logout</span>
                         </Link>
                     </div>
                 ) : (
-                        <Link href="/login" className="theme-btn-secondary flex gap-2 items-center px-4 py-2 rounded-md"><CgLogIn /><span className="hidden sm:inline capitalize">
+                        <Link href="/login" className="theme-btn-secondary flex gap-2 items-center px-4 py-2 rounded-md"><CgLogIn /><span className="hidden sm:inline">
                             Login
                         </span></Link>
                 )}

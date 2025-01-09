@@ -10,6 +10,15 @@
 .theme-paragraph {
   @apply text-lg text-[var(--primary-text)] opacity-80;
 }
+.theme-gold-bg{
+  @apply bg-yellow-500 text-black;
+}
+.theme-silver-bg{
+  @apply bg-gray-500 text-black;
+}
+.theme-bronze-bg{
+  @apply bg-yellow-800 text-white;
+}
 
 .theme-secondary-bg {
   @apply bg-[var(--secondary-content)] text-[var(--secondary-text)];

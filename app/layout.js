@@ -33,7 +33,7 @@ export default function RootLayout({ children }) {
           <HighscoreProvider>
             <ThemeProvider>
               <Header />
-              <main className="h-mainheight">{children}</main>
+              <main className="h-mainheight p-4 sm:p-6">{children}</main>
             </ThemeProvider>
           </HighscoreProvider>
         </UserProvider>
