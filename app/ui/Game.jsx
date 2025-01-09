@@ -108,7 +108,7 @@ const Game = ({ stockSymbols, stopGame, variant }) => {
                 </div>
 
                 {/* Footer */}
-                <div className="flex-none flex justify-between p-4  shadow-md">
+                <div className="flex-none flex justify-between p-2 sm:p-4 shadow-md">
                     <h4 className="text-lg sm:text-xl font-semibold">High Score - {highscore}</h4>
                     <h4 className="text-lg sm:text-xl font-semibold">Score - {score}</h4>
                 </div>

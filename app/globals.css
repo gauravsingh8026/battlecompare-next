@@ -38,7 +38,7 @@
 }
 
 /* Red & Gold */
-[data-theme="light-red-gold"] {
+[data-theme="light-red_gold"] {
   --background: #FAF3E0;
   --primary-content: #FFFFFF;
   --secondary-content: #FFF5CC;
@@ -68,6 +68,37 @@
 
     --on-primary: #000000;
     --on-secondary: #ffffff;
+}
+[data-theme="dark-blue_black"]{
+  --background: #010141;
+    --primary-content: #00002E;
+    --secondary-content: #000000;
+
+    --foreground: #D292FF;
+    --primary-text: #D292FF;
+    --secondary-text: #909090;
+
+    --primary: #000000;
+    --secondary: #1D4ED8;
+
+    --on-primary: #ffffff;
+    --on-secondary: #ffffff;
+}
+[data-theme="light-fiery_blaze"]{
+  --background: #ec4e02; /* Fiery Orange */
+--primary-content: #bd3c00; /* Pure White */
+--secondary-content: #9e2a02; /* Warm Yellow */
+
+--foreground: #2a0900; /* Deep Brown for contrast */
+--primary-text: #ffffff; /* White for clarity */
+--secondary-text: #ffdda1; /* Soft Warm Yellow */
+
+--primary: #fbc02d; /* Golden Yellow */
+--secondary: #9e2a02; /* Dark Burnt Red */
+
+--on-primary: #2a0900; /* Deep Brown for readability */
+--on-secondary: #ffffff; /* White for contrast */
+
 }
 :root, [data-theme] {
   transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;

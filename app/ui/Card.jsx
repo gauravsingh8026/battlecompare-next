@@ -13,7 +13,7 @@ export default function Card({ company, known, handleHigherClick, handleLowerCli
                 alt="Logo"
                 width={100}
                 height={100}
-                className="w-20 h-20 sm:w-32 sm:h-32 logo"
+                className="w-16 h-16 sm:w-32 sm:h-32 logo"
 
             />
 
@@ -26,14 +26,14 @@ export default function Card({ company, known, handleHigherClick, handleLowerCli
 
         {/* Content */}
         <div className="mt-20">
-            <h2 className="text-lg sm:text-2xl font-bold primary-text">{company.companyName}</h2>
-            <p className="primary-text font-semibold text-xl sm:text-2xl">{company.industry}</p>
-                <p className="primary-text text-lg">{company.country}</p>
+            <h2 className="text-base sm:text-2xl font-bold primary-text">{company.companyName}</h2>
+            <p className="primary-text font-semibold text-base sm:text-2xl">{company.industry}</p>
+                <p className="primary-text text-base">{company.country}</p>
             {known && <p className=" text-2xl sm:text-3xl font-bold primary-text mt-2 sm:mt-4">Current Price: ${company.price.toFixed(2)}</p>}
         </div>
 
         {/* Buttons */}
-        {!known && <div className="mt-4 flex flex-col sm:flex-row gap-2 sm:gap-4 justify-around">
+        {!known && <div className="mt-4 flex  gap-2 sm:gap-4 justify-around">
             <button
                 onClick={handleHigherClick}
                     className="px-3 py-1 sm:px-4 sm:py-2 theme-btn-game rounded"
