@@ -40,7 +40,7 @@ const ThemeSwitcher = () => {
     >
         {getIcon()}
         <span className="hidden sm:inline capitalize">
-          {theme.split('-')[1].replace("_", " ")}
+          {theme ? theme.split('-')[1].replace("_", " ") : 'system'}
         </span>
      
     </button>
