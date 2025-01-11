@@ -11,7 +11,7 @@ import {
 import { useUser } from '@/app/context/UserContext';
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { useTheme } from "./context/ThemeContext";
+
 
 const SignupPage = () => {
     const navigate = useRouter(); // Initialize useRouter
@@ -19,17 +19,14 @@ const SignupPage = () => {
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
     const { user, signOut } = useUser();
-      const {setPageTitle} = useTheme();
+     
     
     useEffect(() => {
         if (user) {
 
             signOut();
         }
-        const unsubscribe = () => {
-          setPageTitle("BattleCompare"); // Change title dynamically
-        };
-        return unsubscribe;
+       
     }, [])
 
     const handleAuth = async () => {

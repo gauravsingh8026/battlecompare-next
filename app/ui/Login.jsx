@@ -11,10 +11,10 @@ import {
 import { useUser } from '@/app/context/UserContext';
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { useTheme } from "@/app/context/ThemeContext";
+
 
 const Login = () => {
-    const { setPageTitle } = useTheme();
+
 
     const router = useRouter(); // Initialize useRouter
     const [email, setEmail] = useState("");
@@ -26,10 +26,7 @@ const Login = () => {
 
             signOut();
         }
-        const unsubscribe = () => {
-            setPageTitle("BattleCompare"); // Change title dynamically
-        };
-        return unsubscribe;
+       
     }, [])
 
     const handleAuth = async () => {
