@@ -26,6 +26,7 @@ export const fetchNasdaqSymbols = async () => {
 };
 export const fetchPopularNasdaqSymbols = async () => {
   try {
+    // await new Promise(resolve => setTimeout(resolve, 5000)); // Delay of 10 seconds
     const response = await axios.get(`${API_BASE_URL}/popular-nasdaq`);
     return response.data;
   } catch (error) {
