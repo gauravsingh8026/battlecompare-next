@@ -1,21 +1,12 @@
-'use client';
-
+// Desc: Game selection page
 import Link from "next/link";
-import { useHighscore } from '@/app/context/HighscoreContex';
 import { gameVarinats } from '@/app/services/gameVariants';
-import { useTheme } from "@/app/context/ThemeContext";
-import { useEffect } from "react";
+import { HighScore } from "./HighScore";
+
 
 
 const GameSelection = () => {
-    const { highscores: scores } = useHighscore();
-    const { setPageTitle } = useTheme();
-    useEffect(() => {
-        const unsubscribe = () => {
-            setPageTitle("BattleCompare"); // Change title dynamically
-        }
-        return unsubscribe;
-    }, []);
+   
     return (
         <>
             <div className="flex flex-col items-center ">
@@ -37,7 +28,7 @@ const GameSelection = () => {
                                             </button>
                                         </Link>
                                         <span className="text-lg">
-                                            High Score: {scores[game.key][variant]}
+                                            High Score: <HighScore gamekey={game.key} variant={variant} />
                                         </span>
                                     </div>
                                 ))}

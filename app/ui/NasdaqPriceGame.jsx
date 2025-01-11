@@ -1,15 +1,17 @@
+'use client';
 import React, { useEffect, useState } from "react";
 import Game from "@/app/ui/Game";
 import { fetchNasdaqSymbols, fetchPopularNasdaqSymbols } from "@/app/services/api";
 import { useHighscore } from "@/app/context/HighscoreContex";
 
-import Loader from "@/app/ui/Loader";
+import Loader from "@/app/game/loading";
 import Link from "next/link";
-export default function NasdaqPriceGame({ variantParam, searchParams }) {
+export default function NasdaqPriceGame({ variantParam, searchParams, initialSymbols }) {
     console.info("NasdaqPriceGame Component Rendered");
+    const again = searchParams?.again || null; // ✅ Fix applied
     // console.log(router);
     // const searchParams = new URLSearchParams(router.asPath.split('?')[1]);
-    const [symbols, setSymbols] = useState(null);
+    const [symbols, setSymbols] = useState(initialSymbols);
     const { highscores, updateHighscore } = useHighscore();
     const [variant, setVariant] = useState(variantParam);
     const [currentScore, setCurrentScore] = useState(0);
@@ -23,22 +25,27 @@ export default function NasdaqPriceGame({ variantParam, searchParams }) {
     const startGame = async () => {
         // setVariant("easy");
         setCurrentScore(0);
-        const symbols = await fetchPopularNasdaqSymbols();
-        setSymbols(symbols);
+        if (!symbols) {
+            
+            const symbols = await fetchPopularNasdaqSymbols();
+            setSymbols(symbols);
+        }
     };
     const startGameWithRandomList = async () => {
         setCurrentScore(0);
 
         // setVariant("difficult");
-        const symbols = await fetchNasdaqSymbols();
-        setSymbols(symbols);
+        if (!symbols) {
+            const symbols = await fetchNasdaqSymbols();
+            setSymbols(symbols);
+        }
     };
     useEffect(() => {
-        const keyFromParams = searchParams.get("again");
-        if (keyFromParams) {
-            setRestartKey(keyFromParams); // Update restartKey from query parameter
+        // const keyFromParams = searchParams.get("again");
+        if (again) {
+            setRestartKey(again); // Update restartKey from query parameter
         }
-    }, [searchParams]);
+    }, [again]);
     useEffect(() => {
         if (variant === "easy") {
             startGame();

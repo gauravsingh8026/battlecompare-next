@@ -1,9 +1,10 @@
+'use client';
 // Game Component Progress
 import React, { useState, useEffect, useCallback } from "react";
 import { fetchStockData } from "@/app/services/api";
 import Card from "@/app/ui/Card";
 import { useHighscore } from "@/app/context/HighscoreContex";
-import Loader from "@/app/ui/Loader";
+import Loader from "@/app/game/loading";
 
 const Game = ({ stockSymbols, stopGame, variant }) => {
     console.info("Game Component Rendered");
@@ -59,7 +60,7 @@ const Game = ({ stockSymbols, stopGame, variant }) => {
             setScore(score + 1);
             setCounter(counter + 1);
         } else {
-            alert("Game Over! Final Score: " + score);
+            // alert("Game Over! Final Score: " + score);
             stopGame(score);
         }
     };
@@ -71,7 +72,7 @@ const Game = ({ stockSymbols, stopGame, variant }) => {
             setScore(score + 1);
             setCounter(counter + 1);
         } else {
-            alert("Game Over! Final Score: " + score);
+            // alert("Game Over! Final Score: " + score);
             stopGame(score);
         }
     };

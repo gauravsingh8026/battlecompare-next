@@ -1,18 +1,21 @@
 "use client";
 
-import { useTheme } from "@/app/context/ThemeContext";
+
 import { useUser } from "@/app/context/UserContext";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import ThemeSwitcher from "./ThemeSwitcher";
-import { CgLogIn, CgLogOff, CgLogOut } from "react-icons/cg";
+import { CgLogIn, CgLogOff } from "react-icons/cg";
 import { FaHome } from "react-icons/fa";
-export default function Header() {
-    const { pageTitle } = useTheme();
-    const { user, signOut, loggedIn } = useUser();
+import React from "react";
+import { getPageTitle } from "@/app/utils/path";
+export default function Header({ params }) {
+    
     const pathname = usePathname();
-    const gameType = pathname.startsWith("/game/") ? pathname.split("/")[2] : null;
+    const { user, signOut, loggedIn } = useUser();
+    const pageTitle  = getPageTitle(pathname);
+
 
     return (
         <header className=" p-2 sm:p-4 flex justify-between items-center shadow-md">
@@ -24,7 +27,7 @@ export default function Header() {
             </Link>
             {/* Animated Title */}
             <motion.h1
-                key={pageTitle} // This makes Framer Motion re-animate when title changes
+                key={pageTitle} 
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 10 }}
@@ -37,12 +40,6 @@ export default function Header() {
 
             <div className="flex gap-4 items-center">
                 <ThemeSwitcher/>
-                {/* Conditionally Show Leaderboard Button
-                {gameType && (
-                    <Link href={`/leaderboard/${gameType}`} className="theme-btn-secondary px-4 py-2 rounded-md">
-                        Leaderboard
-                    </Link>
-                )} */}
                 
                 {/* Profile/Login */}
                 {loggedIn ? (

@@ -36,7 +36,7 @@ export default function RootLayout({ children }) {
             <ThemeProvider>
               <DynamicTitle />
               <Header />
-              <main className="h-mainheight p-4 sm:p-6">{children}</main>
+              <main className="h-mainheight px-4 pt-4 sm:px-6 sm:pt-6">{children}</main>
             </ThemeProvider>
           </HighscoreProvider>
         </UserProvider>
