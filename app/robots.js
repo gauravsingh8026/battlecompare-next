@@ -3,7 +3,7 @@ export default function robots() {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: "/private/",
+      disallow: ["/login", "/signup","/signout"],
     },
     sitemap: "https://battlecompare.vercel.app/sitemap.xml",
   };
