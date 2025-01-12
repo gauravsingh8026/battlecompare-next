@@ -9,6 +9,48 @@ import {
   fetchPopularNasdaqSymbols,
 } from "@/app/services/api";
 
+export async function generateMetadata({ params }) {
+  const { gamePath, variant } = await params;
+  const game = gameVarinats.find((game) => game.path === gamePath);
+
+  const difficultyTitles = {
+    easy: "Easy Mode",
+    difficult: "Difficult Mode",
+  };
+
+  const gameTitle = game.good_name;
+  const difficultyTitle = variant ? difficultyTitles[variant] : "Normal Mode";
+
+  return {
+    title: `${gameTitle} - ${difficultyTitle} | BattleCompare`,
+    description: `Play the ${gameTitle} in ${difficultyTitle}. Test your stock market knowledge and guess stock prices!`,
+    keywords: `NASDAQ game, stock price guessing, ${difficultyTitle}, financial education, investment games`,
+    openGraph: {
+      title: `${gameTitle} - ${difficultyTitle}`,
+      description: `Challenge yourself in ${difficultyTitle} mode and guess stock prices correctly!`,
+      url: `https://battlecompare.vercel.app/game/${gamePath}/${variant}`,
+      siteName: "BattleCompare",
+      type: "website",
+      images: [
+        {
+          url: "https://battlecompare.vercel.app/assets/game-play.png",
+          width: 1200,
+          height: 630,
+          alt: "BattleCompare - Stock Market Trivia",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${gameTitle} - ${difficultyTitle}`,
+      description: `Can you guess the stock prices correctly? Play now!`,
+      site: "@ICoderGaurav",
+      images: ["https://battlecompare.vercel.app/assets/game-play.png"],
+    },
+  };
+}
+
+
 export default async function Page({ params,searchParams }) {
   // const searchParamsprop = (await searchParams);
   const { gamePath, variant } =  await params; // Access the variant from the URL

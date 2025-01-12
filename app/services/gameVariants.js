@@ -4,6 +4,7 @@ export const gameVarinats = [
         name: "Nasdaq Stocks",
         key: "nasdaqStocks",
         variants: ["easy", "difficult"],
+        good_name: "NASDAQ Price Guessing Game",
     },
     // {
     //     path: "indian-stocks",
