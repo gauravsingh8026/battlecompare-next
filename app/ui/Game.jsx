@@ -26,13 +26,22 @@ const Game = ({ stockSymbols, stopGame, variant }) => {
         try {
             // setNextCompany(null);
             const response = await fetchStockData(stockSymbols[nextCounter]);
-            setTimeout(function () {
-                setShowNextCompanyPrice(false);
-                setNextCompany(x => {
-                    (nextCounter > 1) && setCurrentCompany(x);
-                    return response;
-                });
-            }, 500);
+            if (nextCounter > 1)
+            {
+
+                setTimeout(function () {
+                    setShowNextCompanyPrice(false);
+                    setNextCompany(x => {
+                        (nextCounter > 1) && setCurrentCompany(x);
+                        return response;
+                    });
+                }, 500);
+            }
+            else
+            {
+                // setShowNextCompanyPrice(false);
+                setNextCompany(response);
+            }
         } catch (err) {
             setError("Failed to load next company data.");
         }
@@ -49,7 +58,9 @@ const Game = ({ stockSymbols, stopGame, variant }) => {
             setCurrentCompany(response);
             fetchNextCompany(1);
         } catch (err) {
-            setError("Failed to load initial company data.");
+            const message = err.response?.data?.message || err.message || "Failed to load initial company data.";
+            console.error("inital symbol data load error:/n",err);
+            setError(message);
         }
     }, [fetchNextCompany, stockSymbols]);
 
