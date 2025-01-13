@@ -1,7 +1,7 @@
 'use client';
 // Game Component Progress
 import React, { useState, useEffect, useCallback } from "react";
-import { fetchStockData } from "@/app/services/api";
+import { fetchStockData, logError } from "@/app/services/api";
 import Card from "@/app/ui/Card";
 import { useHighscore } from "@/app/context/HighscoreContex";
 import Loader from "@/app/game/loading";
@@ -43,6 +43,7 @@ const Game = ({ stockSymbols, stopGame, variant }) => {
                 setNextCompany(response);
             }
         } catch (err) {
+            await logError(err);
             setError("Failed to load next company data.");
         }
     }, [stockSymbols]);
@@ -58,6 +59,10 @@ const Game = ({ stockSymbols, stopGame, variant }) => {
             setCurrentCompany(response);
             fetchNextCompany(1);
         } catch (err) {
+
+            await logError(err);
+
+
             const message = err.response?.data?.message || err.message || "Failed to load initial company data.";
             console.error("inital symbol data load error:/n",err);
             // setError(message);
