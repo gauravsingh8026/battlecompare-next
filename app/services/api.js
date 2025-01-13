@@ -35,6 +35,14 @@ export const fetchPopularNasdaqSymbols = async () => {
   }
 };
 
+export const logError = async (error) => { 
+  try {
+    await axios.post(`${API_BASE_URL}/log-error`, { error });
+  } catch (err) {
+    console.error("Error logging error:", err);
+  }
+}
+
 export const wakeupRender = async () => {
   try {
     const response = await axios.get(`${API_BASE_URL}/`);
