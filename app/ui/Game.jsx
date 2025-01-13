@@ -60,8 +60,11 @@ const Game = ({ stockSymbols, stopGame, variant }) => {
         } catch (err) {
             const message = err.response?.data?.message || err.message || "Failed to load initial company data.";
             console.error("inital symbol data load error:/n",err);
-            setError(message);
+            // setError(message);
+            throw err;
         }
+
+
     }, [fetchNextCompany, stockSymbols]);
 
     const handleHigherClick = () => {
