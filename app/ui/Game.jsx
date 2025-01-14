@@ -6,13 +6,14 @@ import Card from "@/app/ui/Card";
 import { useHighscore } from "@/app/context/HighscoreContex";
 import Loader from "@/app/game/loading";
 
-const Game = ({ stockSymbols, stopGame, variant }) => {
+const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany}) => {
     console.info("Game Component Rendered");
-    const [currentCompany, setCurrentCompany] = useState(null);
-    const [nextCompany, setNextCompany] = useState(null);
+    const [currentCompany, setCurrentCompany] = useState(firstCompany);
+    const [nextCompany, setNextCompany] = useState(secondCompany);
     const [score, setScore] = useState(0);
     const [error, setError] = useState(null);
     const [counter, setCounter] = useState(0);
+
     const [showNextCompanyPrice, setShowNextCompanyPrice] = useState(false);
     const { highscores } = useHighscore();
     const highscore = highscores.nasdaqStocks[variant] || 0;
@@ -96,9 +97,9 @@ const Game = ({ stockSymbols, stopGame, variant }) => {
         }
     };
 
-    useEffect(() => {
-        fetchInitialData();
-    }, [fetchInitialData]);
+    // useEffect(() => {
+    //     fetchInitialData();
+    // }, [fetchInitialData]);
 
     useEffect(() => {
         if (counter > 0) {
