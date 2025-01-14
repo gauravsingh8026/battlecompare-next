@@ -31,9 +31,10 @@ export default function RootLayout({ children }) {
         <UserProvider>
           <HighscoreProvider>
             <ThemeProvider>
-             
               <Header />
-              <main className="h-mainheight px-4 pt-4 sm:px-6 sm:pt-6">{children}</main>
+              <main className="h-mainheight px-4 pt-4 sm:px-6 sm:pt-6 overflow-x-hidden">
+                {children}
+              </main>
             </ThemeProvider>
           </HighscoreProvider>
         </UserProvider>

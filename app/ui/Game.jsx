@@ -5,18 +5,27 @@ import { fetchStockData, logError } from "@/app/services/api";
 import Card from "@/app/ui/Card";
 import { useHighscore } from "@/app/context/HighscoreContex";
 import Loader from "@/app/game/loading";
-
-const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany}) => {
+import "@/app/styles/animations.css";
+const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany }) => {
     console.info("Game Component Rendered");
     const [currentCompany, setCurrentCompany] = useState(firstCompany);
     const [nextCompany, setNextCompany] = useState(secondCompany);
     const [score, setScore] = useState(0);
     const [error, setError] = useState(null);
     const [counter, setCounter] = useState(0);
-
     const [showNextCompanyPrice, setShowNextCompanyPrice] = useState(false);
+    const [animationClass, setAnimationClass] = useState("");
+    const [result, setResult] = useState("VS");
     const { highscores } = useHighscore();
     const highscore = highscores.nasdaqStocks[variant] || 0;
+
+    const endGame = () => {
+        setResult("👎");
+        setShowNextCompanyPrice(true);
+        setTimeout(() => {
+            stopGame(score);
+        }, 1000);
+    }
 
     const fetchNextCompany = useCallback(async (nextCounter) => {
         console.info("Fetching next company data");
@@ -27,19 +36,21 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany}) =
         try {
             // setNextCompany(null);
             const response = await fetchStockData(stockSymbols[nextCounter]);
-            if (nextCounter > 1)
-            {
+            if (nextCounter > 1) {
 
                 setTimeout(function () {
                     setShowNextCompanyPrice(false);
+                    setResult("VS");
                     setNextCompany(x => {
                         (nextCounter > 1) && setCurrentCompany(x);
+
                         return response;
                     });
+                    setAnimationClass(window.innerWidth < 640 ? "slide-top" : "slide-left");
                 }, 500);
+
             }
-            else
-            {
+            else {
                 // setShowNextCompanyPrice(false);
                 setNextCompany(response);
             }
@@ -49,39 +60,19 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany}) =
         }
     }, [stockSymbols]);
 
-    const fetchInitialData = useCallback(async () => {
-        console.info("Fetching initial data");
-        if (stockSymbols.length === 0) {
-            setError("No stock symbols provided.");
-            return;
-        }
-        try {
-            const response = await fetchStockData(stockSymbols[0]);
-            setCurrentCompany(response);
-            fetchNextCompany(1);
-        } catch (err) {
 
-            await logError(err);
-
-
-            const message = err.response?.data?.message || err.message || "Failed to load initial company data.";
-            console.error("inital symbol data load error:/n",err);
-            // setError(message);
-            throw err;
-        }
-
-
-    }, [fetchNextCompany, stockSymbols]);
 
     const handleHigherClick = () => {
         if (!currentCompany || !nextCompany) return;
 
         if (nextCompany.price > currentCompany.price) {
+
             setScore(score + 1);
             setCounter(counter + 1);
+            setAnimationClass(null);
         } else {
             // alert("Game Over! Final Score: " + score);
-            stopGame(score);
+            endGame();
         }
     };
 
@@ -89,11 +80,13 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany}) =
         if (!currentCompany || !nextCompany) return;
 
         if (nextCompany.price < currentCompany.price) {
+
             setScore(score + 1);
             setCounter(counter + 1);
+            setAnimationClass(null);
         } else {
             // alert("Game Over! Final Score: " + score);
-            stopGame(score);
+            endGame();
         }
     };
 
@@ -104,6 +97,7 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany}) =
     useEffect(() => {
         if (counter > 0) {
             setShowNextCompanyPrice(true);
+            setResult("👍");
             fetchNextCompany(counter + 1);
         }
     }, [counter, fetchNextCompany]);
@@ -115,16 +109,21 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany}) =
     return (
         <>
             <div className=" flex flex-col h-full">
-               
-                {/* Game Content */}
-                <div className="flex-grow grid grid-cols-1 sm:grid-cols-2 bg-gray-100">
-                    {currentCompany && (
-                        <Card company={currentCompany} known={true} />
-                    )}
 
+                {/* Game Content */}
+                <div className="flex-grow grid grid-cols-1 sm:grid-cols-2 realtive">
+                    {currentCompany && (
+                        <Card company={currentCompany} known={true} className={animationClass} />
+                    )}
+                    {/* Middle Element */}
+                    {result && <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 bg-gradient-to-r from-[var(--secondary-content)] to-[var(--primary-content)] p-2 sm:p-4 rounded-full shadow-md text-2xl sm:text-3xl font-bold primary-text">
+                        {result || "VS"} {/* result can be "✅" or "❌" */}
+                    </div>}
                     {!nextCompany && <Loader />}
                     {nextCompany && (
-                        <Card company={nextCompany} known={showNextCompanyPrice} handleHigherClick={handleHigherClick} handleLowerClick={handleLowerClick} />
+                        <Card company={nextCompany} known={showNextCompanyPrice} handleHigherClick={handleHigherClick} handleLowerClick={handleLowerClick}
+                            className={animationClass}
+                        />
                     )}
                 </div>
 
