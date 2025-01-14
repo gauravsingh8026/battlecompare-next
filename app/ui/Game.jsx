@@ -37,6 +37,7 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany}) =
                         (nextCounter > 1) && setCurrentCompany(x);
                         return response;
                     });
+                    setAnimationClass(window.innerWidth < 640 ? "slide-top" : "slide-left");
                 }, 500);
             }
             else
@@ -58,7 +59,7 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany}) =
         if (nextCompany.price > currentCompany.price) {
             setScore(score + 1);
             setCounter(counter + 1);
-            setAnimationClass(window.innerWidth < 640 ? "slide-top" : "slide-left");
+            setAnimationClass(null);
         } else {
             // alert("Game Over! Final Score: " + score);
             stopGame(score);
@@ -71,7 +72,7 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany}) =
         if (nextCompany.price < currentCompany.price) {
             setScore(score + 1);
             setCounter(counter + 1);
-            setAnimationClass(window.innerWidth < 640 ? "slide-top" : "slide-left");
+            setAnimationClass(null);
         } else {
             // alert("Game Over! Final Score: " + score);
             stopGame(score);
