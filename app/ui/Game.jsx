@@ -5,7 +5,7 @@ import { fetchStockData, logError } from "@/app/services/api";
 import Card from "@/app/ui/Card";
 import { useHighscore } from "@/app/context/HighscoreContex";
 import Loader from "@/app/game/loading";
-
+import "@/app/styles/animations.css";
 const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany}) => {
     console.info("Game Component Rendered");
     const [currentCompany, setCurrentCompany] = useState(firstCompany);
@@ -13,8 +13,9 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany}) =
     const [score, setScore] = useState(0);
     const [error, setError] = useState(null);
     const [counter, setCounter] = useState(0);
-
     const [showNextCompanyPrice, setShowNextCompanyPrice] = useState(false);
+    const [animationClass, setAnimationClass] = useState("");
+
     const { highscores } = useHighscore();
     const highscore = highscores.nasdaqStocks[variant] || 0;
 
@@ -49,29 +50,7 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany}) =
         }
     }, [stockSymbols]);
 
-    const fetchInitialData = useCallback(async () => {
-        console.info("Fetching initial data");
-        if (stockSymbols.length === 0) {
-            setError("No stock symbols provided.");
-            return;
-        }
-        try {
-            const response = await fetchStockData(stockSymbols[0]);
-            setCurrentCompany(response);
-            fetchNextCompany(1);
-        } catch (err) {
-
-            await logError(err);
-
-
-            const message = err.response?.data?.message || err.message || "Failed to load initial company data.";
-            console.error("inital symbol data load error:/n",err);
-            // setError(message);
-            throw err;
-        }
-
-
-    }, [fetchNextCompany, stockSymbols]);
+    
 
     const handleHigherClick = () => {
         if (!currentCompany || !nextCompany) return;
@@ -79,6 +58,7 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany}) =
         if (nextCompany.price > currentCompany.price) {
             setScore(score + 1);
             setCounter(counter + 1);
+            setAnimationClass(window.innerWidth < 640 ? "slide-top" : "slide-left");
         } else {
             // alert("Game Over! Final Score: " + score);
             stopGame(score);
@@ -91,6 +71,7 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany}) =
         if (nextCompany.price < currentCompany.price) {
             setScore(score + 1);
             setCounter(counter + 1);
+            setAnimationClass(window.innerWidth < 640 ? "slide-top" : "slide-left");
         } else {
             // alert("Game Over! Final Score: " + score);
             stopGame(score);
@@ -117,14 +98,16 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany}) =
             <div className=" flex flex-col h-full">
                
                 {/* Game Content */}
-                <div className="flex-grow grid grid-cols-1 sm:grid-cols-2 bg-gray-100">
+                <div className="flex-grow grid grid-cols-1 sm:grid-cols-2 ">
                     {currentCompany && (
-                        <Card company={currentCompany} known={true} />
+                        <Card company={currentCompany} known={true} className={animationClass} />
                     )}
 
                     {!nextCompany && <Loader />}
                     {nextCompany && (
-                        <Card company={nextCompany} known={showNextCompanyPrice} handleHigherClick={handleHigherClick} handleLowerClick={handleLowerClick} />
+                        <Card company={nextCompany} known={showNextCompanyPrice} handleHigherClick={handleHigherClick} handleLowerClick={handleLowerClick}
+                            className={animationClass}
+                        />
                     )}
                 </div>
 

@@ -2,8 +2,9 @@
 import Image from "next/image";
 // import { Suspense } from "react";
 
-export default function Card({ company, known, handleHigherClick, handleLowerClick }) {
-    return (<div className={`relative  ${known ? 'theme-bg' : 'theme-secondary-bg'}  p-4  shadow-md w-full text-center flex flex-col items-center justify-center`} >
+export default function Card({ company, known, handleHigherClick, handleLowerClick, className }) {
+    return (<div className={`relative  ${known ? 'theme-bg' : 'theme-secondary-bg'}  p-4  shadow-md w-full text-center flex flex-col items-center justify-center ${className}`} >
+        
         {/* Centered Logo */}
         <div className=" logo-container absolute top-[10px] left-1/2 transform -translate-x-1/2">
 
@@ -16,11 +17,7 @@ export default function Card({ company, known, handleHigherClick, handleLowerCli
 
             />
 
-            {/* <img
-                src={company.image}
-                alt="Logo"
-                className="w-20 h-20 sm:w-32 sm:h-32"
-            /> */}
+          
         </div>
 
         {/* Content */}
