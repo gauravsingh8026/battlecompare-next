@@ -1,12 +1,12 @@
 'use client';
 import React, { useEffect, useState } from "react";
 import Game from "@/app/ui/Game";
-import { fetchNasdaqSymbols, fetchPopularNasdaqSymbols } from "@/app/services/api";
+import { fetchNasdaqSymbols, fetchPopularNasdaqSymbols, fetchStockData } from "@/app/services/api";
 import { useHighscore } from "@/app/context/HighscoreContex";
 
 import Loader from "@/app/game/loading";
 import Link from "next/link";
-export default function NasdaqPriceGame({ variantParam, searchParams, initialSymbols }) {
+export default function NasdaqPriceGame({ variantParam, searchParams, initialSymbols, firstCompany, secondCompany }) {
     console.info("NasdaqPriceGame Component Rendered");
     const again = searchParams?.again || null; // ✅ Fix applied
     // console.log(router);
@@ -16,11 +16,14 @@ export default function NasdaqPriceGame({ variantParam, searchParams, initialSym
     const [variant, setVariant] = useState(variantParam);
     const [currentScore, setCurrentScore] = useState(0);
     const [restartKey, setRestartKey] = useState(null);
+    const [currentCompany, setCurrentCompany] = useState(firstCompany);
+    const [nextCompany, setNextCompany] = useState(secondCompany);
     const stopGame = (currentScore) => {
         setSymbols(null);
         updateHighscore("nasdaqStocks", variant, currentScore);
         setVariant(null);
         setCurrentScore(currentScore);
+        // setCounter(0)
     };
     const startGame = async () => {
         // setVariant("easy");
@@ -28,6 +31,10 @@ export default function NasdaqPriceGame({ variantParam, searchParams, initialSym
         if (!symbols) {
             
             const symbols = await fetchPopularNasdaqSymbols();
+            const company1 = await fetchStockData(symbols[0]);
+            const company2 = await fetchStockData(symbols[1]);
+            setCurrentCompany(company1);
+            setNextCompany(company2);
             setSymbols(symbols);
         }
     };
@@ -37,6 +44,10 @@ export default function NasdaqPriceGame({ variantParam, searchParams, initialSym
         // setVariant("difficult");
         if (!symbols) {
             const symbols = await fetchNasdaqSymbols();
+            const company1 = await fetchStockData(symbols[0]);
+            const company2 = await fetchStockData(symbols[1]);
+            setCurrentCompany(company1);
+            setNextCompany(company2);
             setSymbols(symbols);
         }
     };
@@ -125,7 +136,7 @@ export default function NasdaqPriceGame({ variantParam, searchParams, initialSym
             )}
             {variant && !symbols && <Loader />}
             {variant && symbols && (
-                <Game stockSymbols={symbols} stopGame={stopGame} variant={variant} />
+                <Game stockSymbols={symbols} stopGame={stopGame} variant={variant} firstCompany={currentCompany} secondCompany={nextCompany}/>
             )}
         </>
     );

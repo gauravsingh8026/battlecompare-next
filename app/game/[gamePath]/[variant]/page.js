@@ -7,6 +7,7 @@ import NasdaqPriceGame from "@/app/ui/NasdaqPriceGame";
 import {
   fetchNasdaqSymbols,
   fetchPopularNasdaqSymbols,
+  fetchStockData,
 } from "@/app/services/api";
 
 export async function generateMetadata({ params }) {
@@ -62,10 +63,12 @@ export default async function Page({ params,searchParams }) {
   switch (gamePath) {
     case "nasdaq-price":
       
-      const symbols = variant ==='easy'? await fetchPopularNasdaqSymbols() : await fetchNasdaqSymbols();
+      const symbols = variant === 'easy' ? await fetchPopularNasdaqSymbols() : await fetchNasdaqSymbols();
+      const firstCompany = await fetchStockData(symbols[0]);
+      const secondCompany = await fetchStockData(symbols[1]);
       return (
         
-       <NasdaqPriceGame variantParam={variant} searchParams={await searchParams} initialSymbols={symbols}/>
+        <NasdaqPriceGame variantParam={variant} searchParams={await searchParams} initialSymbols={symbols} firstCompany={ firstCompany} secondCompany = {secondCompany} />
       );
     default:
       redirect("/404");
