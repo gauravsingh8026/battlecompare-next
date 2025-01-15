@@ -15,15 +15,15 @@ const GameSelection = () => {
                         <div className="text-2xl font-semibold mb-4 theme-heading">
                             {game.name}
                         </div>
-                        <div className="flex justify-between mb-4">
+                        <div className="flex justify-center flex-wrap mb-4 gap-2">
                             {game.variants &&
                                 game.variants.map((variant) => (
                                     <div
                                         key={`${game.key}-${variant}`}
-                                        className="flex flex-col items-stretched"
+                                        className="flex flex-col items-center"
                                     >
                                         <Link href={`/game/${game.path}/${variant}`}>
-                                            <button className="rounded mb-2 w-full capitalize theme-btn-primary">
+                                            <button className="rounded mb-2  capitalize theme-btn-primary">
                                                 {variant}
                                             </button>
                                         </Link>

@@ -3,7 +3,25 @@ import React, { useState, useEffect } from "react";
 import { collection, query, orderBy, onSnapshot } from "firebase/firestore";
 import { db } from "@/app/services/firebase";
 import { TfiCup } from "react-icons/tfi";
-import Loading from "../leaderboard/loading";
+const TableLoader = () => {
+    return <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {[...Array(6)].map((_, index) => (
+            <div
+                key={index}
+                className="relative flex items-center px-5 py-4 rounded-lg shadow-md theme-secondary-bg"
+            >
+                {/* Avatar Placeholder */}
+                <div className="flex-none w-12 h-12 mr-4 rounded-full bg-gray-300 dark:bg-gray-700"></div>
+
+                {/* Text Placeholder */}
+                <div className="flex-1">
+                    <div className="h-4 bg-gray-300 dark:bg-gray-700 w-3/4 mb-2 rounded"></div>
+                    <div className="h-3 bg-gray-300 dark:bg-gray-700 w-1/2 rounded"></div>
+                </div>
+            </div>
+        ))}
+    </div>
+}
 const Leaderboard = ({ game, defaultVariant, initialData }) => {
     const [activeTab, setActiveTab] = useState(0);
     const [leaderboardData, setLeaderboardData] = useState(initialData);
@@ -59,7 +77,7 @@ const Leaderboard = ({ game, defaultVariant, initialData }) => {
 
             <div>
                 {loading ? (
-                    <Loading />
+                    <TableLoader />
                 ) : error ? (
                     <p className="text-red-500 text-center font-semibold">{error}</p>
                 ) : leaderboardData.length === 0 ? (
