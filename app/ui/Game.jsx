@@ -113,12 +113,17 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany }) 
                 {/* Game Content */}
                 <div className="flex-grow grid grid-cols-1 sm:grid-cols-2 realtive">
                     {currentCompany && (
-                        <Card company={currentCompany} known={true} className={animationClass} />
+                        <div className="relative h-full">
+
+                            <Card company={currentCompany} known={true} className={animationClass} />
+                            {/* Middle Element */}
+                            {result && <div className="absolute bottom-[-2rem] left-1/2 -translate-x-1/2 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 sm:left-auto sm:right-[-4rem]
+                               z-10 bg-gradient-to-r from-[var(--secondary-content)] to-[var(--primary-content)] p-3 rounded-full shadow-md 
+                               text-2xl sm:text-3xl font-bold text-primary">
+                                {result || "VS"} {/* result can be "✅" or "❌" */}
+                            </div>}
+                        </div>
                     )}
-                    {/* Middle Element */}
-                    {result && <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 bg-gradient-to-r from-[var(--secondary-content)] to-[var(--primary-content)] p-2 sm:p-4 rounded-full shadow-md text-2xl sm:text-3xl font-bold primary-text">
-                        {result || "VS"} {/* result can be "✅" or "❌" */}
-                    </div>}
                     {!nextCompany && <Loader />}
                     {nextCompany && (
                         <Card company={nextCompany} known={showNextCompanyPrice} handleHigherClick={handleHigherClick} handleLowerClick={handleLowerClick}
