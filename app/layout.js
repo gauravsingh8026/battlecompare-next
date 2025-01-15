@@ -6,6 +6,7 @@ import { HighscoreProvider } from "@/app/context/HighscoreContex";
 import { ThemeProvider } from "@/app/context/ThemeContext";
 import Header from "@/app/ui/Header";
 import React from "react";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -21,6 +22,18 @@ export async function generateMetadata({ params, searchParams }) {
     title: "BattleCompare",
   };
 }
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ECEFF1" },
+    { media: "(prefers-color-scheme: dark)", color: "#111827" },
+  ],
+  // Also supported but less commonly used
+  // interactiveWidget: 'resizes-visual',
+};
 
 export default function RootLayout({ children }) {
   return (
@@ -34,6 +47,7 @@ export default function RootLayout({ children }) {
               <Header />
               <main className="h-mainheight px-4 pt-4 sm:px-6 sm:pt-6 overflow-x-hidden">
                 {children}
+                <SpeedInsights />
               </main>
             </ThemeProvider>
           </HighscoreProvider>

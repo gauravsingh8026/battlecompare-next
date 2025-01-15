@@ -9,7 +9,9 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@vercel/speed-insights": "^1.1.0",
     "axios": "^1.7.9",
+    "countup.js": "^2.8.0",
     "firebase": "^11.1.0",
     "framer-motion": "^11.15.0",
     "js-cookie": "^3.0.5",

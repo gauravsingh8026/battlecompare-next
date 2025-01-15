@@ -1,8 +1,20 @@
 
 import Image from "next/image";
 // import { Suspense } from "react";
-
-export default function Card({ company, known, handleHigherClick, handleLowerClick, className }) {
+import { useEffect, useRef } from "react";
+import { CountUp } from "countup.js";
+export default function Card({ company, known, handleHigherClick, handleLowerClick, className, second=false }) {
+    const priceRef = useRef(null);
+    useEffect(() => {
+        if (second && known && priceRef.current) {
+            const countUp = new CountUp(priceRef.current, company.price, { startVal: 0, duration: 1 });
+            if (!countUp.error) {
+                countUp.start();
+            } else {
+                console.error(countUp.error);
+            }
+        }
+    }, [known, company.price]);
     return (<div className={` ${known ? 'theme-bg' : 'theme-secondary-bg'}  p-8  shadow-md w-full text-center flex flex-col items-center justify-center sm:justify-start ${className}`} >
         
         {/* Centered Logo */}
@@ -25,7 +37,7 @@ export default function Card({ company, known, handleHigherClick, handleLowerCli
             <h2 className="text-base sm:text-2xl font-bold primary-text">{company.companyName}</h2>
             <p className="primary-text font-semibold text-base sm:text-2xl">{company.industry}</p>
             <p className="primary-text text-base">{company.country}</p>
-            {(known || process.env.NODE_ENV === 'development') && <p className=" text-2xl sm:text-3xl font-bold primary-text mt-2 sm:mt-4">Current Price: ${company.price.toFixed(2)}</p>}
+            {(known) && <p className=" text-2xl sm:text-3xl font-bold primary-text mt-2 sm:mt-4">Price: ${second ? <span ref={priceRef}></span> : <span>{Math.round(company.price)}</span>}</p>}
         </div>
 
         {/* Buttons */}

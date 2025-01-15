@@ -24,7 +24,7 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany }) 
         setShowNextCompanyPrice(true);
         setTimeout(() => {
             stopGame(score);
-        }, 1000);
+        }, 1500);
     }
 
     const fetchNextCompany = useCallback(async (nextCounter) => {
@@ -47,7 +47,7 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany }) 
                         return response;
                     });
                     setAnimationClass(window.innerWidth < 640 ? "slide-top" : "slide-left");
-                }, 500);
+                }, 2000);
 
             }
             else {
@@ -123,6 +123,7 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany }) 
                     {nextCompany && (
                         <Card company={nextCompany} known={showNextCompanyPrice} handleHigherClick={handleHigherClick} handleLowerClick={handleLowerClick}
                             className={animationClass}
+                            second={true}
                         />
                     )}
                 </div>
