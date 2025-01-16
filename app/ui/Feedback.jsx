@@ -6,8 +6,9 @@ import { useUser } from "@/app/context/UserContext";
 const Feedback = () => {
     const {  loggedIn } = useUser();
     return (
-        <div className="p-8 w-full sm:w-96 theme-secondary-bg shadow-md rounded-md">
+        <>
             {loggedIn ? (
+                    <div className="p-8 w-full sm:w-96 theme-secondary-bg shadow-md rounded-md">
                 <form className="flex flex-col space-y-4">
                     <textarea 
                         placeholder="Your feedback" 
@@ -21,17 +22,19 @@ const Feedback = () => {
                         Submit
                     </button>
                 </form>
+                </div>
             ) : (
-                <div className="flex flex-col space-y-4">
+                <div className="flex flex-col space-y-4 w-full sm:w-96">
                     <Link href="/login">
                             <button className="theme-btn-primary w-full">Login</button>
                     </Link>
                     <Link href="/signup">
-                            <button className="theme-btn-primary w-full">Sign Up</button>
+                            <button className="theme-btn-secondary w-full">Sign Up</button>
                     </Link>
                 </div>
             )}
-        </div>
+            
+        </>
     );
 };
 
