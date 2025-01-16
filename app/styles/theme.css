@@ -1,4 +1,8 @@
 /* Global Theme Classes */
+body{
+  @apply bg-gradient-to-b from-60% from-primaryContent to-secondaryContent;
+}
+
 .theme-bg {
   @apply bg-[var(--primary-content)] text-[var(--primary-text)];
 }
@@ -6,7 +10,9 @@
 .theme-heading {
   @apply text-xl sm:text-2xl font-bold text-[var(--primary-text)];
 }
-
+.theme-subtitle{
+  @apply text-sm text-[var(--primary-text)] opacity-80;
+}
 .theme-paragraph {
   @apply text-lg text-[var(--primary-text)] opacity-80;
 }

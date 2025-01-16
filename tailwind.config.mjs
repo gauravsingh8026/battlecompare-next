@@ -9,22 +9,21 @@ export default {
   theme: {
     extend: {
       colors: {
-        light: {
-          bg: "#ffffff",
-          text: "#000000",
-          primary: "#4CAF50",
-          secondary: "#2C3E50",
-        },
-        dark: {
-          bg: "#1A1A1A",
-          text: "#ffffff",
-          primary: "#76C7C0",
-          secondary: "#34495E",
-        },
+        themebg: "var(--background)",
+
+        primaryContent: "var(--primary-content)",
+        secondaryContent: "var(--secondary-content)",
+        foreground: "var(--foreground)",
+        primaryText: "var(--primary-text)",
+        secondaryText: "var(--secondary-text)",
+        primary: "var(--primary)",
+        secondary: "var(--secondary)",
+        onPrimary: "var(--on-primary)",
+        onSecondary: "var(--on-secondary)",
       },
       height: {
-        mainheight: "calc(100vh - 72px)",
-      }
+        mainheight: "calc(100vh - 74px)",
+      },
     },
   },
   plugins: [],
