@@ -6,6 +6,7 @@ import { useHighscore } from "@/app/context/HighscoreContex";
 
 import Loader from "@/app/game/loading";
 import Link from "next/link";
+import { RiArrowGoBackLine } from "react-icons/ri";
 export default function NasdaqPriceGame({ variantParam, searchParams, initialSymbols, firstCompany, secondCompany }) {
     console.info("NasdaqPriceGame Component Rendered");
     const again = searchParams?.again || null; // ✅ Fix applied
@@ -83,53 +84,47 @@ export default function NasdaqPriceGame({ variantParam, searchParams, initialSym
                         Game Over! Start again?
                     </div>
 
-                    <div className="flex justify-center items-center gap-6">
+                    <div className="flex justify-center flex-wrap  gap-2">
                         <div>
                             <Link
                                 href={`/game/nasdaq-price/easy?again=${generateRestartKey()}`}
                             >
                                 <button
-                                    className="theme-btn-primary font-bold py-2 px-4 rounded mr-4"
+                                    className="theme-btn-primary"
                                 >
-                                    Easy
+                                    Easy&nbsp;<sup className="text-sm px-1 text-secondaryText  rounded-full bg-secondaryContent"><span>{highscores.nasdaqStocks.easy}</span></sup>
                                 </button>
                             </Link>
-                            <p className=" primary-text text-sm font-bold text-center">
-                                High Score : {highscores.nasdaqStocks.easy}
-                            </p>
+                            
                         </div>
                         <div>
                             <Link
                                 href={`/game/nasdaq-price/difficult?again=${generateRestartKey()}`}
                             >
                                 <button
-                                    className="theme-btn-primary font-bold py-2 px-4 rounded"
+                                    className="theme-btn-primary"
                                 >
-                                    Difficult
+                                    Difficult&nbsp;<sup className="text-sm px-1 text-secondaryText  rounded-full bg-secondaryContent"><span>{highscores.nasdaqStocks.difficult}</span></sup>
                                 </button>
                             </Link>
-                            <p className="primary-text text-sm font-bold text-center">
-                                High Score : {highscores.nasdaqStocks.difficult}
-                            </p>
+                            
                         </div>
                         <div>
                             <Link
                                 href={`/leaderboard/nasdaq-price/`}
                             >
                                 <button
-                                    className="theme-btn-secondary font-bold rounded"
+                                    className="theme-btn-secondary"
                                 >
                                     Leaderboard
                                 </button>
                             </Link>
-                            <p className="primary-text text-sm font-bold text-center">
-                                Rank : 1
-                            </p>
+                            
                         </div>
                     </div>
                     <Link href="/" className="mt-4">
                         <button className="theme-btn-secondary font-bold py-2 px-4 rounded">
-                            Try Another Game
+                            <RiArrowGoBackLine className="inline-block -mt-1 mr-2" />Back
                         </button>
                     </Link>
                 </div>

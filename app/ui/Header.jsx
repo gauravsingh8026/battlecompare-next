@@ -18,7 +18,7 @@ export default function Header({ params }) {
 
 
     return (
-        <header className=" p-2 sm:p-4 flex justify-between items-center shadow-md">
+        <header className=" p-2 sm:p-4 flex justify-between items-center shadow-md border-b-[2px] border-secondary border-opacity-20">
             <div className="flex gap-4 items-center">
                 {/* Home Button */}
 
@@ -26,7 +26,7 @@ export default function Header({ params }) {
                     <FaHome />
             </Link>
             {/* Animated Title */}
-            <motion.h1
+            <motion.h2
                 key={pageTitle} 
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -35,10 +35,16 @@ export default function Header({ params }) {
                     className="font-bold theme-heading"
             >
                 {pageTitle}
-            </motion.h1>
+            </motion.h2>
             </div>
 
-            <div className="flex gap-4 items-center">
+            <motion.div
+                key="headerButtons"
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 10 }}
+                transition={{ duration: 0.5 }}
+                className="flex gap-4 items-center">
                 <ThemeSwitcher/>
                 
                 {/* Profile/Login */}
@@ -61,7 +67,7 @@ export default function Header({ params }) {
                             Login
                         </span></Link>
                 )}
-            </div>
+            </motion.div>
         </header>
     );
 }

@@ -65,7 +65,7 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany }) 
     const handleHigherClick = () => {
         if (!currentCompany || !nextCompany) return;
 
-        if (nextCompany.price > currentCompany.price) {
+        if (nextCompany.price >= currentCompany.price) {
 
             setScore(score + 1);
             setCounter(counter + 1);
@@ -79,7 +79,7 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany }) 
     const handleLowerClick = () => {
         if (!currentCompany || !nextCompany) return;
 
-        if (nextCompany.price < currentCompany.price) {
+        if (nextCompany.price <= currentCompany.price) {
 
             setScore(score + 1);
             setCounter(counter + 1);
@@ -119,7 +119,7 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany }) 
                             {/* Middle Element */}
                             {result && <div className="absolute bottom-[-2rem] left-1/2 -translate-x-1/2 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 sm:left-auto sm:right-[-4rem]
                                z-10 bg-gradient-to-r from-[var(--secondary-content)] to-[var(--primary-content)] p-3 rounded-full shadow-md 
-                               text-2xl sm:text-3xl font-bold text-primary">
+                               text-2xl sm:text-3xl font-bold primary-text">
                                 {result || "VS"} {/* result can be "✅" or "❌" */}
                             </div>}
                         </div>

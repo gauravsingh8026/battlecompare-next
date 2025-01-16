@@ -9,7 +9,7 @@ import {
   fetchPopularNasdaqSymbols,
   fetchStockData,
 } from "@/app/services/api";
-
+import Head from "next/head";
 export async function generateMetadata({ params }) {
   const { gamePath, variant } = await params;
   const game = gameVarinats.find((game) => game.path === gamePath);
@@ -26,6 +26,8 @@ export async function generateMetadata({ params }) {
     title: `${gameTitle} - ${difficultyTitle} | BattleCompare`,
     description: `Play the ${gameTitle} in ${difficultyTitle}. Test your stock market knowledge and guess stock prices!`,
     keywords: `NASDAQ game, stock price guessing, ${difficultyTitle}, financial education, investment games`,
+    // canonical: `https://battlecompare.vercel.app/game/${gamePath}`,
+    canonicalUrl: `https://battlecompare.vercel.app/game/${gamePath}`,
     openGraph: {
       title: `${gameTitle} - ${difficultyTitle}`,
       description: `Challenge yourself in ${difficultyTitle} mode and guess stock prices correctly!`,
@@ -67,8 +69,23 @@ export default async function Page({ params,searchParams }) {
       const firstCompany = await fetchStockData(symbols[0]);
       const secondCompany = await fetchStockData(symbols[1]);
       return (
-        
-        <NasdaqPriceGame variantParam={variant} searchParams={await searchParams} initialSymbols={symbols} firstCompany={ firstCompany} secondCompany = {secondCompany} />
+        <>
+          <Head>
+            
+            <link
+              rel="canonical"
+              href={`https://battlecompare.vercel.app/game/${gamePath}`}
+              key="canonical"
+            />
+          </Head>
+          <NasdaqPriceGame
+            variantParam={variant}
+            searchParams={await searchParams}
+            initialSymbols={symbols}
+            firstCompany={firstCompany}
+            secondCompany={secondCompany}
+          />
+        </>
       );
     default:
       redirect("/404");
