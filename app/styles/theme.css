@@ -1,6 +1,6 @@
 /* Global Theme Classes */
 body{
-  @apply bg-gradient-to-b from-60% from-primaryContent to-secondaryContent;
+  @apply bg-gradient-to-b from-40% from-primaryContent to-secondaryContent;
 }
 
 .theme-bg {
