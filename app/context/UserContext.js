@@ -22,7 +22,7 @@ export const UserProvider = ({ children }) => {
       if (user) {
         setLoggedIn(true);
         const { displayName, email, photoURL, uid } = user;
-        setUser({ displayName: displayName || email, email, photoURL, uid });
+        setUser({ displayName: displayName || email.split('@')[0], email, photoURL, uid });
       } else {
         setLoggedIn(false);
         setUser({ displayName: "Guest" });
