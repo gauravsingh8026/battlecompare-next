@@ -21,8 +21,11 @@ export default {
         onPrimary: "var(--on-primary)",
         onSecondary: "var(--on-secondary)",
       },
+      spacing: {
+        headerHight: "var(--header-height)",
+      },
       height: {
-        mainheight: "calc(100vh - 79px)",
+        mainheight: "calc(100vh - var(--header-height))",
       },
     },
   },

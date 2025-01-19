@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 
 export function useResponsive() {
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(true);
 
   useEffect(() => {
     const checkIsMobile = () => {

@@ -2,6 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
+:root{
+  --header-height:79px;
+}
 /* Default (Light Theme) */
 :root , [data-theme="light-light"] {
   --background: #ECEFF1;
