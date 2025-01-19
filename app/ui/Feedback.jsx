@@ -79,7 +79,9 @@ const Feedback = () => {
                     </form>
                 </div>
             ) : (
-                <div className="flex flex-col space-y-4 w-full sm:w-96">
+                    <div className="flex flex-col space-y-4 w-full sm:w-96">
+                        <p className='theme-paragraph'>Sign up or log in to compete with the best!</p>
+                       
                     <Link href="/login">
                         <button className="theme-btn-primary w-full">Login</button>
                     </Link>

@@ -12,6 +12,8 @@ export const getPageTitle = (pathname) => {
                 return "BattleCompare";
             case "/login":
                 return "Login";
+            case "/signup":
+                return "Sign Up";
             case "/signout":
                 return "Sign Out";
             case "/profile":

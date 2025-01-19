@@ -4,6 +4,8 @@ import { collection, query, orderBy, onSnapshot } from "firebase/firestore";
 import { db } from "@/app/services/firebase";
 import { TfiCup } from "react-icons/tfi";
 import Avatar from "./Avatar";
+import { useUser } from "../context/UserContext";
+import ReplaceWithLinks from "../utils/ReplaceWithLinks";
 const TableLoader = () => {
     return <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {[...Array(6)].map((_, index) => (
@@ -23,12 +25,12 @@ const TableLoader = () => {
         ))}
     </div>
 }
-const Leaderboard = ({ game, defaultVariant, initialData }) => {
+const Leaderboard = ({ game, defaultVariant, initialData,phrase }) => {
     const [activeTab, setActiveTab] = useState(0);
     const [leaderboardData, setLeaderboardData] = useState(initialData);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
-
+    const {user, loggedIn} = useUser();
     const variants = game?.variants || [];
 
 
@@ -75,7 +77,7 @@ const Leaderboard = ({ game, defaultVariant, initialData }) => {
                     </button>
                 ))}
             </div>
-
+            {phrase && !loggedIn && <p className="text-center theme-paragraph mb-4"><ReplaceWithLinks text={phrase}/></p>}
             <div>
                 {loading ? (
                     <TableLoader />
@@ -88,7 +90,7 @@ const Leaderboard = ({ game, defaultVariant, initialData }) => {
                         {leaderboardData.map((entry, index) => (
                             <div
                                 key={entry.id}
-                                className={`relative flex items-center px-5 py-4 rounded-lg shadow-md transition-all duration-300 ${index === 0
+                                className={`relative flex items-center px-5 py-4 rounded-lg shadow-md transition-all duration-300 border-2 ${entry.userId === user.uid ? "border-dashed":"border-transparent"} ${index === 0
                                         ? "theme-gold-bg"
                                         : index === 1
                                             ? "theme-silver-bg"

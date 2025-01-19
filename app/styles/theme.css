@@ -14,7 +14,7 @@ body{
   @apply text-sm text-[var(--primary-text)] opacity-80;
 }
 .theme-paragraph {
-  @apply text-lg text-[var(--primary-text)] opacity-80;
+  @apply text-lg text-[var(--primary-text)] opacity-90;
 }
 .theme-gold-bg{
   @apply bg-yellow-500 text-black;

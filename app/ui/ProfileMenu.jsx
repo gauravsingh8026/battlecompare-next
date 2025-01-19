@@ -44,7 +44,7 @@ export function ProfileMenu({ isOpen, onClose, isMobile, menuRef }) {
                     <ul className="space-y-2">
                         {menuItems.map((item, index) => (
                             <li key={index}>
-                                <Link d
+                                <Link
                                     href={ item.href}
                                     className="flex items-center p-2 rounded-lg text-foreground hover:bg-primary transition-colors duration-200"
                                 >
