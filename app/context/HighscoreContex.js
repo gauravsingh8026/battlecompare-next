@@ -5,6 +5,7 @@ import Cookies from "js-cookie";
 import { doc, getDoc, setDoc } from "firebase/firestore";
 import { db } from "@/app/services/firebase"; // Import Firebase Firestore
 import { useUser } from "@/app/context/UserContext";
+import { Phetsarath } from "next/font/google";
 
 // Define your game and variant structure
 const initialScores = {
@@ -68,6 +69,7 @@ export const HighscoreProvider = ({ children }) => {
           await setDoc(docRef, {
             userId: user.uid,
             userName: user.displayName,
+            photoURL: user.photoURL,
             score: score,
             timestamp: Date.now()
           }, { merge: true }); // Use merge to prevent overwriting other fields.

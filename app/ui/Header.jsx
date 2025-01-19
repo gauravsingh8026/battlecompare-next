@@ -12,6 +12,7 @@ import React, { useState,useRef, useEffect } from "react";
 import { getPageTitle } from "@/app/utils/path";
 import { ProfileMenu } from './ProfileMenu';
 import { useResponsive } from '../hooks/useResponsive';
+import Avatar from "./Avatar";
 export default function Header({ params }) {
 
     const pathname = usePathname();
@@ -45,7 +46,7 @@ export default function Header({ params }) {
     }, [isMenuOpen, isMobile]);
 
     return (
-        <header className=" p-2 sm:p-4 flex justify-between items-center shadow-md border-b-[2px] border-secondary border-opacity-20">
+        <header role="banner" className=" p-2 sm:p-4 flex justify-between items-center shadow-md border-b-[2px] border-secondary border-opacity-20">
             <div className="flex gap-4 items-center">
                 {/* Home Button */}
 
@@ -79,16 +80,17 @@ export default function Header({ params }) {
                     <div className="relative">
                         <button
                             onClick={toggleMenu}
-                            className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+                            
                             ref={avatarRef}
                         >
-                            <motion.img
+                            <Avatar imageUrl={user.photoURL} name={user.displayName} />
+                            {/* <motion.img
                                 src={user.photoURL || "/avatar.svg"}
                                 className="max-w-10 h-10 rounded-full border-2 object-cover"
                                 initial={{ opacity: 0, scale: 0.8 }}
                                 animate={{ opacity: 1, scale: 1 }}
                                 transition={{ duration: 0.3 }}
-                            />
+                            /> */}
                         </button>
                         <ProfileMenu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} isMobile={isMobile} menuRef={menuRef} />
                     </div>

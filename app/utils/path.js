@@ -18,6 +18,10 @@ export const getPageTitle = (pathname) => {
                 return "Profile";
             case "/settings":
                 return "Settings";
+            case "/privacy":
+                return "Privacy Policy";
+            case "/terms":
+                return "Terms & Conditions";
             default:
                 return "404 Not Found";
         }

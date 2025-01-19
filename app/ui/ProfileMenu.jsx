@@ -40,11 +40,11 @@ export function ProfileMenu({ isOpen, onClose, isMobile, menuRef }) {
             )}
             <div className="p-4">
                 <h2 className="text-2xl font-bold mb-4">Hello, { user.displayName}!</h2>
-                <nav>
+                <div>
                     <ul className="space-y-2">
                         {menuItems.map((item, index) => (
                             <li key={index}>
-                                <Link
+                                <Link d
                                     href={ item.href}
                                     className="flex items-center p-2 rounded-lg text-foreground hover:bg-primary transition-colors duration-200"
                                 >
@@ -54,7 +54,7 @@ export function ProfileMenu({ isOpen, onClose, isMobile, menuRef }) {
                             </li>
                         ))}
                     </ul>
-                </nav>
+                </div>
             </div>
         </div>
     );
