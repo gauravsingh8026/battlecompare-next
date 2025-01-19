@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { User, Edit, LogOut, Shield, FileText, Smartphone } from 'lucide-react';
 import { useUser } from '../context/UserContext';
 import Link from 'next/link';
@@ -20,11 +20,19 @@ const menuItems = [
 ];
 
 export function ProfileMenu({ isOpen, onClose, isMobile, menuRef }) {
-    const {user} = useUser();
+    const { user } = useUser();
+    useEffect(() => {
+        if (isMobile) {
+            document.body.style.overflow = isOpen ? 'hidden' : '';
+        }
+        return () => {
+            document.body.style.overflow = '';
+        };
+    }, [isOpen, isMobile]);
     const menuClasses = isMobile
         ? `fixed inset-0 bg-secondaryContent z-50 transform transition-transform duration-300 ease-in-out ${isOpen ? 'translate-y-0' : 'translate-y-full'
         }`
-        : `absolute right-0 top-16 w-64 bg-secondaryContent rounded-lg shadow-lg transform transition-transform duration-300 ease-in-out ${isOpen ? 'scale-100 opacity-100' : 'scale-95 opacity-0'
+        : `absolute right-0 top-16 w-64 bg-secondaryContent rounded-lg shadow-lg transform transition-transform duration-300 ease-in-out ${isOpen ? 'scale-100 opacity-100' : 'scale-95 opacity-0 pointer-events-none'
         }`;
 
     return (
@@ -47,6 +55,7 @@ export function ProfileMenu({ isOpen, onClose, isMobile, menuRef }) {
                                 <Link
                                     href={ item.href}
                                     className="flex items-center p-2 rounded-lg text-foreground hover:bg-primary transition-colors duration-200"
+                                    onClick={onClose}
                                 >
                                     <item.icon className="w-5 h-5 mr-3" />
                                     <span>{item.text}</span>

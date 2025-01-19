@@ -13,8 +13,9 @@ import { getPageTitle } from "@/app/utils/path";
 import { ProfileMenu } from './ProfileMenu';
 import { useResponsive } from '../hooks/useResponsive';
 import Avatar from "./Avatar";
-export default function Header({ params }) {
 
+export default function Header() {
+   
     const pathname = usePathname();
     const { user, signOut, loggedIn } = useUser();
     const pageTitle = getPageTitle(pathname);
@@ -22,9 +23,14 @@ export default function Header({ params }) {
     const { isMobile } = useResponsive();
     const menuRef = useRef(null);
     const avatarRef = useRef(null);
+
     const toggleMenu = () => {
         setIsMenuOpen(!isMenuOpen);
     };
+    // Close menu on route change
+    useEffect(() => {
+        setIsMenuOpen(false);
+    }, [pathname]);
     useEffect(() => {
         const handleClickOutside = (event) => {
             if (
@@ -38,15 +44,24 @@ export default function Header({ params }) {
                 setIsMenuOpen(false);
             }
         };
+        
 
+        const handleScroll = () => {
+            if (isMenuOpen) {
+                setIsMenuOpen(false);
+            }
+        };
         document.addEventListener('mousedown', handleClickOutside);
+        document.addEventListener('scroll', handleScroll);
+      
         return () => {
             document.removeEventListener('mousedown', handleClickOutside);
+            document.removeEventListener('scroll', handleScroll);
+           
         };
     }, [isMenuOpen, isMobile]);
-
     return (
-        <header role="banner" className=" p-2 sm:p-4 flex justify-between items-center shadow-md border-b-[2px] border-secondary border-opacity-20">
+        <header role="banner" className=" p-2 sm:p-4 flex justify-between items-center shadow-md border-b-[2px] border-secondary border-opacity-20 fixed top-0 left-0 right-0 z-50">
             <div className="flex gap-4 items-center">
                 {/* Home Button */}
 

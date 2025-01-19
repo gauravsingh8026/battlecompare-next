@@ -45,7 +45,10 @@ export default function RootLayout({ children }) {
           <HighscoreProvider>
             <ThemeProvider>
               <Header />
-              <main role="main" className=" h-mainheight  overflow-x-hidden">
+              <main
+                role="main"
+                className="px-2 h-mainheight  overflow-x-hidden mt-headerHight"
+              >
                 {children}
                 <SpeedInsights />
               </main>
