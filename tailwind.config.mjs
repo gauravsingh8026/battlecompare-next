@@ -22,7 +22,7 @@ export default {
         onSecondary: "var(--on-secondary)",
       },
       height: {
-        mainheight: "calc(100vh - 74px)",
+        mainheight: "calc(100vh - 79px)",
       },
     },
   },

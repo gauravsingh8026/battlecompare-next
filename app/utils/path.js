@@ -12,12 +12,18 @@ export const getPageTitle = (pathname) => {
                 return "BattleCompare";
             case "/login":
                 return "Login";
+            case "/signup":
+                return "Sign Up";
             case "/signout":
                 return "Sign Out";
             case "/profile":
                 return "Profile";
             case "/settings":
                 return "Settings";
+            case "/privacy":
+                return "Privacy Policy";
+            case "/terms":
+                return "Terms & Conditions";
             default:
                 return "404 Not Found";
         }

@@ -25,8 +25,8 @@ export async function generateMetadata({ params, searchParams }) {
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
+  maximumScale: 2,
+  userScalable: true,
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ECEFF1" },
     { media: "(prefers-color-scheme: dark)", color: "#111827" },
@@ -45,7 +45,7 @@ export default function RootLayout({ children }) {
           <HighscoreProvider>
             <ThemeProvider>
               <Header />
-              <main className=" h-mainheight px-4 pt-4 sm:px-6 sm:pt-6 overflow-x-hidden">
+              <main role="main" className=" h-mainheight  overflow-x-hidden">
                 {children}
                 <SpeedInsights />
               </main>

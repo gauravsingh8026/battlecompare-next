@@ -39,6 +39,19 @@ export async function generateMetadata({ params }) {
   };
 }
 
+const phrases = [
+  "Your wins deserve a name! Sign up to leave your mark on the leaderboard.",
+  "Secure your bragging rights—log in to make this score truly yours.",
+  "Be more than a guest! Sign up to join the ranks of top players.",
+  "Don’t let your score vanish! Log in to own it forever.",
+  "You’re crushing it! Log in to see how far you can go.",
+  "Unlock your full potential—create an account and climb higher!",
+  "Your rank is calling—sign up to cement your legacy.",
+  "Guest today, legend tomorrow — log in to make it official.",
+  "Turn your streak into a story. Sign up to save and share it!",
+  "Want to dominate the leaderboard? Sign up and show them who's boss!",
+  "Claim your spot! Sign up or log in to save your progress and compete with the best!",
+];
 
 
 export default async function LeaderboardPageWrapper({ params }) {
@@ -69,12 +82,14 @@ export default async function LeaderboardPageWrapper({ params }) {
   } catch (error) {
     console.error("Failed to fetch initial leaderboard:", error);
   }
+  
 
   return (
     <Leaderboard
       game={game}
       defaultVariant={defaultVariant}
       initialData={initialLeaderboardData}
+      phrase={phrases[Math.floor(Math.random() * phrases.length)]}
     />
   );
 }
