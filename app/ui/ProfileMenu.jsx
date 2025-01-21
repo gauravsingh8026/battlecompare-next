@@ -47,14 +47,14 @@ export function ProfileMenu({ isOpen, onClose, isMobile, menuRef }) {
                 </div>
             )}
             <div className="p-4">
-                <h2 className="text-2xl font-bold mb-4">Hello, { user.displayName}!</h2>
+                <h2 className="text-2xl text-primaryText font-bold mb-4">Hello, { user.displayName}!</h2>
                 <div>
                     <ul className="space-y-2">
                         {menuItems.map((item, index) => (
                             <li key={index}>
                                 <Link
                                     href={ item.href}
-                                    className="flex items-center p-2 rounded-lg text-foreground hover:bg-primary transition-colors duration-200"
+                                    className="flex items-center p-2 rounded-lg theme-link-secondary hover:bg-primaryContent transition-colors duration-200"
                                     onClick={onClose}
                                 >
                                     <item.icon className="w-5 h-5 mr-3" />

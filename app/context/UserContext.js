@@ -18,11 +18,11 @@ export const UserProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loggedIn, setLoggedIn] = useState(null);
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      if (user) {
+    const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
+      if (firebaseUser) {
         setLoggedIn(true);
-        const { displayName, email, photoURL, uid } = user;
-        setUser({ displayName: displayName || email.split('@')[0], email, photoURL, uid,emailVerified:user.emailVerified });
+        const { displayName, email, photoURL, uid } = firebaseUser;
+        setUser({ displayName: displayName || email.split('@')[0], email, photoURL:photoURL || '', uid,emailVerified:firebaseUser.emailVerified });
       } else {
         setLoggedIn(false);
         setUser({ displayName: "Guest" });
