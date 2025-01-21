@@ -1,23 +1,47 @@
 "use client"
 
 import { useState } from "react"
-import { User, Mail, Lock, Camera, Check, X } from "lucide-react"
+import { User, Mail, Lock, Camera, Check, X, Verified, BadgeX } from "lucide-react"
 import Link from "next/link"
 import { useUser } from "../context/UserContext"
+import { auth } from "../services/firebase"
 
 
 export default function ProfilePage() {
-    const {user} = useUser()
+    const { user, sendEmailVerification, updateUserProfile } = useUser()
     const [isEditing, setIsEditing] = useState(false)
-
-    const [profile, setProfile] = useState({...user})
-
-    const [newPassword, setNewPassword] = useState("")
+    const [profile, setProfile] = useState({ ...user })
+    const [verificationSent, setVerificationSent] = useState(false);
+    const firebaseUser = auth.currentUser;
 
     const handleEditClick = (e) => {
         e.preventDefault();
         e.stopPropagation();
         setIsEditing(true);
+    }
+
+    const handleVerifyClick = (e) => { 
+        e.preventDefault();
+        e.stopPropagation();
+        
+        const result = sendEmailVerification();
+        if (result.verificationSent)
+        {
+
+            setVerificationSent(true);
+        }
+        // sendEmailVerification(firebaseUser).then(() => {
+        //     console.log("Verification email sent");
+        //     setVerificationSent(true);
+        // }).catch((error) => {
+        //     console.error("Error sending verification email", error);
+        // });
+    }
+
+    const handleVerifiedClick = (e) => { 
+        e.preventDefault();
+        e.stopPropagation();
+        updateUserProfile();
     }
 
     const handleInputChange = (e) => {
@@ -27,14 +51,14 @@ export default function ProfilePage() {
 
     const handleSubmit = (e) => {
         e.preventDefault()
-        // Here you would typically send the updated profile to your backend
-        console.log("Updated profile:", profile)
-        console.log("New password:", newPassword)
-        setIsEditing(false)
+        updateUserProfile(profile)
+        
+        setIsEditing(false);
+        
     }
 
     return (
-        <div className="container mx-auto px-4 py-8">
+        <div className="container mx-auto px-4 py-4 sm:py-8">
             
             <div className="theme-bg rounded-lg shadow-md p-6">
                 <div className="flex flex-col md:flex-row items-center md:items-start mb-6">
@@ -46,7 +70,7 @@ export default function ProfilePage() {
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
                                     <label htmlFor="name" className="theme-subtitle block mb-1">
-                                        Name
+                                        Display Name
                                     </label>
                                     {isEditing ? (
                                         <input
@@ -60,7 +84,7 @@ export default function ProfilePage() {
                                     ) : (
                                         <p className="theme-paragraph flex items-center">
                                             <User className="mr-2" size={18} />
-                                                {profile.displayName}
+                                                {profile.displayName} 
                                         </p>
                                     )}
                                 </div>
@@ -68,7 +92,7 @@ export default function ProfilePage() {
                                     <label htmlFor="email" className="theme-subtitle block mb-1">
                                         Email
                                     </label>
-                                    {isEditing ? (
+                                    {isEditing && user.signUpMethod === "password" ? (
                                         <input
                                             type="email"
                                             id="email"
@@ -76,48 +100,26 @@ export default function ProfilePage() {
                                             value={profile.email}
                                             onChange={handleInputChange}
                                             className="w-full p-2 border rounded theme-bg"
+                                            readOnly = {user.signUpMethod !== "password"}
                                         />
                                     ) : (
-                                        <p className="theme-paragraph flex items-center">
+                                       <> <p className="theme-paragraph flex items-center">
                                             <Mail className="mr-2" size={18} />
                                             {profile.email}
                                                 {profile.emailVerified ? (
-                                                <Check className="ml-2 text-green-500" size={18} />
+                                                <Verified className="ml-2 text-blue-500" size={18} />
                                             ) : (
-                                                <X className="ml-2 text-red-500" size={18} />
-                                            )}
-                                        </p>
+                                                <BadgeX className="ml-2 text-red-500" size={18} />
+                                                )}
+                                                
+                                            </p>
+                                                {profile.emailVerified || (<p className="text-sm">Help us keep your account safe - <Link href='#'
+                                                    onClick={handleVerifyClick }
+                                                    className="theme-link-secondary">Verify your Email</Link> now!</p>)}
+                                            </>   
                                     )}
                                 </div>
-                                {isEditing && (
-                                    <>
-                                        <div>
-                                            <label htmlFor="avatar" className="theme-subtitle block mb-1">
-                                                Avatar URL
-                                            </label>
-                                            <input
-                                                type="text"
-                                                id="avatar"
-                                                name="avatar"
-                                                value={profile.photoURL}
-                                                onChange={handleInputChange}
-                                                className="w-full p-2 border rounded theme-bg"
-                                            />
-                                        </div>
-                                        <div>
-                                            <label htmlFor="newPassword" className="theme-subtitle block mb-1">
-                                                New Password
-                                            </label>
-                                            <input
-                                                type="password"
-                                                id="newPassword"
-                                                value={newPassword}
-                                                onChange={(e) => setNewPassword(e.target.value)}
-                                                className="w-full p-2 border rounded theme-bg"
-                                            />
-                                        </div>
-                                    </>
-                                )}
+                               
                             </div>
                             <div className="mt-6 flex justify-end">
                                 {isEditing ? (
@@ -130,15 +132,24 @@ export default function ProfilePage() {
                                         </button>
                                     </>
                                 ) : (
-                                    <a href="#" onClick={handleEditClick} className="theme-btn-primary">
+                                        verificationSent ? (
+                                            <>
+                                            <a href="#" onClick={handleVerifiedClick} className="theme-btn-secondary mr-2">
+                                                    I've Verified
+                                                </a>
+                                            <a href="#" onClick={()=>{setVerificationSent(false)}} className="theme-btn-primary">
+                                            Not Now
+                                                </a>
+                                            </>
+                                        ) : (<a href="#" onClick={handleEditClick} className="theme-btn-primary">
                                         Edit Profile
-                                    </a>
+                                    </a>)
                                 )}
                             </div>
                         </form>
                     </div>
                 </div>
-                {!isEditing && (
+                {/* {!isEditing && (
                     <div className="mt-6">
                         <h2 className="theme-subtitle mb-2">Actions</h2>
                         <div className="space-y-2">
@@ -158,7 +169,7 @@ export default function ProfilePage() {
                             </button>
                         </div>
                     </div>
-                )}
+                )} */}
             </div>
         </div>
     )
