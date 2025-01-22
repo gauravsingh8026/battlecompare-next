@@ -7,6 +7,7 @@ import { useHighscore } from "@/app/context/HighscoreContex";
 import Loader from "@/app/game/loading";
 import Link from "next/link";
 import { RiArrowGoBackLine } from "react-icons/ri";
+import ShareButtons from "./ShareButtons";
 export default function NasdaqPriceGame({ variantParam, searchParams, initialSymbols, firstCompany, secondCompany }) {
     console.info("NasdaqPriceGame Component Rendered");
     const again = searchParams?.again || null; // ✅ Fix applied
@@ -81,9 +82,11 @@ export default function NasdaqPriceGame({ variantParam, searchParams, initialSym
                         Score - {currentScore}
                     </div>
                     <div className="text-2xl font-semibold secondary-text">
-                        Game Over! Start again?
+                        Game Over! Share with friends.
                     </div>
-
+                    <div className="py-2">
+                        <ShareButtons/>
+                    </div>
                     <div className="flex justify-center flex-wrap  gap-2">
                         <div>
                             <Link
