@@ -1,18 +1,23 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { User, Mail, Lock, Camera, Check, X, Verified, BadgeX } from "lucide-react"
 import Link from "next/link"
 import { useUser } from "../context/UserContext"
-import { auth } from "../services/firebase"
+
 
 
 export default function ProfilePage() {
-    const { user, sendEmailVerification, updateUserProfile } = useUser()
+    const { user, sendVerificationMail, updateUserProfile } = useUser()
     const [isEditing, setIsEditing] = useState(false)
     const [profile, setProfile] = useState({ ...user })
     const [verificationSent, setVerificationSent] = useState(false);
-    const firebaseUser = auth.currentUser;
+   
+    useEffect(() => { 
+        setProfile({ ...user });
+        setIsEditing(false);
+        setVerificationSent(false);
+    },[user])
 
     const handleEditClick = (e) => {
         e.preventDefault();
@@ -20,28 +25,25 @@ export default function ProfilePage() {
         setIsEditing(true);
     }
 
-    const handleVerifyClick = (e) => { 
+    const handleVerifyClick = async (e) => { 
         e.preventDefault();
         e.stopPropagation();
         
-        const result = sendEmailVerification();
+        const result = await sendVerificationMail();
+        console.log(result);
         if (result.verificationSent)
         {
 
             setVerificationSent(true);
         }
-        // sendEmailVerification(firebaseUser).then(() => {
-        //     console.log("Verification email sent");
-        //     setVerificationSent(true);
-        // }).catch((error) => {
-        //     console.error("Error sending verification email", error);
-        // });
+      
     }
 
     const handleVerifiedClick = (e) => { 
         e.preventDefault();
         e.stopPropagation();
-        updateUserProfile();
+        updateUserProfile(profile);
+        
     }
 
     const handleInputChange = (e) => {
@@ -113,9 +115,14 @@ export default function ProfilePage() {
                                                 )}
                                                 
                                             </p>
-                                                {profile.emailVerified || (<p className="text-sm">Help us keep your account safe - <Link href='#'
+                                                {profile.emailVerified ||
+                                                    ( !verificationSent && (
+                                                        <p className="text-sm">Help us keep your account safe - <Link href='#'
                                                     onClick={handleVerifyClick }
-                                                    className="theme-link-secondary">Verify your Email</Link> now!</p>)}
+                                                        className="theme-link-secondary">Verify your Email</Link> now!</p>
+                                                    )
+                                                )
+                                                }
                                             </>   
                                     )}
                                 </div>
@@ -133,14 +140,17 @@ export default function ProfilePage() {
                                     </>
                                 ) : (
                                         verificationSent ? (
-                                            <>
-                                            <a href="#" onClick={handleVerifiedClick} className="theme-btn-secondary mr-2">
-                                                    I've Verified
-                                                </a>
-                                            <a href="#" onClick={()=>{setVerificationSent(false)}} className="theme-btn-primary">
-                                            Not Now
-                                                </a>
-                                            </>
+                                            <div className="flex flex-col lg:flex-row items-center gap-4">
+                                                <p className="text-sm mr-2">Verification email sent! Check your inbox and click the link to verify your email.</p>
+                                            <div>
+                                                <a href="#" onClick={handleVerifiedClick} className="theme-btn-secondary mr-2">
+                                                        I've Verified
+                                                    </a>
+                                                <a href="#" onClick={()=>{setVerificationSent(false)}} className="theme-btn-primary">
+                                                Not Now
+                                                    </a>
+                                            </div>
+                                            </div>
                                         ) : (<a href="#" onClick={handleEditClick} className="theme-btn-primary">
                                         Edit Profile
                                     </a>)

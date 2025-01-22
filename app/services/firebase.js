@@ -23,7 +23,7 @@ export const auth = getAuth(app)
 export const db = getFirestore(app)
 
 // For development, connect to the Firebase emulators
-if (process.env.NODE_ENV === 'development') {
+if (process.env.NODE_ENV === 'development' && process.env.NEXT_PUBLIC_FIREBASE_MODE === 'emulator') {
   connectAuthEmulator(auth, 'http://localhost:9099')
   connectFirestoreEmulator(db, 'localhost', 8080)
 }

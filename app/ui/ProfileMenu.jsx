@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { User, Edit, LogOut, Shield, FileText, Smartphone } from 'lucide-react';
+import { User, Edit, LogOut, Shield, FileText, Smartphone, Verified, BadgeX } from 'lucide-react';
 import { useUser } from '../context/UserContext';
 import Link from 'next/link';
 import packageJson from '@/package.json';
@@ -47,7 +47,12 @@ export function ProfileMenu({ isOpen, onClose, isMobile, menuRef }) {
                 </div>
             )}
             <div className="p-4">
-                <h2 className="text-2xl text-primaryText font-bold mb-4">Hello, { user.displayName}!</h2>
+                <h2 className="text-2xl text-primaryText font-bold mb-0">Hello, {user.displayName}!</h2>
+                <div className='text-sm text-primaryText mb-4 flex gap-2'>
+                    
+                <small className="text-sm text-primaryText block mb-4 flex gap-2">{user.email}</small> 
+                <small> {user.emailVerified ? <Verified size={18} className='text-blue-500'/> : <BadgeX size={18} className='text-red-500'/>}</small>
+                    </div>
                 <div>
                     <ul className="space-y-2">
                         {menuItems.map((item, index) => (

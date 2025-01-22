@@ -13,6 +13,7 @@ import { getPageTitle } from "@/app/utils/path";
 import { ProfileMenu } from './ProfileMenu';
 import { useResponsive } from '../hooks/useResponsive';
 import Avatar from "./Avatar";
+import { UserPlus } from "lucide-react";
 
 export default function Header() {
    
@@ -110,9 +111,18 @@ export default function Header() {
                         <ProfileMenu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} isMobile={isMobile} menuRef={menuRef} />
                     </div>
                 ) : (
-                    <Link href="/login" className="theme-btn-secondary flex gap-2 items-center px-4 py-2 rounded-md"><CgLogIn /><span className="hidden sm:inline">
-                        Login
-                    </span></Link>
+                        
+                            pathname.startsWith("/login") ? (
+                            <Link href="/signup" className="theme-btn-secondary flex gap-2 items-center px-4 py-2 rounded-md"><UserPlus /><span className="hidden sm:inline">
+                                    Sign Up
+                                </span></Link>
+                            ):(
+
+                                <Link href="/login" className="theme-btn-secondary flex gap-2 items-center px-4 py-2 rounded-md"><CgLogIn /><span className="hidden sm:inline">
+                                    Login
+                                </span></Link>
+                            )
+                        
                 )}
             </motion.div>
         </header>
