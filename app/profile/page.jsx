@@ -13,10 +13,15 @@ export default function ProfilePage() {
     const [profile, setProfile] = useState({ ...user })
     const [verificationSent, setVerificationSent] = useState(false);
    
-    useEffect(() => { 
+    const resetProfile = () => {
+
         setProfile({ ...user });
         setIsEditing(false);
         setVerificationSent(false);
+    }
+
+    useEffect(() => { 
+        resetProfile()
     },[user])
 
     const handleEditClick = (e) => {
@@ -45,6 +50,7 @@ export default function ProfilePage() {
         updateUserProfile(profile);
         
     }
+   
 
     const handleInputChange = (e) => {
         const { name, value } = e.target
@@ -82,6 +88,7 @@ export default function ProfilePage() {
                                             value={profile.displayName}
                                             onChange={handleInputChange}
                                             className="w-full p-2 border rounded theme-bg"
+                                            required
                                         />
                                     ) : (
                                         <p className="theme-paragraph flex items-center">
@@ -102,7 +109,8 @@ export default function ProfilePage() {
                                             value={profile.email}
                                             onChange={handleInputChange}
                                             className="w-full p-2 border rounded theme-bg"
-                                            readOnly = {user.signUpMethod !== "password"}
+                                            readOnly={user.signUpMethod !== "password"}
+                                            required
                                         />
                                     ) : (
                                        <> <p className="theme-paragraph flex items-center">
@@ -134,7 +142,7 @@ export default function ProfilePage() {
                                         <button type="submit" className="theme-btn-primary mr-2">
                                             Save
                                         </button>
-                                        <button type="button" onClick={() => setIsEditing(false)} className="theme-btn-secondary">
+                                        <button type="button" onClick={resetProfile} className="theme-btn-secondary">
                                             Cancel
                                         </button>
                                     </>
