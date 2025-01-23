@@ -8,28 +8,34 @@ import Loader from "@/app/game/loading";
 import Link from "next/link";
 import { RiArrowGoBackLine } from "react-icons/ri";
 import ShareButtons from "./ShareButtons";
+import GiphyGif from "./GiphyGif";
 export default function NasdaqPriceGame({ variantParam, searchParams, initialSymbols, firstCompany, secondCompany }) {
     console.info("NasdaqPriceGame Component Rendered");
     const again = searchParams?.again || null; // ✅ Fix applied
+   
     // console.log(router);
     // const searchParams = new URLSearchParams(router.asPath.split('?')[1]);
     const [symbols, setSymbols] = useState(initialSymbols);
     const { highscores, updateHighscore } = useHighscore();
     const [variant, setVariant] = useState(variantParam);
-    const [currentScore, setCurrentScore] = useState(0);
+    const [currentScore, setCurrentScore] = useState(null);
     const [restartKey, setRestartKey] = useState(null);
     const [currentCompany, setCurrentCompany] = useState(firstCompany);
     const [nextCompany, setNextCompany] = useState(secondCompany);
+    const [isGameStopped, setIsGameStopped] = useState(false);
     const stopGame = (currentScore) => {
         setSymbols(null);
         updateHighscore("nasdaqStocks", variant, currentScore);
         setVariant(null);
-        setCurrentScore(currentScore);
+        
+        setCurrentScore(0);
+        setIsGameStopped(true);
         // setCounter(0)
     };
     const startGame = async () => {
         // setVariant("easy");
         setCurrentScore(0);
+        
         if (!symbols) {
             
             const symbols = await fetchPopularNasdaqSymbols();
@@ -42,7 +48,7 @@ export default function NasdaqPriceGame({ variantParam, searchParams, initialSym
     };
     const startGameWithRandomList = async () => {
         setCurrentScore(0);
-
+        
         // setVariant("difficult");
         if (!symbols) {
             const symbols = await fetchNasdaqSymbols();
@@ -69,6 +75,7 @@ export default function NasdaqPriceGame({ variantParam, searchParams, initialSym
     useEffect(() => {
         if (variantParam) {
             setVariant(variantParam);
+            setIsGameStopped(false);
             // setGameRestartKey((prevKey) => prevKey + 1); // Increment to restart game
         }
     }, [variantParam, restartKey]);
@@ -130,6 +137,9 @@ export default function NasdaqPriceGame({ variantParam, searchParams, initialSym
                             <RiArrowGoBackLine className="inline-block -mt-1 mr-2" />Back
                         </button>
                     </Link>
+                    {isGameStopped && <div>
+                        <GiphyGif />
+                    </div>}
                 </div>
             )}
             {variant && !symbols && <Loader />}
