@@ -123,3 +123,23 @@ body[data-theme^="light"] .logo-container {
   background: rgba(100, 100, 255, 0.1);
 }
 
+/* css for gif overlay */
+.overlay {
+  /* The opacity value after "/" syntax requires Tailwind v2.1+ and proper configuration */
+/* To fix, either: */
+/* 1. Use bg-primaryContent with separate opacity: @apply bg-primaryContent opacity-50 */
+/* 2. Use rgba color value directly if primaryContent is a color variable */
+/* 3. Use Tailwind's opacity modifier if primaryContent is configured: bg-primaryContent/[0.5] */
+@apply bg-primary opacity-20 text-onPrimary;  
+  position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    /* background: var(--primary-content); */
+    
+    display: flex;
+    /* color: white; */
+    justify-content: center;
+    align-items: top;
+}

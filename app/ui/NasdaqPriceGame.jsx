@@ -84,12 +84,16 @@ export default function NasdaqPriceGame({ variantParam, searchParams, initialSym
         <>
 
             {!variant && (
-                <div className="flex flex-col gap-4 items-center justify-center ">
-                    <div className="text-3xl font-bold primary-text">
-                        Score - {currentScore}
-                    </div>
+                <div className="flex pt-4 flex-col gap-4 items-center justify-center ">
+                   
+                    {isGameStopped && <div className="relative">
+                        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[1] text-center text-6xl font-bold text-onPrimary">
+    <span className=""><span className="sr-only">Score:</span>{currentScore}</span>
+</div>                        <GiphyGif />
+                    </div>}
+                   
                     <div className="text-2xl font-semibold secondary-text">
-                        Game Over! Share with friends.
+                         Share your score.
                     </div>
                     <div className="py-2">
                         <ShareButtons/>
@@ -137,9 +141,7 @@ export default function NasdaqPriceGame({ variantParam, searchParams, initialSym
                             <RiArrowGoBackLine className="inline-block -mt-1 mr-2" />Back
                         </button>
                     </Link>
-                    {isGameStopped && <div>
-                        <GiphyGif />
-                    </div>}
+                    
                 </div>
             )}
             {variant && !symbols && <Loader />}

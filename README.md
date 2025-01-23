@@ -38,5 +38,17 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 <!--
     giphy key
  izLbd0PCpcu90It9Hg2HeGdRx6F9zk7R 
+
+ "fail"
+"oops"
+"sad"
+"try again"
+"game over"
+"facepalm"
+"loser"
+"crying"
+"better luck next time"
+"disappointed"
+"epic fail"
  
  -->
