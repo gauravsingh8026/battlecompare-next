@@ -1,15 +1,15 @@
-import { FacebookShareButton, TwitterShareButton, WhatsappShareButton } from 'react-share';
+import { FacebookIcon, FacebookShareButton, TwitterIcon, TwitterShareButton, WhatsappIcon, WhatsappShareButton } from 'react-share';
 
 const ShareButtons = ({ url ="https://battlecompare.vercel.app/", title="Battle Compare" }) => (
-    <div>
+    <div className='flex gap-2'>
         <FacebookShareButton url={url} quote={title}>
-            <button>Share on Facebook</button>
+            <FacebookIcon />
         </FacebookShareButton>
         <TwitterShareButton url={url} title={title}>
-            <button>Share on Twitter</button>
+            <TwitterIcon/>
         </TwitterShareButton>
         <WhatsappShareButton url={url} title={title}>
-            <button>Share on WhatsApp</button>
+            <WhatsappIcon/>
         </WhatsappShareButton>
     </div>
 );
