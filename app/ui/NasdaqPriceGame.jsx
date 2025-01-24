@@ -8,9 +8,11 @@ import Loader from "@/app/game/loading";
 import Link from "next/link";
 import { RiArrowGoBackLine } from "react-icons/ri";
 import ShareButtons from "./ShareButtons";
+import GiphyGif, { GiphyText } from "./GiphyGif";
 export default function NasdaqPriceGame({ variantParam, searchParams, initialSymbols, firstCompany, secondCompany }) {
     console.info("NasdaqPriceGame Component Rendered");
     const again = searchParams?.again || null; // ✅ Fix applied
+   
     // console.log(router);
     // const searchParams = new URLSearchParams(router.asPath.split('?')[1]);
     const [symbols, setSymbols] = useState(initialSymbols);
@@ -20,16 +22,20 @@ export default function NasdaqPriceGame({ variantParam, searchParams, initialSym
     const [restartKey, setRestartKey] = useState(null);
     const [currentCompany, setCurrentCompany] = useState(firstCompany);
     const [nextCompany, setNextCompany] = useState(secondCompany);
+    const [isGameStopped, setIsGameStopped] = useState(false);
     const stopGame = (currentScore) => {
         setSymbols(null);
         updateHighscore("nasdaqStocks", variant, currentScore);
         setVariant(null);
+        
         setCurrentScore(currentScore);
+        setIsGameStopped(true);
         // setCounter(0)
     };
     const startGame = async () => {
         // setVariant("easy");
         setCurrentScore(0);
+        
         if (!symbols) {
             
             const symbols = await fetchPopularNasdaqSymbols();
@@ -42,7 +48,7 @@ export default function NasdaqPriceGame({ variantParam, searchParams, initialSym
     };
     const startGameWithRandomList = async () => {
         setCurrentScore(0);
-
+        
         // setVariant("difficult");
         if (!symbols) {
             const symbols = await fetchNasdaqSymbols();
@@ -69,6 +75,7 @@ export default function NasdaqPriceGame({ variantParam, searchParams, initialSym
     useEffect(() => {
         if (variantParam) {
             setVariant(variantParam);
+            setIsGameStopped(false);
             // setGameRestartKey((prevKey) => prevKey + 1); // Increment to restart game
         }
     }, [variantParam, restartKey]);
@@ -77,12 +84,19 @@ export default function NasdaqPriceGame({ variantParam, searchParams, initialSym
         <>
 
             {!variant && (
-                <div className="flex flex-col gap-4 items-center justify-center ">
-                    <div className="text-3xl font-bold primary-text">
-                        Score - {currentScore}
-                    </div>
+                <div className="flex pt-4 flex-col gap-4 items-center justify-center ">
+                   
+                    {isGameStopped && <div className="relative">
+                        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[1] text-center text-6xl font-bold text-onPrimary">
+                            <span className=""><span className="sr-only">Score:</span>
+                                {/* <GiphyText score={currentScore} /> */}
+                                {currentScore}
+                            </span>
+</div>                        <GiphyGif score={currentScore}/>
+                    </div>}
+                   
                     <div className="text-2xl font-semibold secondary-text">
-                        Game Over! Share with friends.
+                         Share your score.
                     </div>
                     <div className="py-2">
                         <ShareButtons/>
@@ -130,6 +144,7 @@ export default function NasdaqPriceGame({ variantParam, searchParams, initialSym
                             <RiArrowGoBackLine className="inline-block -mt-1 mr-2" />Back
                         </button>
                     </Link>
+                    
                 </div>
             )}
             {variant && !symbols && <Loader />}

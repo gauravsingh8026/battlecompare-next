@@ -3,6 +3,8 @@ import Link from "next/link";
 import { gameVarinats } from '@/app/services/gameVariants';
 import { HighScore } from "./HighScore";
 import Feedback from "./Feedback";
+import GiphyGif from "./GiphyGif";
+import GiphyGifSSR from "./GiphyGifSSR";
 
 
 
@@ -12,7 +14,7 @@ const GameSelection = () => {
         <>
             <div className="flex flex-col items-center ">
                 {gameVarinats.map((game) => (
-                    <div key={game.key} className="mb-12 w-full max-w-md">
+                    <div key={game.key} className=" w-full max-w-md">
                         <h1 className="text-2xl font-semibold theme-heading">
                             {game.name}
                         </h1>
@@ -44,7 +46,11 @@ const GameSelection = () => {
                         </div>
                     </div>
                 ))}
-                <Feedback/>
+                <div className="mb-4">
+                    
+                <GiphyGifSSR gifTag="relax, chill, fun, guess, welcome"/>
+                </div>
+                <Feedback />
                 {/* <p className="text-sm theme-secondary">Indian version coming soon!</p> */}
             </div>
         </>
