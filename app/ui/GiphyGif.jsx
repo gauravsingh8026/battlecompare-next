@@ -16,8 +16,8 @@ const GiphyGif = ({ gifTag = 'loser, fail, oops, try again'}) => {
             console.log(data);
             setGifData(data);
         }
-        // fetchGif();
-        return ()=>{fetchGif()}
+        fetchGif();
+        // return ()=>{fetchGif()}
     }, [])
     
     return (gifData ? (<Gif gif={gifData}  width={250} overlay={Overlay}/>) : <p>Loading</p>)
