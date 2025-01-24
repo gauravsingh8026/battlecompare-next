@@ -1,39 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
-## Getting Started
 
-First, run the development server:
+### **Lifeline in BattleCompare MVP Features (Phase 1)**  
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+#### **1. Core Gameplay**  
+- **Starting Points:** Start the game with **0 points**.  
+- **Correct Answer:**  
+  - **+10 points** for each correct answer.  
+  - **Score increases by 1** for every correct answer, but **does not increase due to lifelines**.  
+- **Incorrect Answer:**  
+  - **-30 points** for each incorrect answer.  
+  - **Score remains unchanged** (i.e., no increment on incorrect answers).  
+  - If points drop below **30**, the game ends.  
+  - **Game ends when points reach 0 or go negative.**  
+- **Score Reset:** The score **resets to 0** when the game ends.  
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+#### **2. High Score System**  
+- Personal high scores are stored in Firestore in a structured format to support future game types.  
+- High scores are saved in:  
+  1. **Personal high score document** (user-based).  
+  2. **Leaderboard collection** (global).  
+- **Bonus Points:**  
+  - When a player **surpasses their personal best**, they are awarded **+30 points**.  
+  - Bonus notification displayed via an animation.  
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+#### **3. Points & Lifeline Management**  
+- Points act as a **passive lifeline system** (no explicit UI for lifelines).  
+- Points are displayed alongside the score but **not shown on the leaderboard.**  
+- Simple slide-up animations for point changes:  
+  - **"+10" for correct answers.**  
+  - **"-30" for incorrect answers.**  
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+#### **4. Leaderboard System**  
+- Displays top scores based on the highest achieved score.  
+- The leaderboard only considers the **score**, not the points system.  
 
-## Learn More
+#### **5. UI/UX Considerations**  
+- Minimal and clean UI showing:  
+  - Current score.  
+  - Available points.  
+- Subtle animations to make the experience engaging.  
+- Informational message when starting:  
+  _"Earn points by answering correctly and use them to keep playing!"_  
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 
 <!--
     giphy key
