@@ -16,15 +16,28 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany }) 
     const [showNextCompanyPrice, setShowNextCompanyPrice] = useState(false);
     const [animationClass, setAnimationClass] = useState("");
     const [result, setResult] = useState("VS");
+    const [gamePoint,setGamePoint] = useState(0);
     const { highscores } = useHighscore();
     const highscore = highscores.nasdaqStocks[variant] || 0;
 
-    const endGame = () => {
+    const handlewrongAnswer = () => {
         setResult("👎");
-        setShowNextCompanyPrice(true);
-        setTimeout(() => {
-            stopGame(score);
-        }, 1500);
+
+        if (gamePoint >= 30) {
+            setCounter(counter + 1);
+            setAnimationClass(null);
+            setGamePoint((prev) => prev - 30);
+        }
+        else {
+            setShowNextCompanyPrice(true);
+
+            setTimeout(() => {
+                stopGame(score);
+            }, 1500);
+
+        }
+
+        
     }
 
     const fetchNextCompany = useCallback(async (nextCounter) => {
@@ -66,13 +79,14 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany }) 
         if (!currentCompany || !nextCompany) return;
 
         if (nextCompany.price >= currentCompany.price) {
-
+            setResult("👍");
             setScore(score + 1);
             setCounter(counter + 1);
             setAnimationClass(null);
+            setGamePoint((prev) => prev + 10);
         } else {
+            handlewrongAnswer();
             // alert("Game Over! Final Score: " + score);
-            endGame();
         }
     };
 
@@ -80,13 +94,15 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany }) 
         if (!currentCompany || !nextCompany) return;
 
         if (nextCompany.price <= currentCompany.price) {
-
+            setResult("👍");
             setScore(score + 1);
             setCounter(counter + 1);
             setAnimationClass(null);
+            setGamePoint((prev) => prev + 10);
+
         } else {
-            // alert("Game Over! Final Score: " + score);
-            endGame();
+            handlewrongAnswer();
+           
         }
     };
 
@@ -97,7 +113,7 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany }) 
     useEffect(() => {
         if (counter > 0) {
             setShowNextCompanyPrice(true);
-            setResult("👍");
+           
             fetchNextCompany(counter + 1);
         }
     }, [counter, fetchNextCompany]);
@@ -136,6 +152,7 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany }) 
                 {/* Footer */}
                 <div className="flex-none flex justify-between p-2 sm:p-4 shadow-md">
                     <h4 className="text-lg sm:text-xl font-semibold">High Score - {highscore}</h4>
+                    <h4 className="text-lg sm:text-xl font-semibold">Points - {gamePoint}</h4>
                     <h4 className="text-lg sm:text-xl font-semibold">Score - {score}</h4>
                 </div>
             </div>
