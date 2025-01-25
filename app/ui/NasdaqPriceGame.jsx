@@ -8,7 +8,7 @@ import Loader from "@/app/game/loading";
 import Link from "next/link";
 import { RiArrowGoBackLine } from "react-icons/ri";
 import ShareButtons from "./ShareButtons";
-import GiphyGif from "./GiphyGif";
+import GiphyGif, { GiphyText } from "./GiphyGif";
 export default function NasdaqPriceGame({ variantParam, searchParams, initialSymbols, firstCompany, secondCompany }) {
     console.info("NasdaqPriceGame Component Rendered");
     const again = searchParams?.again || null; // ✅ Fix applied
@@ -18,7 +18,7 @@ export default function NasdaqPriceGame({ variantParam, searchParams, initialSym
     const [symbols, setSymbols] = useState(initialSymbols);
     const { highscores, updateHighscore } = useHighscore();
     const [variant, setVariant] = useState(variantParam);
-    const [currentScore, setCurrentScore] = useState(null);
+    const [currentScore, setCurrentScore] = useState(0);
     const [restartKey, setRestartKey] = useState(null);
     const [currentCompany, setCurrentCompany] = useState(firstCompany);
     const [nextCompany, setNextCompany] = useState(secondCompany);
@@ -28,7 +28,7 @@ export default function NasdaqPriceGame({ variantParam, searchParams, initialSym
         updateHighscore("nasdaqStocks", variant, currentScore);
         setVariant(null);
         
-        setCurrentScore(0);
+        setCurrentScore(currentScore);
         setIsGameStopped(true);
         // setCounter(0)
     };
@@ -88,8 +88,11 @@ export default function NasdaqPriceGame({ variantParam, searchParams, initialSym
                    
                     {isGameStopped && <div className="relative">
                         <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[1] text-center text-6xl font-bold text-onPrimary">
-    <span className=""><span className="sr-only">Score:</span>{currentScore}</span>
-</div>                        <GiphyGif />
+                            <span className=""><span className="sr-only">Score:</span>
+                                {/* <GiphyText score={currentScore} /> */}
+                                {currentScore}
+                            </span>
+</div>                        <GiphyGif score={currentScore}/>
                     </div>}
                    
                     <div className="text-2xl font-semibold secondary-text">
