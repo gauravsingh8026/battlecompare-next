@@ -3,7 +3,8 @@ export const getPageTitle = (pathname) => {
     const startWithGame = pathname.startsWith("/game/");
     const startWithLeaderboard = pathname.startsWith("/leaderboard/");
     if (startWithGame) {
-        return "Game";
+        const pathParams = pathname.split('/');
+        return "NASDAQ" + (pathParams[3] ? ` - ${pathParams[3]}` : '').toUpperCase();
     } else if (startWithLeaderboard) {
         return "Leaderboard";
     } else {
