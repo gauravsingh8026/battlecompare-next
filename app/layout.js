@@ -7,6 +7,7 @@ import { ThemeProvider } from "@/app/context/ThemeContext";
 import Header from "@/app/ui/Header";
 import React from "react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Analytics } from '@vercel/analytics/next';
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -51,6 +52,7 @@ export default function RootLayout({ children }) {
               >
                 {children}
                 <SpeedInsights />
+                <Analytics />
               </main>
             </ThemeProvider>
           </HighscoreProvider>
