@@ -5,33 +5,33 @@ const ShareButtons = ({ url = "https://battlecompare.vercel.app/game/nasdaq-pric
         {/* LinkedIN */}
         <LinkedinShareButton url={url} title={title} summary={`🚀 Test Your Market Knowledge with BattleCompare's NASDAQ Stock Game! 📈
 `} source='Battle Compare' openShareDialogOnClick={true}>
-            <LinkedinIcon className='w-12 h-12 sm:w-16 sm:h-16' round={ true} />
+            <LinkedinIcon className='w-12 h-12 sm:w-16 sm:h-16 rounded-lg'  />
         </LinkedinShareButton>
 
             {/* Twitter */}
         <TwitterShareButton url={url} hashtags={['NASDAQ','BattleCompare', 'Investing', 'Finance', 'TriviaGame']} related={['@ICoderGaurav']} title={title} openShareDialogOnClick={true}>
-            <XIcon  className='w-12 h-12 sm:w-16 sm:h-16'/>
+            <XIcon  className='w-12 h-12 sm:w-16 sm:h-16 rounded-lg' />
         </TwitterShareButton>
 
 
             {/* Reddit */}
         <RedditShareButton url={url} title={title}>
-            <RedditIcon className='w-12 h-12 sm:w-16 sm:h-16' />
+            <RedditIcon className='w-12 h-12 sm:w-16 sm:h-16 rounded-lg'  />
         </RedditShareButton>
 
             {/* Whatsapp */}
         <WhatsappShareButton url={url} title={title} openShareDialogOnClick={true}>
-            <WhatsappIcon  className='w-12 h-12 sm:w-16 sm:h-16'/>
+            <WhatsappIcon  className='w-12 h-12 sm:w-16 sm:h-16 rounded-lg' />
         </WhatsappShareButton>
 
             {/* Telegram */}
         <TelegramShareButton url={url} title={title} openShareDialogOnClick={true}>
-            <TelegramIcon  className='w-12 h-12 sm:w-16 sm:h-16'/>
+            <TelegramIcon  className='w-12 h-12 sm:w-16 sm:h-16 rounded-lg' />
         </TelegramShareButton>
 
             {/* Facebook */}
         <FacebookShareButton openShareDialogOnClick={true} url={url} title={title} hashtag='#NASDAQ #BattleCompare #Investing #Finance #TriviaGame'>
-            <FacebookIcon  className='w-12 h-12 sm:w-16 sm:h-16' />
+            <FacebookIcon  className='w-12 h-12 sm:w-16 sm:h-16 rounded-lg'  />
         </FacebookShareButton>
     </div>
 );

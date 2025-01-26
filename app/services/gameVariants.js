@@ -1,7 +1,7 @@
 export const gameVarinats = [
     {
         path: "nasdaq-price",
-        name: "Nasdaq Stocks",
+        name: "NASDAQ",
         key: "nasdaqStocks",
         variants: ["easy", "difficult"],
         good_name: "NASDAQ Price Guessing Game",

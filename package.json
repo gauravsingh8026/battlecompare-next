@@ -1,6 +1,6 @@
 {
   "name": "battlecompare-next",
-  "version": "1.0.40",
+  "version": "1.0.41",
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
@@ -11,6 +11,7 @@
   "dependencies": {
     "@giphy/js-fetch-api": "^5.6.0",
     "@giphy/react-components": "^9.8.0",
+    "@vercel/analytics": "^1.4.1",
     "@vercel/speed-insights": "^1.1.0",
     "axios": "^1.7.9",
     "countup.js": "^2.8.0",

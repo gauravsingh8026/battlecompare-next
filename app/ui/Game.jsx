@@ -6,6 +6,7 @@ import Card from "@/app/ui/Card";
 import { useHighscore } from "@/app/context/HighscoreContex";
 import Loader from "@/app/game/loading";
 import "@/app/styles/animations.css";
+const [correctAnswer, wrongAnswer, bonus] = [10, 30, 30]; //points value
 const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany }) => {
     console.info("Game Component Rendered");
     const [currentCompany, setCurrentCompany] = useState(firstCompany);
@@ -15,16 +16,44 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany }) 
     const [counter, setCounter] = useState(0);
     const [showNextCompanyPrice, setShowNextCompanyPrice] = useState(false);
     const [animationClass, setAnimationClass] = useState("");
-    const [result, setResult] = useState("VS");
+    const [result, setResult] = useState({result:null,text:"VS"});
+    const [gamePoint,setGamePoint] = useState(0);
     const { highscores } = useHighscore();
     const highscore = highscores.nasdaqStocks[variant] || 0;
+    
 
-    const endGame = () => {
-        setResult("👎");
-        setShowNextCompanyPrice(true);
-        setTimeout(() => {
-            stopGame(score);
-        }, 1500);
+    const handlewrongAnswer = () => {
+        
+        if (gamePoint >= wrongAnswer) {
+            setResult({result:false,text:`- ${wrongAnswer}`});
+            setCounter(counter + 1);
+            setAnimationClass(null);
+            setGamePoint((prev) => prev - wrongAnswer);
+        }
+        else {
+            setResult({result:false,text:'0'});
+
+            setShowNextCompanyPrice(true);
+
+            setTimeout(() => {
+                stopGame(score);
+            }, 1500);
+
+        }
+
+        
+    }
+
+    const handleRightAnswer = () => {
+        setScore(score + 1);
+        setCounter(counter + 1);
+        setAnimationClass(null);
+        let incrementBy = correctAnswer;
+        setResult({result:true,text:`+ ${incrementBy}`});
+        if (highscore + 1 === score + 1) incrementBy = bonus;
+        setGamePoint((prev) => prev + incrementBy);
+    
+
     }
 
     const fetchNextCompany = useCallback(async (nextCounter) => {
@@ -66,13 +95,10 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany }) 
         if (!currentCompany || !nextCompany) return;
 
         if (nextCompany.price >= currentCompany.price) {
-
-            setScore(score + 1);
-            setCounter(counter + 1);
-            setAnimationClass(null);
+            handleRightAnswer();
         } else {
+            handlewrongAnswer();
             // alert("Game Over! Final Score: " + score);
-            endGame();
         }
     };
 
@@ -80,13 +106,11 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany }) 
         if (!currentCompany || !nextCompany) return;
 
         if (nextCompany.price <= currentCompany.price) {
+            handleRightAnswer();
 
-            setScore(score + 1);
-            setCounter(counter + 1);
-            setAnimationClass(null);
         } else {
-            // alert("Game Over! Final Score: " + score);
-            endGame();
+            handlewrongAnswer();
+           
         }
     };
 
@@ -97,7 +121,7 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany }) 
     useEffect(() => {
         if (counter > 0) {
             setShowNextCompanyPrice(true);
-            setResult("👍");
+           
             fetchNextCompany(counter + 1);
         }
     }, [counter, fetchNextCompany]);
@@ -117,10 +141,16 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany }) 
 
                             <Card company={currentCompany} known={true} className={animationClass} />
                             {/* Middle Element */}
-                            {result && <div className="absolute bottom-[-2rem] left-1/2 -translate-x-1/2 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 sm:left-auto sm:right-[-4rem]
-                               z-10 bg-gradient-to-r from-[var(--secondary-content)] to-[var(--primary-content)] p-3 rounded-full shadow-md 
-                               text-2xl sm:text-3xl font-bold primary-text">
-                                {result || "VS"} {/* result can be "✅" or "❌" */}
+                            {result && <div className={`absolute bottom-[-2rem] left-1/2 -translate-x-1/2 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 sm:left-auto sm:right-[-6rem]
+                               z-10  p-3 rounded-full shadow-md 
+                               text-2xl sm:text-3xl font-bold primary-text w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center transition-all duration-700 ease-in-out
+                               ${
+                                !animationClass && result.result !== null
+                                    ? (result.result ? 'bg-green-800':'bg-red-600')
+                                    : 'bg-gradient-to-r from-[var(--secondary-content)] to-[var(--primary-content)]'
+                  }
+                               `}>
+                                {result.text || "VS"} {/* result can be "✅" or "❌" */}
                             </div>}
                         </div>
                     )}
@@ -136,6 +166,7 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany }) 
                 {/* Footer */}
                 <div className="flex-none flex justify-between p-2 sm:p-4 shadow-md">
                     <h4 className="text-lg sm:text-xl font-semibold">High Score - {highscore}</h4>
+                    <h4 className="text-lg sm:text-xl font-semibold">Points - {gamePoint}</h4>
                     <h4 className="text-lg sm:text-xl font-semibold">Score - {score}</h4>
                 </div>
             </div>
