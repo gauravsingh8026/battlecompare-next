@@ -49,8 +49,8 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany }) 
         setCounter(counter + 1);
         setAnimationClass(null);
         let incrementBy = correctAnswer;
-        setResult({result:true,text:`+ ${incrementBy}`});
         if (highscore + 1 === score + 1) incrementBy = bonus;
+        setResult({result:true,text:`+ ${incrementBy}`});
         setGamePoint((prev) => prev + incrementBy);
     
 
@@ -87,7 +87,7 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany }) 
             await logError(err);
             setError("Failed to load next company data.");
         }
-    }, [stockSymbols]);
+    }, [stockSymbols,score]);
 
 
 
@@ -143,11 +143,11 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany }) 
                             {/* Middle Element */}
                             {result && <div className={`absolute bottom-[-2rem] left-1/2 -translate-x-1/2 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 sm:left-auto sm:right-[-6rem]
                                z-10  p-3 rounded-full shadow-md 
-                               text-2xl sm:text-3xl font-bold primary-text w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center transition-all duration-700 ease-in-out
+                               text-2xl sm:text-3xl font-bold  w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center transition-all duration-700 ease-in-out
                                ${
                                 !animationClass && result.result !== null
-                                    ? (result.result ? 'bg-green-800':'bg-red-600')
-                                    : 'bg-gradient-to-r from-[var(--secondary-content)] to-[var(--primary-content)]'
+                                    ? (result.result ? 'bg-green-800 text-white':'bg-red-600 text-white')
+                                : 'bg-gradient-to-r from-[var(--secondary-content)] to-[var(--primary-content)] primary-text'
                   }
                                `}>
                                 {result.text || "VS"} {/* result can be "✅" or "❌" */}
