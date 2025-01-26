@@ -7,7 +7,6 @@ const nextConfig = {
                 protocol: 'https',
                 hostname: 'images.financialmodelingprep.com',
                 pathname: '/symbol/**',
-
             },
         ],
     },

@@ -1,21 +1,7 @@
-
 import Image from "next/image";
-// import { Suspense } from "react";
-import { useEffect, useRef } from "react";
-// import { CountUp } from "countup.js";
 import CountUp from 'react-countup';
 export default function Card({ company, known, handleHigherClick, handleLowerClick, className, second = false }) {
-    // const priceRef = useRef(null);
-    // useEffect(() => {
-    //     if (second && known && priceRef.current) {
-    //         const countUp = new CountUp(priceRef.current, company.price, { startVal: 0, duration: 1 });
-    //         if (!countUp.error) {
-    //             countUp.start();
-    //         } else {
-    //             console.error(countUp.error);
-    //         }
-    //     }
-    // }, [known, company.price]);
+
     return (<div className={` ${known ? 'theme-bg' : 'theme-secondary-bg'}  p-8  shadow-md h-full w-full text-center flex flex-col items-center justify-center sm:justify-start ${className}`} >
 
         {/* Centered Logo */}
