@@ -6,7 +6,7 @@ import Card from "@/app/ui/Card";
 import { useHighscore } from "@/app/context/HighscoreContex";
 import Loader from "@/app/game/loading";
 import "@/app/styles/animations.css";
-const [correctAnswer, wrongAnswer, bonus] = [10, 30, 30]; //points value
+const [correctAnswer, wrongAnswer, bonus] = [10, 50, 50]; //points value
 const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany }) => {
     console.info("Game Component Rendered");
     const [currentCompany, setCurrentCompany] = useState(firstCompany);
@@ -32,7 +32,8 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany }) 
         }
         else {
             setResult({result:false,text:'0'});
-
+            setAnimationClass(null);
+            
             setShowNextCompanyPrice(true);
 
             setTimeout(() => {
