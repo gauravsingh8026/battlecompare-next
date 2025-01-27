@@ -23,9 +23,14 @@ export default function Card({ company, known, handleHigherClick, handleLowerCli
 
         {/* Content */}
         <div className="mt-4">
-            <h2 className="text-base sm:text-2xl font-bold primary-text">{company.companyName}</h2>
-            <p className="primary-text  text-sm flex items-center gap-2 justify-center">sector : <sapn className="font-semibold text-base sm:text-2xl">{company.industry}</sapn></p>
-            <p className="primary-text text-sm flex items-center gap-2 justify-center">market cap : <span className="font-semibold text-base sm:text-2xl">
+            <h2 className="text-base sm:text-2xl font-bold primary-text" title="Name (Symbol)" >{company.companyName} (<span title="Symbol">{company.symbol}</span>)</h2>
+            <p className="text-secondary  text-sm flex items-center gap-2 justify-center">industry : <span className="primary-text font-semibold text-base sm:text-2xl">{company.industry}</span></p>
+
+            <p className="text-secondary  text-sm flex items-center gap-2 justify-center">sector : <span className="primary-text font-semibold text-base sm:text-2xl">{company.sector}</span></p>
+
+          
+
+            <p className="text-secondary text-sm flex items-center gap-2 justify-center">market cap : <span className="primary-text font-semibold text-base sm:text-2xl">
                 <CountUp duration={1} end={marketCap} />{ marketCapUnit}
             </span></p>
             {(known) && <p className=" text-2xl sm:text-3xl font-bold primary-text mt-2 sm:mt-4">Price: ${second ? <span><CountUp decimals={2} duration={1} end={company.price} /></span> : <span>{(company.price).toFixed(2)}</span>}</p>}

@@ -32,7 +32,8 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany }) 
         }
         else {
             setResult({result:false,text:'0'});
-
+            setAnimationClass(null);
+            
             setShowNextCompanyPrice(true);
 
             setTimeout(() => {
