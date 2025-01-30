@@ -66,7 +66,7 @@ export default function Header() {
             <div className="flex gap-4 items-center">
                 {/* Home Button */}
 
-                <Link href="/" className="theme-btn-secondary rounded-md">
+                <Link href="/" className="rounded-full bg-secondary text-onSecondary flex items-center justify-center w-[40px] h-[40px]">
                     <FaHome />
                 </Link>
                 {/* Animated Title */}
