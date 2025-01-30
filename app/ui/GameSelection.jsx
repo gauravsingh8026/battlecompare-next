@@ -3,7 +3,7 @@ import Link from "next/link";
 import { gameVarinats } from '@/app/services/gameVariants';
 import { HighScore } from "./HighScore";
 import Feedback from "./Feedback";
-// import GiphyGifSSR from "./GiphyGifSSR";
+
 
 
 
@@ -45,10 +45,7 @@ const GameSelection = () => {
                         </div>
                     </div>
                 ))}
-                <div className="mb-4">
-                    
-                {/* <GiphyGifSSR gifTag="relax, chill, fun, guess, welcome"/> */}
-                </div>
+               
                 <Feedback />
                 {/* <p className="text-sm theme-secondary">Indian version coming soon!</p> */}
             </div>

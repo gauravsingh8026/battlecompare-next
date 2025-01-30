@@ -39,15 +39,22 @@ body{
 
 /* Common Buttons */
 .theme-btn {
-  @apply px-4 sm:px-6 py-2 rounded-lg font-semibold transition-all;
+  @apply px-4 sm:px-6 py-2  font-semibold transition-all;
 }
 
 .theme-btn-primary {
-  @apply theme-btn bg-[var(--primary)] text-[var(--on-primary)] hover:bg-opacity-80;
+  @apply theme-btn bg-[var(--primary)] rounded-lg text-[var(--on-primary)] hover:bg-opacity-80;
 }
 
 .theme-btn-secondary {
-  @apply theme-btn bg-[var(--secondary)] text-[var(--on-secondary)] hover:bg-opacity-80;
+  @apply theme-btn bg-[var(--secondary)] rounded-lg text-[var(--on-secondary)] hover:bg-opacity-80;
+}
+.theme-btn-primary-rounded {
+  @apply theme-btn bg-[var(--primary)] rounded-full text-[var(--on-primary)] hover:bg-opacity-80;
+}
+
+.theme-btn-secondary-rounded {
+  @apply theme-btn bg-[var(--secondary)] rounded-full w-[40px] h-[40px] flex text-[var(--on-secondary)] hover:bg-opacity-80;
 }
 
 .theme-link {
@@ -64,7 +71,7 @@ body{
 }
 
 .theme-btn-game {
-  @apply theme-btn relative border-2 border-transparent text-[var(--foreground)/[0.9]]
+  @apply theme-btn rounded-lg relative border-2 border-transparent text-[var(--foreground)/[0.9]]
   bg-transparent cursor-pointer overflow-hidden;
   
   /* Apply the gradient border */
