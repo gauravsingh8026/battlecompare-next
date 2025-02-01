@@ -53,6 +53,38 @@ export const wakeupRender = async () => {
   }
 };
 
+export const fetchNifty50Symbols = async () => {
+  try {
+    const response = await axios.get(`${API_BASE_URL}/nse/nifty50`);
+    return response.data;
+  } catch (error) {
+    console.error("Error fetching symbols:", error);
+    throw error;
+  }
+};
+export const fetchEveryDaySymbols = async () => {
+  try {
+    const response = await axios.get(`${API_BASE_URL}/nse/daily-use-brands`);
+    return response.data;
+  } catch (error) {
+    console.error("Error fetching symbols:", error);
+    throw error;
+  }
+};
+
+export const fetchNseProfile = async (symbol) => { 
+  try {
+    const response = await axios.get(`${API_BASE_URL}/nse/profile/${symbol.symbol}`);
+    const result = response.data;
+    result.popularBrand = symbol.popularBrands;
+   
+    return result;
+  } catch (error) {
+    console.error("Error fetching symbols:", error);
+    throw error;
+  }
+};
+
 export const stockSymbols = [
   "AAPL", // Apple Inc.
   "MSFT", // Microsoft Corporation

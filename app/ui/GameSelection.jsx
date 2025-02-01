@@ -3,9 +3,7 @@ import Link from "next/link";
 import { gameVarinats } from '@/app/services/gameVariants';
 import { HighScore } from "./HighScore";
 import Feedback from "./Feedback";
-
-
-
+import { MdLeaderboard } from "react-icons/md";
 
 const GameSelection = () => {
    
@@ -17,8 +15,8 @@ const GameSelection = () => {
                         <h1 className="text-2xl font-semibold theme-heading">
                             {game.name}
                         </h1>
-                        <p className="theme-subtitle mb-4 ">Guess which NASDAQ stock is worth more!</p>
-                        <div className="flex justify-center flex-wrap mb-4 gap-2">
+                        <p className="theme-subtitle mb-4 ">{ game.subtitle}</p>
+                        <div className="flex justify-between flex-wrap mb-4 gap-2">
                             {game.variants &&
                                 game.variants.map((variant) => (
                                     <div
@@ -34,11 +32,10 @@ const GameSelection = () => {
                                     </div>
                                 ))}
 
-                            <div className="flex flex-col items-center">
-                                <Link href={`/leaderboard/${game.path}`}>
-                                    <button className="theme-btn-secondary">
-                                        Leaderboard
-                                    </button>
+                            <div className="flex flex-col items-center justify-center">
+                                <Link href={`/leaderboard/${game.path}`} className="rounded-full p-2 bg-secondary text-onSecondary text-sm">
+                                    
+                                        <MdLeaderboard size={24}/>
                                 </Link>
                                 
                             </div>

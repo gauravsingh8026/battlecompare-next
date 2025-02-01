@@ -48,7 +48,7 @@ export default function RootLayout({ children }) {
               <Header />
               <main
                 role="main"
-                className="px-2 h-mainheight  overflow-x-hidden mt-headerHight"
+                className="px-4 h-mainheight  overflow-x-hidden mt-headerHight"
               >
                 {children}
                 <SpeedInsights />
