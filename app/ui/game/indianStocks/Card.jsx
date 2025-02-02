@@ -25,6 +25,7 @@ export default function Card({ company, known, handleHigherClick, handleLowerCli
 
         {/* Content */}
         <div className="mt-4">
+            
             <h2 className="text-base sm:text-2xl font-bold primary-text" title="Name (Symbol)" >{name} (<span title="Symbol">{symbol}</span>)</h2>
             <p className="text-secondary  text-sm flex items-center gap-2 justify-center">industry : <span className="primary-text font-semibold text-base sm:text-2xl">{industry}</span></p>
 
@@ -53,5 +54,8 @@ export default function Card({ company, known, handleHigherClick, handleLowerCli
                 Lower
             </button>
         </div>}
+        <div className="mt-4 flex  gap-2 sm:gap-4 justify-around">
+            {company.popularBrand && <h1 className="text-xl sm:text-3xl font-bold primary-text">{company.popularBrand.join(', ')}</h1>}
+            </div>
     </div>);
 }
