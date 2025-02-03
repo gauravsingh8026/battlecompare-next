@@ -14,8 +14,8 @@ const initialScores = {
     difficult: 0,
   },
   indianStocks: {
-    easy: 0,
-    difficult: 0,
+    nifty50: 0,
+    "everyday-brands": 0,
   },
   employees: {
     easy: 0,
@@ -53,7 +53,7 @@ export const HighscoreProvider = ({ children }) => {
   // Update high score for a specific game and variant
   const updateHighscore = async (game, variant, score) => {
     const newScores = { ...highscores };
-    if (score > newScores[game][variant]) {
+    if (score > newScores[game][variant] || newScores[game][variant] === undefined) {
       newScores[game][variant] = score;
       setHighscores(newScores);
 

@@ -50,7 +50,7 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany }) 
         setCounter(counter + 1);
         setAnimationClass(null);
         let incrementBy = correctAnswer;
-        if (highscore + 1 === score + 1) incrementBy = bonus;
+        if (highscore + 1 === score + 1 && score !== 0) incrementBy = bonus;
         setResult({result:true,text:`+ ${incrementBy}`});
         setGamePoint((prev) => prev + incrementBy);
     

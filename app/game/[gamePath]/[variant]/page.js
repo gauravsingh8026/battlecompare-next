@@ -8,8 +8,12 @@ import {
   fetchNasdaqSymbols,
   fetchPopularNasdaqSymbols,
   fetchStockData,
+  fetchEveryDaySymbols,
+  fetchNifty50Symbols,
+  fetchNseProfile
 } from "@/app/services/api";
 import Head from "next/head";
+import IndianStockPriceGame from "@/app/ui/game/indianStocks/IndianStockPriceGame";
 export async function generateMetadata({ params }) {
   const { gamePath, variant } = await params;
   const game = gameVarinats.find((game) => game.path === gamePath);
@@ -17,6 +21,8 @@ export async function generateMetadata({ params }) {
   const difficultyTitles = {
     easy: "Easy Mode",
     difficult: "Difficult Mode",
+    "everyday-brands": "Everyday Brands",
+    nifty50: "Nifty 50",
   };
 
   const gameTitle = game.good_name;
@@ -64,14 +70,15 @@ export default async function Page({ params,searchParams }) {
   }
   switch (gamePath) {
     case "nasdaq-price":
-      
-      const symbols = variant === 'easy' ? await fetchPopularNasdaqSymbols() : await fetchNasdaqSymbols();
+      const symbols =
+        variant === "easy"
+          ? await fetchPopularNasdaqSymbols()
+          : await fetchNasdaqSymbols();
       const firstCompany = await fetchStockData(symbols[0]);
       const secondCompany = await fetchStockData(symbols[1]);
       return (
         <>
           <Head>
-            
             <link
               rel="canonical"
               href={`https://battlecompare.vercel.app/game/${gamePath}`}
@@ -84,6 +91,32 @@ export default async function Page({ params,searchParams }) {
             initialSymbols={symbols}
             firstCompany={firstCompany}
             secondCompany={secondCompany}
+          />
+        </>
+      );
+    case "indian-stocks":
+      const NSESymbols =
+        variant === "everyday-brands"
+          ? await fetchEveryDaySymbols()
+          : await fetchNifty50Symbols();
+      const NSEfirstCompany = await fetchNseProfile(NSESymbols[0]);
+      const NSEsecondCompany = await fetchNseProfile(NSESymbols[1]);
+      
+      return (
+        <>
+          <Head>
+            <link
+              rel="canonical"
+              href={`https://battlecompare.vercel.app/game/${gamePath}`}
+              key="canonical"
+            />
+          </Head>
+          <IndianStockPriceGame
+            variantParam={variant}
+            searchParams={await searchParams}
+            initialSymbols={NSESymbols}
+            firstCompany={NSEfirstCompany}
+            secondCompany={NSEsecondCompany}
           />
         </>
       );
