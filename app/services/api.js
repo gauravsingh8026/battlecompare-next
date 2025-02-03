@@ -73,16 +73,23 @@ export const fetchEveryDaySymbols = async () => {
 };
 
 export const fetchNseProfile = async (symbol) => { 
-  try {
-    const response = await axios.get(`${API_BASE_URL}/nse/profile/${symbol.symbol}`);
-    const result = response.data;
-    result.popularBrand = symbol.popularBrands;
-   
-    return result;
-  } catch (error) {
-    console.error("Error fetching symbols:", error);
-    throw error;
-  }
+  const retryDelay = 500;
+  const makeRequest = async () => {
+    try {
+      const response = await axios.get(`${API_BASE_URL}/nse/profile/${symbol.symbol}`);
+      const result = response.data;
+      result.popularBrand = symbol.popularBrands;
+      return result;
+    } catch (error) {
+      if (error.response && error.response.status === 500) {
+        await new Promise(resolve => setTimeout(resolve, retryDelay));
+        return makeRequest();
+      }
+      console.error("Error fetching symbols:", error);
+      throw error;
+    }
+  };
+  return makeRequest();
 };
 
 export const stockSymbols = [

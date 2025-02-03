@@ -2,6 +2,8 @@ import Image from "next/image";
 import CountUp from 'react-countup';
 import { formatNumber } from "@/app/utils/helper";
 import { ImNewTab } from "react-icons/im";
+import StockPriceBar from "../../StockPriceBar";
+import PriceBar from "../../PriceBar";
 export default function Card({ company, known, handleHigherClick, handleLowerClick, className, second = false }) {
     const { longName: name, symbol, regularMarketPrice: price, currencySymbol, marketCap:mktCap } = company.price;
     const { industry, sector } = company.assetProfile;
@@ -26,25 +28,34 @@ export default function Card({ company, known, handleHigherClick, handleLowerCli
         </div> */}
 
         {/* Content */}
-        <div className="mt-4">
-            
-                <h2 className="text-base sm:text-2xl font-bold primary-text" title="Name (Symbol)" >{name}</h2>
-                {company.popularBrand &&
-                    <div className="mt-2 flex items-center gap-2 justify-center">
-                        <span className="text-sm text-foreground">brands :</span>
-                        <div className="flex items-center gap-2 justify-center">{company.popularBrand.map((brand, index) => <span key={index} className="text-xs sm:text-sm font-semibold text-onSecondary bg-secondary py-[4px] rounded-md px-2">{brand}</span>)}</div>
-                    </div>
-                }
-            <p className="text-foreground  text-sm flex items-center gap-2 justify-center">industry : <span className="primary-text font-semibold text-base sm:text-2xl">{industry}</span></p>
-
-            <p className="text-foreground  text-sm flex items-center gap-2 justify-center">sector : <span className="primary-text font-semibold text-base sm:text-2xl">{sector}</span></p>
-
-          
-
-            <p className="text-foreground text-sm flex items-center gap-2 justify-center">market cap : <span className="primary-text font-semibold text-base sm:text-2xl">
-                <CountUp duration={1} end={marketCap} />{ marketCapUnit}
-            </span></p>
-            {(known) && <p className=" text-2xl sm:text-3xl font-bold primary-text mt-2 sm:mt-4">Price: { currencySymbol}{second ? <span><CountUp decimals={2} duration={1} end={price} /></span> : <span>{(price).toFixed(2)}</span>}</p>}
+        <div className="mt-4 w-full">
+                {/* <div>
+                    <PriceBar date={company.price.regularMarketTime} lowPrice={company.price.regularMarketDayLow} highPrice={company.price.regularMarketDayHigh} openPrice={company.price.regularMarketOpen} />
+            </div> */}
+                <div>
+                    <h2 className="text-base sm:text-2xl font-bold primary-text" title="Name (Symbol)" >{name}</h2>
+                    {company.popularBrand &&
+                        <div className="mt-2 flex items-center gap-2 justify-center">
+                            <span className="text-sm text-foreground">brands :</span>
+                            <div className="flex items-center gap-2 justify-center">{company.popularBrand.map((brand, index) => <span key={index} className="text-xs sm:text-sm font-semibold text-onSecondary bg-secondary py-[4px] rounded-md px-2">{brand}</span>)}</div>
+                        </div>
+                    }
+                                <p className="text-foreground  text-sm flex items-center gap-2 justify-center">industry : <span className="primary-text font-semibold text-base sm:text-2xl">{industry}</span></p>
+                    
+                                <p className="text-foreground  text-sm flex items-center gap-2 justify-center">sector : <span className="primary-text font-semibold text-base sm:text-2xl">{sector}</span></p>
+                    
+                              
+                    
+                                <p className="text-foreground text-sm flex items-center gap-2 justify-center">market cap : <span className="primary-text font-semibold text-base sm:text-2xl">
+                    <CountUp duration={1} end={marketCap} />{ marketCapUnit}
+                                </span></p>
+                    {(known) && (<><p className=" text-2xl sm:text-3xl font-bold primary-text mt-2 sm:mt-4">Price: {currencySymbol}{second ? <span><CountUp decimals={2} duration={1} end={price} /></span> : <span>{(price).toFixed(2)}</span>}</p>
+                    
+                        <div className="mt-4">
+                            <StockPriceBar low={company.price.regularMarketDayLow} open={company.price.regularMarketOpen} current={company.price.regularMarketPrice} high={company.price.regularMarketDayHigh} date={company.price.regularMarketTime} />
+                        </div>
+                    </>)}
+                </div>
         </div>
 
         {/* Buttons */}
@@ -64,8 +75,8 @@ export default function Card({ company, known, handleHigherClick, handleLowerCli
         </div>}
      
             <div className="absolute bottom-0 w-full p-2 sm:p-4 flex justify-between items-center">
-                <p className="text-xs text-secondary">{ symbol}</p>
-                <p className="text-xs text-secondary">
+                <p className="text-xs text-foreground">{ symbol}</p>
+                <p className="text-xs text-foreground">
                     <a href={`${company.assetProfile.website}`} target="_blank" className="flex items-center gap-2">{company.assetProfile.website} <ImNewTab /></ a>
                 </p>
             </div>
