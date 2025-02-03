@@ -1,12 +1,14 @@
 import Image from "next/image";
 import CountUp from 'react-countup';
 import { formatNumber } from "@/app/utils/helper";
+import { ImNewTab } from "react-icons/im";
 export default function Card({ company, known, handleHigherClick, handleLowerClick, className, second = false }) {
     const { longName: name, symbol, regularMarketPrice: price, currencySymbol, marketCap:mktCap } = company.price;
     const { industry, sector } = company.assetProfile;
     process.env.NODE_ENV === 'development' && console.log(company);
     const [marketCap,marketCapUnit] = formatNumber(mktCap);
-    return (<div className={` ${known ? 'theme-bg' : 'theme-secondary-bg'}  p-8  shadow-md h-full w-full text-center flex flex-col items-center justify-center sm:justify-start ${className}`} >
+    return (
+        <div className={` ${known ? 'theme-bg' : 'theme-secondary-bg'} relative p-8  shadow-md h-full w-full text-center flex flex-col items-center justify-center sm:justify-start ${className}`} >
 
         {/* Centered Logo */}
         {/* <div className=" logo-container ">
@@ -26,14 +28,20 @@ export default function Card({ company, known, handleHigherClick, handleLowerCli
         {/* Content */}
         <div className="mt-4">
             
-            <h2 className="text-base sm:text-2xl font-bold primary-text" title="Name (Symbol)" >{name} (<span title="Symbol">{symbol}</span>)</h2>
-            <p className="text-secondary  text-sm flex items-center gap-2 justify-center">industry : <span className="primary-text font-semibold text-base sm:text-2xl">{industry}</span></p>
+                <h2 className="text-base sm:text-2xl font-bold primary-text" title="Name (Symbol)" >{name}</h2>
+                {company.popularBrand &&
+                    <div className="mt-2 flex items-center gap-2 justify-center">
+                        <span className="text-sm text-foreground">brands :</span>
+                        <div className="flex items-center gap-2 justify-center">{company.popularBrand.map((brand, index) => <span key={index} className="text-xs sm:text-sm font-semibold text-onSecondary bg-secondary py-[4px] rounded-md px-2">{brand}</span>)}</div>
+                    </div>
+                }
+            <p className="text-foreground  text-sm flex items-center gap-2 justify-center">industry : <span className="primary-text font-semibold text-base sm:text-2xl">{industry}</span></p>
 
-            <p className="text-secondary  text-sm flex items-center gap-2 justify-center">sector : <span className="primary-text font-semibold text-base sm:text-2xl">{sector}</span></p>
+            <p className="text-foreground  text-sm flex items-center gap-2 justify-center">sector : <span className="primary-text font-semibold text-base sm:text-2xl">{sector}</span></p>
 
           
 
-            <p className="text-secondary text-sm flex items-center gap-2 justify-center">market cap : <span className="primary-text font-semibold text-base sm:text-2xl">
+            <p className="text-foreground text-sm flex items-center gap-2 justify-center">market cap : <span className="primary-text font-semibold text-base sm:text-2xl">
                 <CountUp duration={1} end={marketCap} />{ marketCapUnit}
             </span></p>
             {(known) && <p className=" text-2xl sm:text-3xl font-bold primary-text mt-2 sm:mt-4">Price: { currencySymbol}{second ? <span><CountUp decimals={2} duration={1} end={price} /></span> : <span>{(price).toFixed(2)}</span>}</p>}
@@ -54,8 +62,12 @@ export default function Card({ company, known, handleHigherClick, handleLowerCli
                 Lower
             </button>
         </div>}
-        <div className="mt-4 flex  gap-2 sm:gap-4 justify-around">
-            {company.popularBrand && <h1 className="text-xl sm:text-3xl font-bold primary-text">{company.popularBrand.join(', ')}</h1>}
+     
+            <div className="absolute bottom-0 w-full p-2 sm:p-4 flex justify-between items-center">
+                <p className="text-xs text-secondary">{ symbol}</p>
+                <p className="text-xs text-secondary">
+                    <a href={`${company.assetProfile.website}`} target="_blank" className="flex items-center gap-2">{company.assetProfile.website} <ImNewTab /></ a>
+                </p>
             </div>
     </div>);
 }
