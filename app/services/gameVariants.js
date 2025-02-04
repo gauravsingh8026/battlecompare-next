@@ -9,7 +9,7 @@ export const gameVarinats = [
     },
     {
         path: "indian-stocks",
-        name: "Indian Stocks",
+        name: "NSE",
         key: "indianStocks",
         variants: ["nifty50", "everyday-brands"],
         good_name: "Indian Stock Price Guessing Game",
