@@ -30,9 +30,9 @@ const StockPriceBar = ({ low, open, current, high, date }) => {
             </div>
             {/* Labels */}
             <div className="flex justify-between text-xs mt-2">
-                <span>Low: <strong>₹{low}</strong></span>
+                <span>Day Low: <strong>₹{low}</strong></span>
                 <span>Open: <strong>₹{open}</strong></span>
-                <span>High: <strong>₹{high}</strong></span>
+                <span>Day High: <strong>₹{high}</strong></span>
             </div>
         </div>
     );

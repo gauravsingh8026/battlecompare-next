@@ -76,7 +76,7 @@ export default function Header() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 10 }}
                     transition={{ duration: 0.5 }}
-                    className="font-bold theme-heading"
+                    className="text-base sm:text-2xl font-bold uppercase text-primaryText"
                 >
                     {pageTitle}
                 </motion.h2>
