@@ -1,10 +1,11 @@
 import Image from "next/image";
 import CountUp from 'react-countup';
 import { formatNumber } from "../utils/helper";
+import { ImNewTab } from "react-icons/im";
 export default function Card({ company, known, handleHigherClick, handleLowerClick, className, second = false }) {
     process.env.NODE_ENV === 'development' && console.log(company);
     const [marketCap,marketCapUnit] = formatNumber(company.mktCap);
-    return (<div className={` ${known ? 'theme-bg' : 'theme-secondary-bg'}  p-8  shadow-md h-full w-full text-center flex flex-col items-center justify-center sm:justify-start ${className}`} >
+    return (<div className={`relative ${known ? 'theme-bg' : 'theme-secondary-bg'}  p-8  shadow-md h-full w-full text-center flex flex-col items-center justify-center sm:justify-start ${className}`} >
 
         {/* Centered Logo */}
         <div className=" logo-container ">
@@ -51,5 +52,11 @@ export default function Card({ company, known, handleHigherClick, handleLowerCli
                 Lower
             </button>
         </div>}
+        <div className="absolute bottom-0 w-full p-2 sm:p-4 flex justify-between items-center">
+                        <p className="text-xs text-foreground" title="symbol">{ company.symbol}</p>
+                        <p className="text-xs text-foreground" title="company website">
+                            <a href={`${company.website}`} target="_blank" className="flex items-center gap-2">{company.website} <ImNewTab /></ a>
+                        </p>
+                    </div>
     </div>);
 }

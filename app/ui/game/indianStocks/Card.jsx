@@ -20,7 +20,7 @@ export default function Card({ company, known, handleHigherClick, handleLowerCli
                 alt="Logo"
                 width={100}
                 height={100}
-                className="w-16 h-16 sm:w-20 sm:h-20 logo object-contain"
+                className="w-14 h-14 sm:w-20 sm:h-20 logo object-contain"
 
             />
 
@@ -40,7 +40,7 @@ export default function Card({ company, known, handleHigherClick, handleLowerCli
                             <div className="flex items-center gap-2 justify-center">{company.popularBrand.map((brand, index) => <span key={index} className="text-xs sm:text-sm font-semibold text-onSecondary bg-secondary py-[4px] rounded-md px-2">{brand}</span>)}</div>
                         </div>
                     }
-                    <p className="text-foreground  text-xs flex items-center gap-2 justify-center"><em>industry / sector</em> : <span className="primary-text font-semibold text-sm sm:text-base">{industry} / {sector}</span></p>
+                    <p className="text-foreground  text-xs flex items-center gap-2 justify-center"><em>industry <span className="hidden sm:inline">/ sector</span></em> : <span className="primary-text font-semibold text-sm sm:text-base">{industry} <span className="hidden sm:inline">/ {sector}</span></span></p>
                     
                                 {/* <p className="text-foreground  text-xs flex items-center gap-2 justify-center">sector : <span className="primary-text font-semibold text-sm sm:text-base">{sector}</span></p> */}
                     
