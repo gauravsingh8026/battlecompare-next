@@ -74,7 +74,7 @@ export const fetchEveryDaySymbols = async () => {
 
 export const fetchNseProfile = async (symbol) => { 
   const retryDelay = 500;
-  const makeRequest = async () => {
+  const makeRequest = async (retry = 0) => {
     try {
       const response = await axios.get(`${API_BASE_URL}/nse/profile/${symbol.symbol}`);
       const result = response.data;
@@ -83,7 +83,10 @@ export const fetchNseProfile = async (symbol) => {
     } catch (error) {
       if (error.response && error.response.status === 500) {
         await new Promise(resolve => setTimeout(resolve, retryDelay));
-        return makeRequest();
+        if (retry < 3) {
+            console.log(`Retrying request for ${symbol.symbol} (Attempt ${retry + 1})`);
+            return makeRequest(retry + 1);
+          }
       }
       console.error("Error fetching symbols:", error);
       throw error;
