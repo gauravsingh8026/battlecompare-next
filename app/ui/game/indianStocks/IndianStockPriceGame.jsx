@@ -70,7 +70,7 @@ export default function IndianStockPriceGame({ variantParam, searchParams, initi
     useEffect(() => {
         if (variant === "nifty50") {
             startNift50Game();
-        } else if (variant === "everyday-brands") {
+        } else if (variant === "indian-brands") {
             startEverydayBrandGame();
         }
     }, [variant]);
@@ -118,12 +118,12 @@ export default function IndianStockPriceGame({ variantParam, searchParams, initi
                         </div>
                         <div>
                             <Link
-                                href={`/game/indian-stocks/everyday-brands?again=${generateRestartKey()}`}
+                                href={`/game/indian-stocks/indian-brands?again=${generateRestartKey()}`}
                             >
                                 <button
                                     className="theme-btn-primary"
                                 >
-                                    Everyday-Brands&nbsp;<sup className="text-sm px-1 text-secondaryText  rounded-full bg-secondaryContent"><span>{highscores.indianStocks["everyday-brands"] || 0}</span></sup>
+                                    Indian-Brands&nbsp;<sup className="text-sm px-1 text-secondaryText  rounded-full bg-secondaryContent"><span>{highscores.indianStocks["indian-brands"] || 0}</span></sup>
                                 </button>
                             </Link>
                             

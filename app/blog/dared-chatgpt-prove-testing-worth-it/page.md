@@ -1,4 +1,4 @@
-## I Dared ChatGPT to Prove Testing Is Worth It—Here's What Happened
+# I Dared ChatGPT to Prove Testing Is Worth It—Here's What Happened
 
 I've been a full-stack developer for a while now, and honestly? Automated testing was never on my radar. I’d write code, debug it on the fly, and move on. Tests always felt like extra work—something for big teams with time to spare, not solo developers trying to ship fast.
 
@@ -47,7 +47,7 @@ We all make dumb mistakes (like off-by-one errors or typos). Automated tests cat
 
 
 **Bonus Reality Check:**  
-Imagine launching [BattleCompare’s new game mode](https://battlecompare.vercel.app/game/indian-stocks/everyday-brands) without tests. A single price calculation bug could tank the whole experience. But with tests in place? You’re bulletproof.
+Imagine launching [BattleCompare’s new game mode](https://battlecompare.vercel.app/game/indian-stocks/indian-brands) without tests. A single price calculation bug could tank the whole experience. But with tests in place? You’re bulletproof.
 
 So, next time you hit that line of code, think of tests as your *debugging time machine*. You’ll thank yourself later. Ready to dive in? I’ve got your back with testing frameworks, best practices, and all that jazz. Let’s go! 🚀
 

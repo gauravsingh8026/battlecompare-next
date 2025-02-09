@@ -15,7 +15,7 @@ const initialScores = {
   },
   indianStocks: {
     nifty50: 0,
-    "everyday-brands": 0,
+    "indian-brands": 0,
   },
   employees: {
     easy: 0,
