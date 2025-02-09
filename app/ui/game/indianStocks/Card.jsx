@@ -4,20 +4,21 @@ import { formatNumber } from "@/app/utils/helper";
 import { ImNewTab } from "react-icons/im";
 import StockPriceBar from "../../StockPriceBar";
 import PriceBar from "../../PriceBar";
+import CompanyLogo from "../../CompanyLogo";
 export default function Card({ company, known, handleHigherClick, handleLowerClick, className, second = false }) {
     const { longName: name, symbol, regularMarketPrice: price, currencySymbol, marketCap:mktCap } = company.price;
-    const { industry, sector } = company.assetProfile;
+    const { industry, sector,image } = company.assetProfile;
     process.env.NODE_ENV === 'development' && console.log(company);
     const [marketCap,marketCapUnit] = formatNumber(mktCap);
     return (
         <div className={` ${known ? 'theme-bg' : 'theme-secondary-bg'} relative p-8  shadow-md h-full w-full text-center flex flex-col items-center justify-center sm:justify-start ${className}`} >
 
         {/* Centered Logo */}
-        <div className=" logo-container ">
+        {/* <div className=" logo-container ">
 
             <Image
-                    src={`https://images.financialmodelingprep.com/symbol/${symbol}.png`}
-                alt="Logo"
+                    src={image}
+                alt={`logo of ${name}`}
                 width={100}
                 height={100}
                 className="w-14 h-14 sm:w-20 sm:h-20 logo object-contain"
@@ -25,7 +26,8 @@ export default function Card({ company, known, handleHigherClick, handleLowerCli
             />
 
 
-        </div>
+        </div> */}
+            <CompanyLogo imageUrl={image} companySymbol={symbol} companyName={name} imageWidth={100} imageHeight={100} imageClass="w-14 h-14 sm:w-20 sm:h-20" />
 
         {/* Content */}
         <div className="mt-4 w-full">

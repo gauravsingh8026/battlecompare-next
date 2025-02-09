@@ -11,7 +11,7 @@ export const gameVarinats = [
         path: "indian-stocks",
         name: "NSE",
         key: "indianStocks",
-        variants: ["nifty50", "everyday-brands"],
+        variants: ["nifty50", "indian-brands"],
         good_name: "Indian Stock Price Guessing Game",
         subtitle: "Guess which Indian stock is worth more!",
     },

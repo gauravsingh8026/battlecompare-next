@@ -21,7 +21,7 @@ export async function generateMetadata({ params }) {
   const difficultyTitles = {
     easy: "Easy Mode",
     difficult: "Difficult Mode",
-    "everyday-brands": "Everyday Brands",
+    "indian-brands": "Indian Brands",
     nifty50: "Nifty 50",
   };
 
@@ -96,7 +96,7 @@ export default async function Page({ params,searchParams }) {
       );
     case "indian-stocks":
       const NSESymbols =
-        variant === "everyday-brands"
+        variant === "indian-brands"
           ? await fetchEveryDaySymbols()
           : await fetchNifty50Symbols();
       const NSEfirstCompany = await fetchNseProfile(NSESymbols[0]);

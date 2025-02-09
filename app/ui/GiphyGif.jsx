@@ -2,6 +2,7 @@
 import { Gif } from '@giphy/react-components';
 import { GiphyFetch } from '@giphy/js-fetch-api';
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 
 const gf = new GiphyFetch(process.env.NEXT_PUBLIC_GIPHY_KEY);
 
@@ -37,6 +38,15 @@ const GiphyGif = ({ score = 0 }) => {
     }, [gifTag]);
 
     return gifData ? (
+            // <div className='max-w-[250px] max-h-[250px] w-auto h-auto overflow-hidden'>
+            //     <Image
+            //             src={`https://media0.giphy.com/media/${gifData.id}/giphy.gif`}
+            //         alt={gifData.title}
+            //         width={250}
+            //         height={250}
+            //         className="w-full h-full object-contain"
+            //     />
+            // </div>
         <Gif gif={gifData} width={250} overlay={Overlay} noLink />
     ) : (
         <p>Loading</p>

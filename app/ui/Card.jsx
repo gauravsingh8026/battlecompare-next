@@ -2,29 +2,31 @@ import Image from "next/image";
 import CountUp from 'react-countup';
 import { formatNumber } from "../utils/helper";
 import { ImNewTab } from "react-icons/im";
+import CompanyLogo from "./CompanyLogo";
 export default function Card({ company, known, handleHigherClick, handleLowerClick, className, second = false }) {
     process.env.NODE_ENV === 'development' && console.log(company);
     const [marketCap,marketCapUnit] = formatNumber(company.mktCap);
     return (<div className={`relative ${known ? 'theme-bg' : 'theme-secondary-bg'}  p-8  shadow-md h-full w-full text-center flex flex-col items-center justify-center sm:justify-start ${className}`} >
 
         {/* Centered Logo */}
-        <div className=" logo-container ">
+        {/* <div className=" logo-container ">
 
             <Image
                 src={company.image}
-                alt="Logo"
+                alt={`logo of ${company.companyName}`}
                 width={100}
                 height={100}
-                className="w-16 h-16 sm:w-32 sm:h-32 logo"
+                className="w-16 h-16 sm:w-32 sm:h-32 logo object-contain"
 
             />
 
 
-        </div>
+        </div> */}
+        <CompanyLogo imageUrl={company.image} companySymbol={company.symbol} companyName={company.companyName} imageWidth={100} imageHeight={100} imageClass="w-16 h-16 sm:w-32 sm:h-32" />
 
         {/* Content */}
         <div className="mt-4">
-            <h2 className="text-base sm:text-2xl font-bold primary-text" title="Name (Symbol)" >{company.companyName} (<span title="Symbol">{company.symbol}</span>)</h2>
+            <h2 className="text-base sm:text-2xl font-bold primary-text" title="Name (Symbol)" >{company.companyName}</h2>
             <p className="text-secondary  text-sm flex items-center gap-2 justify-center">industry : <span className="primary-text font-semibold text-base sm:text-2xl">{company.industry}</span></p>
 
             <p className="text-secondary  text-sm flex items-center gap-2 justify-center">sector : <span className="primary-text font-semibold text-base sm:text-2xl">{company.sector}</span></p>
