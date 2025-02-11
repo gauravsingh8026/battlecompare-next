@@ -4,7 +4,7 @@ export const getPageTitle = (pathname) => {
     const startWithLeaderboard = pathname.startsWith("/leaderboard/");
     if (startWithGame) {
         const pathParams = pathname.split('/');
-        console.log(pathParams);
+        // console.log(pathParams);
         const game = gameVarinats.find(g => g.path === pathParams[2]);
         return game ? `${game.name} - ${pathParams[3]}` : "Game";
     } else if (startWithLeaderboard) {
@@ -12,7 +12,7 @@ export const getPageTitle = (pathname) => {
     } else {
         switch (pathname) {
             case "/":
-                return "BattleCompare";
+                return "Battle-Compare";
             case "/login":
                 return "Login";
             case "/signup":
@@ -27,6 +27,8 @@ export const getPageTitle = (pathname) => {
                 return "Privacy Policy";
             case "/terms":
                 return "Terms & Conditions";
+            case "/blog":
+                return "Blog";
             default:
                 return "404 Not Found";
         }
