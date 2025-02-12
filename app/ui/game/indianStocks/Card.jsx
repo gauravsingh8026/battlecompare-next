@@ -5,6 +5,7 @@ import { ImNewTab } from "react-icons/im";
 import StockPriceBar from "../../StockPriceBar";
 import PriceBar from "../../PriceBar";
 import CompanyLogo from "../../CompanyLogo";
+import StockTrendChart from "../../StockTrendChart";
 export default function Card({ company, known, handleHigherClick, handleLowerClick, className, second = false }) {
     const { longName: name, symbol, regularMarketPrice: price, currencySymbol, marketCap:mktCap } = company.price;
     const { industry, sector,image } = company.assetProfile;
@@ -56,6 +57,7 @@ export default function Card({ company, known, handleHigherClick, handleLowerCli
                         {/* <div className="mt-2">
                             <StockPriceBar low={company.price.regularMarketDayLow} open={company.price.regularMarketOpen} current={company.price.regularMarketPrice} high={company.price.regularMarketDayHigh} date={company.price.regularMarketTime} />
                         </div> */}
+                        <StockTrendChart symbol={symbol} />
                     </>)}
                 </div>
         </div>
