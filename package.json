@@ -28,7 +28,8 @@
     "react-countup": "^6.5.3",
     "react-dom": "^18.2.0",
     "react-icons": "^5.4.0",
-    "react-share": "^5.1.2"
+    "react-share": "^5.1.2",
+    "recharts": "^2.15.1"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",

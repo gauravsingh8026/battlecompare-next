@@ -95,6 +95,16 @@ export const fetchNseProfile = async (symbol) => {
   return makeRequest();
 };
 
+export const fetchWeeklyData = async (symbol) => {
+  try {
+    const response = await axios.get(`${API_BASE_URL}/nse/weekly/${symbol}`);
+    return response.data;
+  } catch (error) {
+    console.error("Error fetching symbols:", error);
+    throw error;
+  }
+}
+
 export const stockSymbols = [
   "AAPL", // Apple Inc.
   "MSFT", // Microsoft Corporation
