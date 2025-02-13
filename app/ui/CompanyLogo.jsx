@@ -9,7 +9,7 @@ const CompanyLogo = ({ imageUrl,companySymbol, companyName, imageWidth=100, imag
         textTransform: 'uppercase'
     };
     return (
-        <div className=" logo-container ">
+        <div className=" logo-container z-10">
         
                   {imageUrl && !imageError ? (
                     <img

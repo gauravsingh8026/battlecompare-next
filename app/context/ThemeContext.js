@@ -8,7 +8,7 @@ export function ThemeProvider({ children }) {
   const [pageTitle, setPageTitle] = useState("BattleCompare"); // Default Title
   const [theme, setTheme] = useState(() => {
     if (typeof window !== "undefined") {
-      return localStorage.getItem("theme") || "";
+      return localStorage.getItem("theme") || "dark-dark";
     }
     return "";
   });

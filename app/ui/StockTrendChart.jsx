@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
+import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, Text } from 'recharts';
 import { fetchWeeklyData } from '../services/api';
 
 const StockTrendChart = ({ symbol }) => {
@@ -21,16 +21,19 @@ const StockTrendChart = ({ symbol }) => {
     }, [symbol]);
 
     return (
-        <div className="p-4 bg-white rounded-2xl shadow-md">
-            <h2 className="text-xl font-bold mb-4">Weekly Trend for {symbol.toUpperCase()}</h2>
-            <ResponsiveContainer width="100%" height={300}>
-                <LineChart data={data}>
+        <div className="p-4 rounded-2xl shadow-md absolute top-0 left-0 w-full h-full">
+            
+            <ResponsiveContainer width="90%" height="90%" >
+                <LineChart data={data} desc={`Weekly trend for ${symbol}`}>
                     <XAxis dataKey="date" />
                     <YAxis />
                     <Tooltip />
                     <Line type="monotone" dataKey="close" stroke={data[0]?.close < data[data.length - 1]?.close ? "#4CAF50" : "#F44336"} strokeWidth={2} />
+                    <Text fill='#4CAF50' />
+                    
                 </LineChart>
             </ResponsiveContainer>
+            <h2 className="text-xs">Weekly Trend for {symbol.toUpperCase()}</h2>
         </div>
     );
 };
