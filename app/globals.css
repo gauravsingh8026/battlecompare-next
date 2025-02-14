@@ -6,7 +6,7 @@
   --header-height:79px;
 }
 /* Default (Light Theme) */
-:root , [data-theme="light-light"] {
+:root,.light-light , [data-theme="light-light"] {
   --background: #ECEFF1;
   --primary-content: #FFFFFF;
   --secondary-content: #E0F2F1;
@@ -26,7 +26,7 @@
 
 /* Dark Theme */
 @media (prefers-color-scheme: dark) {
-  :root , [data-theme="dark-dark"] {
+  :root,.dark-dark , [data-theme="dark-dark"] {
     --background: #111827;
     --primary-content: #1f2937;
     --secondary-content: #371f37;
@@ -39,9 +39,37 @@
     --on-secondary: #1f2937;
   }
 }
+.light-light , [data-theme="light-light"] {
+  --background: #ECEFF1;
+  --primary-content: #FFFFFF;
+  --secondary-content: #E0F2F1;
 
+  --foreground: #212121;
+  --primary-text: #212121;
+  --secondary-text: #333333;
+
+  --primary: #673AB7;
+  --secondary: #009688;
+
+  --on-primary: #ffffff;
+  --on-secondary: #ffffff;
+
+
+}
+.dark-dark , [data-theme="dark-dark"] {
+    --background: #111827;
+    --primary-content: #1f2937;
+    --secondary-content: #371f37;
+    --foreground: #ededed;
+    --primary: #34495E;
+    --secondary: #76C7C0;
+    --primary-text: #ffffff;
+    --secondary-text: #76C7C0;
+    --on-primary: #ffffff;
+    --on-secondary: #1f2937;
+  }
 /* Red & Gold */
-[data-theme="light-red_gold"] {
+.light-red_gold,[data-theme="light-red_gold"] {
   --background: #FAF3E0;
   --primary-content: #FFFFFF;
   --secondary-content: #FFF5CC;
@@ -57,7 +85,7 @@
   --on-secondary: #222222;
 }
 
-[data-theme="dark-midnight"]{
+.dark-midnight, [data-theme="dark-midnight"]{
   --background: #171717;
     --primary-content: #222222;
     --secondary-content: #2A2A2A;
@@ -72,7 +100,7 @@
     --on-primary: #000000;
     --on-secondary: #ffffff;
 }
-[data-theme="dark-blue_black"]{
+.dark-blue_black, [data-theme="dark-blue_black"]{
   --background: #010141;
     --primary-content: #00002E;
     --secondary-content: #000000;
@@ -87,7 +115,7 @@
     --on-primary: #ffffff;
     --on-secondary: #ffffff;
 }
-[data-theme="light-fiery_blaze"]{
+.light-fiery_blaze, [data-theme="light-fiery_blaze"]{
   --background: #ec4e02; /* Fiery Orange */
 --primary-content: #bd3c00; /* Pure White */
 --secondary-content: #9e2a02; /* Warm Yellow */

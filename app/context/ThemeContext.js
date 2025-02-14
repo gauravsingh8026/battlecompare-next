@@ -12,15 +12,15 @@ export function ThemeProvider({ children }) {
     }
     return "";
   });
-  useEffect(() => {
-    if (theme) {
-      document.body.setAttribute("data-theme", theme);
-      localStorage.setItem("theme", theme);
-    } else {
-      document.body.removeAttribute("data-theme");
-      localStorage.removeItem("theme");
-    }
-  }, [theme]);
+  // useEffect(() => {
+  //   if (theme) {
+  //     document.body.setAttribute("data-theme", theme);
+  //     localStorage.setItem("theme", theme);
+  //   } else {
+  //     document.body.removeAttribute("data-theme");
+  //     localStorage.removeItem("theme");
+  //   }
+  // }, [theme]);
   return (
     <ThemeContext.Provider value={{ pageTitle, setPageTitle, theme, setTheme }}>
       {children}

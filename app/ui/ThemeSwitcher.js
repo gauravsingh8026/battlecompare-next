@@ -1,4 +1,4 @@
-import { useTheme } from "@/app/context/ThemeContext";
+import { useTheme } from "next-themes";
 import { FaDesktop, FaSun, FaMoon, FaPalette } from "react-icons/fa";
 
 const themes = [
