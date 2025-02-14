@@ -6,11 +6,13 @@ import { ImNewTab } from "react-icons/im";
 // import PriceBar from "../../PriceBar";
 import CompanyLogo from "../../CompanyLogo";
 import StockTrendChart from "../../StockTrendChart";
+import { useResponsive } from "@/app/hooks/useResponsive";
 export default function Card({ company, known, handleHigherClick, handleLowerClick, className, second = false }) {
     const { longName: name, symbol, regularMarketPrice: price, currencySymbol, marketCap:mktCap } = company.price;
     const { industry, sector,image } = company.assetProfile;
     process.env.NODE_ENV === 'development' && console.log(company);
-    const [marketCap,marketCapUnit] = formatNumber(mktCap);
+    const [marketCap, marketCapUnit] = formatNumber(mktCap);
+    const { isMobile } = useResponsive();
     return (
         <div className={` ${known ? 'theme-bg' : 'theme-secondary-bg'} relative p-8  shadow-md h-full w-full text-center flex flex-col items-center justify-center sm:justify-start ${className}`} >
 
@@ -68,6 +70,6 @@ export default function Card({ company, known, handleHigherClick, handleLowerCli
                     <a href={`${company.assetProfile.website}`} target="_blank" className="flex items-center gap-2">{company.assetProfile.website} <ImNewTab /></ a>
                 </p>
             </div>
-            {known && <StockTrendChart symbol={symbol} />}
+            {known && !isMobile && <StockTrendChart symbol={symbol} />}
     </div>);
 }
