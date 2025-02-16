@@ -16,7 +16,7 @@ export async function generateMetadata() {
       type: "website",
       images: [
         {
-          url: "https://battlecompare.vercel.app/assets/home.png",
+          url: "https://battlecompare.vercel.app/api/og",
           width: 1200,
           height: 630,
           alt: "BattleCompare - Stock Market Trivia",
