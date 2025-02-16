@@ -45,6 +45,7 @@ const GameSelection = () => {
                
                 <Feedback />
                 {/* <p className="text-sm theme-secondary">Indian version coming soon!</p> */}
+               
             </div>
         </>
     );

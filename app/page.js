@@ -14,14 +14,14 @@ export async function generateMetadata() {
       url: "https://battlecompare.vercel.app/",
       siteName: "BattleCompare",
       type: "website",
-      images: [
-        {
-          url: "https://battlecompare.vercel.app/assets/home.png",
-          width: 1200,
-          height: 630,
-          alt: "BattleCompare - Stock Market Trivia",
-        },
-      ],
+      // images: [
+      //   {
+      //     url: "https://battlecompare.vercel.app/assets/home.png",
+      //     width: 1200,
+      //     height: 630,
+      //     alt: "BattleCompare - Stock Market Trivia",
+      //   },
+      // ],
     },
     twitter: {
       card: "summary_large_image",
