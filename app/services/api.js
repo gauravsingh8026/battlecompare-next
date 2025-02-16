@@ -81,6 +81,7 @@ export const fetchNseProfile = async (symbol) => {
       result.popularBrand = symbol.popularBrands;
       return result;
     } catch (error) {
+      console.error(error);
       if (error.response && error.response.status === 500) {
         await new Promise(resolve => setTimeout(resolve, retryDelay));
         if (retry < 3) {
