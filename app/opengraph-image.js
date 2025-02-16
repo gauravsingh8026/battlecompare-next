@@ -13,13 +13,35 @@ export default async function Image() {
   // Font loading, process.cwd() is Next.js project directory
 
   return new ImageResponse(
-    (
-      // ImageResponse JSX element
-      <img 
-        src="/api/og" 
-        alt="Dynamically Generated Image" 
-        className="max-w-full h-auto border-2 border-gray-300"
-      />
+      (
+        // ImageResponse JSX element
+        <div
+          style={{
+            fontSize: 128,
+            background: 'white',
+            width: '100%',
+            height: '100%',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          About Acme
+        </div>
+      ),
+      // ImageResponse options
+      {
+        // For convenience, we can re-use the exported opengraph-image
+        // size config to also set the ImageResponse's width and height.
+        ...size,
+      //   fonts: [
+      //     {
+      //       name: 'Inter',
+      //       data: interSemiBold,
+      //       style: 'normal',
+      //       weight: 400,
+      //     },
+      //   ],
+      }
     )
-  )
 }
