@@ -110,7 +110,7 @@ const dailyUseBrands = [
   },
   { symbol: "UBL", popularBrands: ["Kingfisher", "Heineken India"] },
 ];
-module.exports = dailyUseBrands;
+export {dailyUseBrands};
 // console.log(list.length);
 // const mergedList = Object.values(list.reduce((acc, curr) => {
 //   if (!acc[curr.symbol]) {

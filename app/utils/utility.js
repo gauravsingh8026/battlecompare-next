@@ -1,5 +1,5 @@
-const dailyUseBrands = require("./dailyUseBrands");
-const nifty50 = require("./nifty50");
+import {dailyUseBrands} from "./dailyUseBrands";
+import {nifty50} from "./nifty50";
 
 function shuffle(list) {
   // Create a copy of the array to avoid modifying the original
@@ -16,13 +16,10 @@ function shuffle(list) {
   return shuffled;
 };
 
-function getshuffledBrands() {
+export function getshuffledBrands() {
   return shuffle(dailyUseBrands);
 };
-function getshuffledNifty50() {
+export function getshuffledNifty50() {
   return shuffle(nifty50);
 };
 
-
-
-module.exports = { getshuffledBrands, getshuffledNifty50 };

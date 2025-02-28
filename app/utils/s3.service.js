@@ -15,7 +15,7 @@ const s3 = new S3Client({
 
 const BUCKET_NAME = process.env.AWS_S3_BUCKET_NAME;
 
-async function getCompanyLogo(symbol, logoUrl) {
+export async function getCompanyLogo(symbol, logoUrl) {
   const key = `${symbol}.png`; // Save logos as 'AAPL.png', 'TSLA.png', etc.
 
   // Check if logo exists in S3
@@ -52,4 +52,3 @@ async function getCompanyLogo(symbol, logoUrl) {
   //   }
   // }
 }
-export { getCompanyLogo };

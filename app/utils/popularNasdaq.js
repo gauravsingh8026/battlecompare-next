@@ -50,7 +50,7 @@ const popularSymbols =[
   { "symbol": "OKTA", "name": "Okta Inc." }
 ];
 
-function getShuffledPopularSymbols() {
+export function getShuffledPopularSymbols() {
   // Create a copy of the array to avoid modifying the original
   const shuffled = [...popularSymbols];
   
@@ -65,7 +65,4 @@ function getShuffledPopularSymbols() {
   return shuffled.map(item => item.symbol);
 }
 
-
-
-export {getShuffledPopularSymbols};
 

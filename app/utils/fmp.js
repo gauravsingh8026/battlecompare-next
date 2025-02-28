@@ -1,7 +1,7 @@
 import axios from "axios";
 import { getCompanyLogo } from "./s3.service";
 
-const fetchStockData = async (symbol) => {
+export const fetchStockData = async (symbol) => {
   const apiKey = process.env.FMP_API_KEY; // Store in `.env`
   const url = `https://financialmodelingprep.com/api/v3/profile/${symbol}?apikey=${apiKey}`;
   try {
@@ -16,5 +16,3 @@ const fetchStockData = async (symbol) => {
     throw error;
   }
 };
-
-export  { fetchStockData };

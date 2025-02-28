@@ -49747,7 +49747,7 @@ const nasdaqSymbols = [
   },
 ];
 
-const getRandomSymbolsOptimized = (count = 50) => {
+export const getRandomSymbolsOptimized = (count = 50) => {
   const result = [];
   const usedIndices = new Set();
 
@@ -49762,4 +49762,3 @@ const getRandomSymbolsOptimized = (count = 50) => {
   return result;
 };
 
-export {getRandomSymbolsOptimized};

@@ -1,5 +1,5 @@
 //list of comapnies in NIfty 50
-const nifty50 = [
+export const nifty50 = [
     {symbol:'ADANIENT'},
     {symbol:'ADANIPORTS'},
     {symbol:'APOLLOHOSP'},
@@ -54,4 +54,3 @@ const nifty50 = [
     {symbol:'WIPRO'},
     {symbol:'VEDL'}
 ];
-module.exports = nifty50;
