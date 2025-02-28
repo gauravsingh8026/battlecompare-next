@@ -4,10 +4,13 @@ import React, { useState, useEffect, useCallback } from "react";
 import { fetchNseProfile, logError } from "@/app/services/api";
 import Card from "@/app/ui/game/indianStocks/Card";
 import { useHighscore } from "@/app/context/HighscoreContex";
+import { useRouter } from "next/navigation";
 import Loader from "@/app/game/loading";
 import "@/app/styles/animations.css";
+
 const [correctAnswer, wrongAnswer, bonus] = [10, 50, 50]; //points value
 const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany }) => {
+    const router = useRouter();
     console.info("Indian Game Component Rendered");
     const [currentCompany, setCurrentCompany] = useState(firstCompany);
     const [nextCompany, setNextCompany] = useState(secondCompany);
@@ -20,7 +23,16 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany }) 
     const [gamePoint,setGamePoint] = useState(0);
     const { highscores } = useHighscore();
     const highscore = highscores.indianStocks[variant] || 0;
-    
+    useEffect(() => {
+        console.log(currentCompany,nextCompany)
+        // Update URL without adding to history stack or triggering navigation
+        window.history.replaceState(
+            null,
+            '',
+            '/game/indian-stocks/nifty50/' + currentCompany.price.symbol + '/vs/' + nextCompany.price.symbol
+        )
+    }, [currentCompany])
+
 
     const handlewrongAnswer = () => {
         
@@ -73,7 +85,7 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany }) 
                     setResult("VS");
                     setNextCompany(x => {
                         (nextCounter > 1) && setCurrentCompany(x);
-
+                        // router.push(`/game/nasdaq-price/easy/${x.symbol}/vs/${response.symbol}`);
                         return response;
                     });
                     setAnimationClass(window.innerWidth < 640 ? "slide-top" : "slide-left");
