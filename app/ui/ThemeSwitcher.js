@@ -10,6 +10,7 @@ const themes = [
   "dark-blue_black",
 ];
 const ThemeSwitcher = () => {
+  // debugger;
   const { theme, setTheme } = useTheme();
   // Get next theme in order
   const nextTheme = () => {
@@ -33,16 +34,14 @@ const ThemeSwitcher = () => {
         return <FaPalette className="text-[var(--background)]" />;
     }
   };
+  const themeName = theme && theme !== 'system' ? theme.split('-')[1].replace("_", " ") : 'system';
   return (
     <button
       className="flex items-center gap-2 p-2 rounded theme-btn-secondary"
       onClick={nextTheme}
     >
-        {getIcon()}
-        <span className="hidden sm:inline capitalize">
-          {theme ? theme.split('-')[1].replace("_", " ") : 'system'}
-        </span>
-     
+      {getIcon()}
+      <span className="hidden sm:inline capitalize">{themeName}</span>
     </button>
   );
 };

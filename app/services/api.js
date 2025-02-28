@@ -5,7 +5,7 @@ const API_BASE_URL =
 
 export const fetchStockData = async (symbol) => {
   try {
-    const response = await axios.get(`${API_BASE_URL}/game-data`, {
+    const response = await axios.get(`${API_BASE_URL}/nasdaq/game-data`, {
       params: { symbol },
     });
     // console.log(response);
@@ -17,7 +17,7 @@ export const fetchStockData = async (symbol) => {
 };
 export const fetchNasdaqSymbols = async () => {
   try {
-    const response = await axios.get(`${API_BASE_URL}/nasdaq-symbols`);
+    const response = await axios.get(`${API_BASE_URL}/nasdaq/nasdaq-symbols`);
     return response.data;
   } catch (error) {
     console.error("Error fetching symbols:", error);
@@ -27,7 +27,7 @@ export const fetchNasdaqSymbols = async () => {
 export const fetchPopularNasdaqSymbols = async () => {
   try {
     // await new Promise(resolve => setTimeout(resolve, 5000)); // Delay of 10 seconds
-    const response = await axios.get(`${API_BASE_URL}/popular-nasdaq`);
+    const response = await axios.get(`${API_BASE_URL}/nasdaq/popular-nasdaq`);
     return response.data;
   } catch (error) {
     console.error("Error fetching symbols:", error);
@@ -76,11 +76,13 @@ export const fetchNseProfile = async (symbol) => {
   const retryDelay = 500;
   const makeRequest = async (retry = 0) => {
     try {
-      const response = await axios.get(`${API_BASE_URL}/nse/profile/${symbol.symbol}`);
+      
+      const response = await axios.get(`${API_BASE_URL}/nse/profile?symbol=${symbol.symbol}`);
       const result = response.data;
       result.popularBrand = symbol.popularBrands;
       return result;
     } catch (error) {
+      console.error(error);
       if (error.response && error.response.status === 500) {
         await new Promise(resolve => setTimeout(resolve, retryDelay));
         if (retry < 3) {
@@ -97,7 +99,7 @@ export const fetchNseProfile = async (symbol) => {
 
 export const fetchWeeklyData = async (symbol) => {
   try {
-    const response = await axios.get(`${API_BASE_URL}/nse/weekly/${symbol}`);
+    const response = await axios.get(`${API_BASE_URL}/nse/weekly?symbol=${symbol}`);
     return response.data;
   } catch (error) {
     console.error("Error fetching symbols:", error);
