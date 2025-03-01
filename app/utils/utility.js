@@ -22,4 +22,15 @@ export function getshuffledBrands() {
 export function getshuffledNifty50() {
   return shuffle(nifty50);
 };
+export function getBaseUrl(req) {
+  if (typeof window !== "undefined") {
+    // Running on the client
+    return "";
+  }
+
+  // Running on the server - extract host from request headers
+  const host = req?.headers.get("host");
+  const protocol = host?.includes("localhost") ? "http" : "https";
+  return `${protocol}://${host}`;
+}
 
