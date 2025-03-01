@@ -12,7 +12,7 @@ export async function GET(req) {
         }
        const stockData = await fetchStockData(symbol || "AAPL"); // Default to Apple if no symbol
        return Response.json(stockData);
-       res.json(result);
+       
      } catch (error) {
       return Response.json({ error: "Failed to fetch stock data" }, { status: 500 });
      }
