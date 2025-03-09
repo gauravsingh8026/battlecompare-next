@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from "react";
-import { auth } from "@/app/services/firebase";
+import { auth } from "@/services/firebase";
 import {
     signInWithEmailAndPassword,
     sendPasswordResetEmail,

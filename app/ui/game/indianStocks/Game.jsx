@@ -1,9 +1,9 @@
 'use client';
 // Game Component Progress
 import React, { useState, useEffect, useCallback } from "react";
-import { fetchNseProfile, logError } from "@/app/services/api";
+import { fetchNseProfile, logError } from "@/services/api";
 import Card from "@/app/ui/game/indianStocks/Card";
-import { useHighscore } from "@/app/context/HighscoreContex";
+import { useHighscore } from "@/context/HighscoreContex";
 import { useRouter } from "next/navigation";
 import Loader from "@/app/game/loading";
 import "@/app/styles/animations.css";

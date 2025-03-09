@@ -1,7 +1,7 @@
 "use client";
 
 
-import { useUser } from "@/app/context/UserContext";
+import { useUser } from "@/context/UserContext";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
@@ -9,9 +9,9 @@ import ThemeSwitcher from "./ThemeSwitcher";
 import { CgLogIn, CgLogOff } from "react-icons/cg";
 import { FaHome } from "react-icons/fa";
 import React, { useState,useRef, useEffect } from "react";
-import { getPageTitle } from "@/app/utils/path";
+import { getPageTitle } from "@/utils/path";
 import { ProfileMenu } from './ProfileMenu';
-import { useResponsive } from '../hooks/useResponsive';
+import { useResponsive } from '../../hooks/useResponsive';
 import Avatar from "./Avatar";
 import { UserPlus } from "lucide-react";
 

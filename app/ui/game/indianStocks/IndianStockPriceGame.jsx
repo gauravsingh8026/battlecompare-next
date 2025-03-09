@@ -1,8 +1,8 @@
 'use client';
 import React, { useEffect, useState } from "react";
 import Game from "@/app/ui/game/indianStocks/Game";
-import {fetchEveryDaySymbols,fetchNifty50Symbols,fetchNseProfile} from "@/app/services/api";
-import { useHighscore } from "@/app/context/HighscoreContex";
+import {fetchEveryDaySymbols,fetchNifty50Symbols,fetchNseProfile} from "@/services/api";
+import { useHighscore } from "@/context/HighscoreContex";
 
 import Loader from "@/app/game/loading";
 import Link from "next/link";

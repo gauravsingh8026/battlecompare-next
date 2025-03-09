@@ -1,6 +1,6 @@
 // Desc: Game selection page
 import Link from "next/link";
-import { gameVarinats } from '@/app/services/gameVariants';
+import { gameVarinats } from '@/services/gameVariants';
 import { HighScore } from "./HighScore";
 import Feedback from "./Feedback";
 import { MdLeaderboard } from "react-icons/md";

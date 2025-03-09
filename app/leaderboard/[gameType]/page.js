@@ -1,8 +1,8 @@
 // app/leaderboard/[gameType]/LeaderboardPageWrapper.jsx
 import Leaderboard from "@/app/ui/Leaderboard";
-import { gameVarinats } from "@/app/services/gameVariants";
+import { gameVarinats } from "@/services/gameVariants";
 import { collection, query, orderBy, getDocs } from "firebase/firestore";
-import { db } from "@/app/services/firebase";
+import { db } from "@/services/firebase";
 
 export async function generateMetadata({ params }) {
   const { gameType } = await params;

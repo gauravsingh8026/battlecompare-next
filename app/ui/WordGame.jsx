@@ -1,6 +1,7 @@
+'use client';
 import React, { useState, useEffect, useCallback } from "react";
 
-const Game = () => {
+const WordGame = () => {
     const allowedLetters = new Set("QWERTYUIOPASDFGHJKLZXCVBNM");
     const keyboardLayout = [
         [..."QWERTYUIOP"],
@@ -19,7 +20,7 @@ const Game = () => {
     };
 
     const startGame = useCallback(async () => {
-        const response = await fetch("/game/start", {
+        const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/word-game/guess-what/start`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ dictName: parseQueryString().dictName })
@@ -160,4 +161,4 @@ const Game = () => {
     );
 };
 
-export default Game;
+export default WordGame;

@@ -1,4 +1,4 @@
-import { getCompanyLogo } from "@/app/utils/s3.service";
+import { getCompanyLogo } from "@/utils/s3.service";
 
 
 import yahooFinance from "yahoo-finance2";

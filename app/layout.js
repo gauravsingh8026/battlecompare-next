@@ -1,14 +1,14 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "@/app/styles/theme.css";
-import { UserProvider } from "@/app/context/UserContext";
-import { HighscoreProvider } from "@/app/context/HighscoreContex";
-import { ThemeProvider } from "@/app/context/ThemeContext";
+import { UserProvider } from "@/context/UserContext";
+import { HighscoreProvider } from "@/context/HighscoreContex";
+import { ThemeProvider } from "@/context/ThemeContext";
 import Header from "@/app/ui/Header";
 import React from "react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from '@vercel/analytics/next';
-import { NewThemeProvider } from "./context/NewThemeProvider";
+import { NewThemeProvider } from "@/context/NewThemeProvider";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],

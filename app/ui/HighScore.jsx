@@ -1,5 +1,5 @@
 'use client';
-import { useHighscore } from '@/app/context/HighscoreContex';
+import { useHighscore } from '@/context/HighscoreContex';
 
 
 export const HighScore = ({ gamekey,variant}) => {

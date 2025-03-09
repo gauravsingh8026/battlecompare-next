@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "@/app/services/firebase";
+import { auth } from "@/services/firebase";
 import Loader from "@/app/ui/Loader";
 import {
   updateProfile,
