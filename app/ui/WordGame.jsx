@@ -60,13 +60,30 @@ const WordGame = () => {
         }
     };
 
+    // const addLetter = (letter) => {
+    //     debugger;
+    //     if (!allowedLetters.has(letter)) return;
+    //     setGameState((prev) => {
+    //         const board = [...prev.board];
+    //         const row = board[prev.currentAttempt];
+    //         const emptyTile = row.find(tile => tile.letter === undefined);
+    //         if (emptyTile) emptyTile.letter = letter;
+    //         return { ...prev, board };
+    //     });
+    // };
+
     const addLetter = (letter) => {
         if (!allowedLetters.has(letter)) return;
         setGameState((prev) => {
             const board = [...prev.board];
-            const row = board[prev.currentAttempt];
-            const emptyTile = row.find(tile => tile.letter === undefined);
-            if (emptyTile) emptyTile.letter = letter;
+            const row = [...board[prev.currentAttempt]]; // Copy the current row to avoid direct mutation
+            for (let i = 0; i < row.length; i++) {
+                if (row[i].letter === undefined) {
+                    row[i] = { ...row[i], letter }; // Update the first empty tile
+                    break; // Exit the loop after updating the first empty tile
+                }
+            }
+            board[prev.currentAttempt] = row; // Update the board with the modified row
             return { ...prev, board };
         });
     };
@@ -122,24 +139,13 @@ const WordGame = () => {
         });
     };
 
-    const toggleDarkMode = () => {
-        setDarkMode(prev => {
-            const newMode = !prev;
-            document.cookie = `darkMode=${newMode}`;
-            return newMode;
-        });
-    };
+    
 
-    useEffect(() => {
-        const darkModeCookie = document.cookie.split("; ").find(row => row.startsWith("darkMode="));
-        if (darkModeCookie) setDarkMode(darkModeCookie.split("=")[1] === "true");
-    }, []);
+   
 
     return (
         <div className={`min-h-screen flex flex-col items-center justify-center ${darkMode ? "bg-gray-900 text-white" : "bg-white text-black"}`}>
-            <button onClick={toggleDarkMode} className="absolute top-4 right-4 p-2 bg-gray-800 text-white rounded">
-                Toggle Dark Mode
-            </button>
+            
             <div className="w-full max-w-md p-4">
                 {gameState && gameState.board.map((row, rowIndex) => (
                     <div key={rowIndex} className="flex justify-center mb-2">
