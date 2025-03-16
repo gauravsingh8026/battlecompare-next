@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import { User, Mail, Lock, Camera, Check, X, Verified, BadgeX } from "lucide-react"
 import Link from "next/link"
-import { useUser } from "../context/UserContext"
+import { useUser } from "@/context/UserContext"
 
 
 

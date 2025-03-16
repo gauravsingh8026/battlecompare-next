@@ -8,7 +8,7 @@ import {
     signInWithPopup,
     GoogleAuthProvider,
 } from "firebase/auth";
-import { useUser } from '@/app/context/UserContext';
+import { useUser } from '@/context/UserContext';
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 
