@@ -1,12 +1,12 @@
 import Image from "next/image";
 import CountUp from 'react-countup';
-import { formatNumber } from "@/app/utils/helper";
+import { formatNumber } from "@/utils/helper";
 import { ImNewTab } from "react-icons/im";
 // import StockPriceBar from "../../StockPriceBar";
 // import PriceBar from "../../PriceBar";
 import CompanyLogo from "../../CompanyLogo";
 import StockTrendChart from "../../StockTrendChart";
-import { useResponsive } from "@/app/hooks/useResponsive";
+import { useResponsive } from "@/hooks/useResponsive";
 export default function Card({ company, known, handleHigherClick, handleLowerClick, className, second = false }) {
     const { longName: name, symbol, regularMarketPrice: price, currencySymbol, marketCap:mktCap } = company.price;
     const { industry, sector,image } = company.assetProfile;

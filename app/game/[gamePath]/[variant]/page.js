@@ -2,7 +2,7 @@
 
 import React from "react";
 import { redirect } from "next/navigation";
-import { gameVarinats } from "@/app/services/gameVariants";
+import { gameVarinats } from "@/services/gameVariants";
 import NasdaqPriceGame from "@/app/ui/NasdaqPriceGame";
 import {
   fetchNasdaqSymbols,
@@ -11,7 +11,7 @@ import {
   fetchEveryDaySymbols,
   fetchNifty50Symbols,
   fetchNseProfile
-} from "@/app/services/api";
+} from "@/services/api";
 import Head from "next/head";
 import IndianStockPriceGame from "@/app/ui/game/indianStocks/IndianStockPriceGame";
 export async function generateMetadata({ params }) {

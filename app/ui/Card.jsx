@@ -1,6 +1,6 @@
 import Image from "next/image";
 import CountUp from 'react-countup';
-import { formatNumber } from "../utils/helper";
+import { formatNumber } from "../../utils/helper";
 import { ImNewTab } from "react-icons/im";
 import CompanyLogo from "./CompanyLogo";
 export default function Card({ company, known, handleHigherClick, handleLowerClick, className, second = false }) {
