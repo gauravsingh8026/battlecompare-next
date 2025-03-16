@@ -20,7 +20,7 @@ const WordGame = () => {
     };
 
     const startGame = useCallback(async () => {
-        const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/word-game/guess-what/start`, {
+        const response = await fetch(`/api/word-game/guess-what/start`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ dictName: parseQueryString().dictName })
@@ -135,7 +135,7 @@ const WordGame = () => {
         const guess = row.map(tile => tile.letter).join("");
         if (guess.length !== gameState.wordLength) return;
         
-        const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/word-game/guess-what/submit`, {
+        const response = await fetch(`/api/word-game/guess-what/submit`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ id, guess })
