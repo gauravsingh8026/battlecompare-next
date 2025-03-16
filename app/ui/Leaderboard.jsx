@@ -4,7 +4,7 @@ import { collection, query, orderBy, onSnapshot } from "firebase/firestore";
 import { db } from "@/services/firebase";
 import { TfiCup } from "react-icons/tfi";
 import Avatar from "./Avatar";
-import { useUser } from "../context/UserContext";
+import { useUser } from "@/context/UserContext";
 import ReplaceWithLinks from "../../utils/ReplaceWithLinks";
 const TableLoader = () => {
     return <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
