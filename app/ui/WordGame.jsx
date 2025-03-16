@@ -6,7 +6,7 @@ const WordGame = () => {
     const keyboardLayout = [
         [..."QWERTYUIOP"],
         [..."ASDFGHJKL"],
-        ["ENTER", ..."ZXCVBNM", "⌫"]
+        ["⌫", ..."ZXCVBNM", "ENTER"]
     ];
 
     const [gameState, setGameState] = useState(null);
@@ -27,7 +27,7 @@ const WordGame = () => {
         });
         const newGameData = await response.json();
         const { id, totalAttempts, wordLength } = newGameData;
-
+        console.log(newGameData);
         setGameState({
             id,
             totalAttempts,
@@ -47,6 +47,20 @@ const WordGame = () => {
     useEffect(() => {
         startGame();
     }, [startGame]);
+
+    useEffect(() => {
+        const handleKeyDown = (event) => {
+            const key = event.key.toUpperCase();
+            if (allowedLetters.has(key) || key === "ENTER" || key === "BACKSPACE") {
+                handleNewLetter(key);
+            }
+        };
+
+        window.addEventListener("keydown", handleKeyDown);
+        return () => {
+            window.removeEventListener("keydown", handleKeyDown);
+        };
+    }, [gameState]);
 
     const handleNewLetter = async (key) => {
         if (!gameState || gameState.finished) return;
@@ -89,17 +103,30 @@ const WordGame = () => {
     };
 
     const deleteLetter = () => {
-        setGameState((prev) => {
-            const board = [...prev.board];
-            const row = board[prev.currentAttempt];
-            for (let i = row.length - 1; i >= 0; i--) {
-                if (row[i].letter) {
-                    row[i].letter = undefined;
-                    break;
-                }
+        debugger;
+        const prev = { ...gameState };
+        const board = [...prev.board];
+        const row = [...board[prev.currentAttempt]];
+        for (let i = row.length - 1; i >= 0; i--) {
+            if (row[i].letter) {
+                row[i].letter = undefined;
+                break;
             }
-            return { ...prev, board };
-        });
+        }
+        board[prev.currentAttempt] = row;
+        setGameState({ ...prev, board });
+        // setGameState((prev) => {
+        //     const board = [...prev.board];
+        //     const row = [...board[prev.currentAttempt]];
+        //     for (let i = row.length - 1; i >= 0; i--) {
+        //         if (row[i].letter) {
+        //             row[i].letter = undefined;
+        //             break;
+        //         }
+        //     }
+        //     board[prev.currentAttempt] = row;
+        //     return { ...prev, board };
+        // });
     };
 
     const submitWord = async () => {
@@ -107,17 +134,17 @@ const WordGame = () => {
         const row = board[currentAttempt];
         const guess = row.map(tile => tile.letter).join("");
         if (guess.length !== gameState.wordLength) return;
-
-        const response = await fetch("/game/submit", {
+        
+        const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/word-game/guess-what/submit`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ id, guess })
         });
         const data = await response.json();
-
+        // debugger;
         if (data.error) {
             setError(data.error);
-            setTimeout(() => setError(null), 1000);
+            setTimeout(() => setError(null), 5000);
             return;
         }
 
@@ -144,27 +171,31 @@ const WordGame = () => {
    
 
     return (
-        <div className={`min-h-screen flex flex-col items-center justify-center ${darkMode ? "bg-gray-900 text-white" : "bg-white text-black"}`}>
-            
-            <div className="w-full max-w-md p-4">
-                {gameState && gameState.board.map((row, rowIndex) => (
-                    <div key={rowIndex} className="flex justify-center mb-2">
-                        {row.map((tile, i) => (
-                            <div key={i} className={`w-10 h-10 flex items-center justify-center border m-1 uppercase ${tile.result === "correct" ? "bg-green-500" : tile.result === "present" ? "bg-yellow-500" : "bg-gray-300"}`}>{tile.letter}</div>
-                        ))}
-                    </div>
+        <div className={`h-full flex flex-col items-center justify-start sm:justify-between p-4`}>
+    <div className="sm:flex-1 overflow-auto w-full max-w-xs" id="game-section">
+        {gameState && gameState.board.map((row, rowIndex) => (
+            <div key={rowIndex} className="flex justify-center mb-2">
+                {row.map((tile, i) => (
+                    <div key={i} className={`w-10 h-10 flex items-center justify-center border m-1 uppercase text-onPrimary ${tile.result === "correct" ? "bg-green-500" : tile.result === "present" ? "bg-yellow-500" : "bg-primary"}`}>{tile.letter}</div>
                 ))}
-                <div className="grid grid-cols-10 gap-1 mt-4">
-                    {keyboardLayout.flat().map((key, i) => (
-                        <button key={i} className="p-2 bg-gray-400 rounded" onClick={() => handleNewLetter(key)}>
-                            {key}
-                        </button>
-                    ))}
-                </div>
-                {error && <p className="text-red-500 mt-2">{error}</p>}
             </div>
-        </div>
-    );
+        ))}
+    </div>
+    {error && <p className="text-red-500 my-2">{error}</p>}
+    <div className="grid grid-cols-10 gap-1 mt-4 w-full max-w-3xl" id="keyboard">
+        {keyboardLayout.flat().map((key, i) => {
+            const { wrongKeys, rightKeys } = gameState || {};
+            let className = "p-2 bg-secondary text-onSecondary rounded";
+            if (wrongKeys && wrongKeys.has(key)) className = "p-2 bg-gray-600 rounded";
+            else if (rightKeys && rightKeys.has(key)) className = "p-2 bg-green-500 rounded";
+            if (key === "ENTER") className += " col-span-3";
+            return (
+            <button key={i} className={className} onClick={() => handleNewLetter(key)}>
+                {key==='ENTER'? '⏎':key}
+            </button>
+        )})}
+    </div>
+</div>    );
 };
 
 export default WordGame;

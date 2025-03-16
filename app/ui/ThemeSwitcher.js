@@ -34,7 +34,8 @@ const ThemeSwitcher = () => {
         return <FaPalette className="text-[var(--background)]" />;
     }
   };
-  const themeName = theme && theme !== 'system' ? theme.split('-')[1].replace("_", " ") : 'system';
+  // debugger;
+  const themeName = theme && theme !== 'system' ? (theme.includes('-') ? theme.split('-')[1].replace("_", " "):theme) : 'system';
   return (
     <button
       className="flex items-center gap-2 p-2 rounded theme-btn-secondary"
