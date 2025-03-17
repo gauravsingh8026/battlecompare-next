@@ -1,9 +1,7 @@
 import axios from "axios";
 
 // const API_BASE_URL =  "/api"
-const API_BASE_URL = process.env.NEXT_PUBLIC_VERCEL_URL
-  ? `https://${process.env.NEXT_PUBLIC_VERCEL_URL}/api`
-  : process.env.NEXT_PUBLIC_API_BASE_URL; // Fallback for local development
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3000/api'; // Fallback for local development
 
 export const fetchStockData = async (symbol) => {
   try {
