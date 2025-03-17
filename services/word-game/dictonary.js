@@ -35,15 +35,15 @@ export class Dictionary {
   }
 }
 
-const DICT_DIR = path.join(__dirname, "./dict/");
-// const DICT_DIR = path.join(process.cwd(), "services", "word-game", "dict");
+// const DICT_DIR = path.join(__dirname, "./dict/");
+const DICT_DIR = path.join(process.cwd(), "services", "word-game", "dict");
 
 Dictionary.create = async (dictFileName) => {
   const contents = await readFileAsync(
     path.join(DICT_DIR, dictFileName),
     "utf8"
   );
-  return new Dictionary(contents.split("\r\n").filter((w) => w.length > 0));
+  return new Dictionary(contents.split("\n").filter((w) => w.length > 0));
 };
 
 Dictionary.getAllAvailableDictionaries = async () => {
