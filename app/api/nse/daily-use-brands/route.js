@@ -1,4 +1,4 @@
-import { getshuffledBrands } from "@/app/utils/utility";
+import { getshuffledBrands } from "@/utils/utility";
 
 export async function GET() { 
     const brands = getshuffledBrands();

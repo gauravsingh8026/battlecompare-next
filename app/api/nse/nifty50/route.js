@@ -1,4 +1,4 @@
-import { getshuffledNifty50 } from "@/app/utils/utility";
+import { getshuffledNifty50 } from "@/utils/utility";
 
 export async function GET() { 
     const nifty50 = getshuffledNifty50();

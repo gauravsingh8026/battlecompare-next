@@ -1,9 +1,9 @@
 'use client';
 // Game Component Progress
 import React, { useState, useEffect, useCallback } from "react";
-import { fetchStockData, logError } from "@/app/services/api";
+import { fetchStockData, logError } from "@/services/api";
 import Card from "@/app/ui/Card";
-import { useHighscore } from "@/app/context/HighscoreContex";
+import { useHighscore } from "@/context/HighscoreContex";
 import Loader from "@/app/game/loading";
 import "@/app/styles/animations.css";
 const [correctAnswer, wrongAnswer, bonus] = [10, 50, 50]; //points value

@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { User, Edit, LogOut, Shield, FileText, Smartphone, Verified, BadgeX } from 'lucide-react';
-import { useUser } from '../context/UserContext';
+import { useUser } from '@/context/UserContext';
 import Link from 'next/link';
 import packageJson from '@/package.json';
 

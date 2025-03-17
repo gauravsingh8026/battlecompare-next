@@ -1,4 +1,4 @@
-import { getWeeklyStockData } from "@/app/services/yahoo.service";
+import { getWeeklyStockData } from "@/services/yahoo.service";
 
 export async function GET(req) {
     const symbol = new URL(req.url).searchParams.get("symbol");

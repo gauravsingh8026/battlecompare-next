@@ -1,4 +1,4 @@
-import { fetchStockData } from "@/app/utils/fmp";
+import { fetchStockData } from "@/utils/fmp";
 
 export async function GET(req) {
      

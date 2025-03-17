@@ -29,6 +29,8 @@ export const getPageTitle = (pathname) => {
                 return "Terms & Conditions";
             case "/blog":
                 return "Blog";
+            case "/word-game/guess-what":
+                return "Word Game";
             default:
                 return "404 Not Found";
         }

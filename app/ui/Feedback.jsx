@@ -1,8 +1,8 @@
 'use client';
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useUser } from "@/app/context/UserContext";
-import { db } from "@/app/services/firebase"; // Adjust the import path as necessary
+import { useUser } from "@/context/UserContext";
+import { db } from "@/services/firebase"; // Adjust the import path as necessary
 import { collection, addDoc, serverTimestamp } from "firebase/firestore"; 
 
 

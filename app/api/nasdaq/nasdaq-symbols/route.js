@@ -1,4 +1,4 @@
-import { getRandomSymbolsOptimized } from "@/app/utils/nasdaqSymbols";
+import { getRandomSymbolsOptimized } from "@/utils/nasdaqSymbols";
 export async function GET() {
    try {
      const symbols = getRandomSymbolsOptimized();

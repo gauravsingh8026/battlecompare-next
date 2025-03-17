@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, Text } from 'recharts';
-import { fetchWeeklyData } from '../services/api';
+import { fetchWeeklyData } from '../../services/api';
 import { useTheme } from 'next-themes';
 
 const StockTrendChart = ({ symbol }) => {

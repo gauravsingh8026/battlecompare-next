@@ -1,17 +1,19 @@
 import axios from "axios";
 
-const API_BASE_URL =  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:3000/api"; // Replace with your backend URL
-// const API_BASE_URL = process.env.NEXT_PUBLIC_VERCEL_URL
-//   ? `https://${process.env.NEXT_PUBLIC_VERCEL_URL}/api`
-//   : "http://localhost:3000/api"; // Fallback for local development
+// const API_BASE_URL =  "/api"
+const API_BASE_URL = process.env.NEXT_PUBLIC_VERCEL_URL
+  ? `https://${process.env.NEXT_PUBLIC_VERCEL_URL}/api`
+  : process.env.NEXT_PUBLIC_API_BASE_URL; // Fallback for local development
 
 export const fetchStockData = async (symbol) => {
   try {
-    const response = await axios.get(`${API_BASE_URL}/nasdaq/game-data`, {
-      params: { symbol },
-    });
+    const response = await fetch(`${API_BASE_URL}/nasdaq/game-data?symbol=${symbol}`);
+    if (!response.ok) {
+      throw new Error("Network response was not ok");
+    }
+    const data = await response.json();
     // console.log(response);
-    return response.data;
+    return data;
   } catch (error) {
     console.error("Error fetching stock data:", error);
     throw error;
@@ -19,8 +21,12 @@ export const fetchStockData = async (symbol) => {
 };
 export const fetchNasdaqSymbols = async () => {
   try {
-    const response = await axios.get(`${API_BASE_URL}/nasdaq/nasdaq-symbols`);
-    return response.data;
+    const response = await fetch(`${API_BASE_URL}/nasdaq/nasdaq-symbols`);
+    if (!response.ok) {
+      throw new Error("Network response was not ok");
+    }
+    const data = await response.json();
+    return data;
   } catch (error) {
     console.error("Error fetching symbols:", error);
     throw error;
@@ -29,8 +35,12 @@ export const fetchNasdaqSymbols = async () => {
 export const fetchPopularNasdaqSymbols = async () => {
   try {
     // await new Promise(resolve => setTimeout(resolve, 5000)); // Delay of 10 seconds
-    const response = await axios.get(`${API_BASE_URL}/nasdaq/popular-nasdaq`);
-    return response.data;
+    const response = await fetch(`${API_BASE_URL}/nasdaq/popular-nasdaq`);
+    if (!response.ok) {
+      throw new Error("Network response was not ok");
+    }
+    const data = await response.json();
+    return data;
   } catch (error) {
     console.error("Error fetching symbols:", error);
     throw error;
@@ -39,7 +49,13 @@ export const fetchPopularNasdaqSymbols = async () => {
 
 export const logError = async (error) => { 
   try {
-    await axios.post(`${API_BASE_URL}/log-error`, { error });
+    await fetch('${API_BASE_URL}/log-error', {
+      method: 'POST',
+      headers: {
+      'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ error })
+    });
   } catch (err) {
     console.error("Error logging error:", err);
   }
@@ -47,7 +63,10 @@ export const logError = async (error) => {
 
 export const wakeupRender = async () => {
   try {
-    const response = await axios.get(`${API_BASE_URL}/`);
+    const response = await fetch(`${API_BASE_URL}/`);
+    if (!response.ok) {
+      throw new Error("Network response was not ok");
+    }
     return response.status;
   } catch (error) {
     console.error("Error fetching symbols:", error);
@@ -57,8 +76,12 @@ export const wakeupRender = async () => {
 
 export const fetchNifty50Symbols = async () => {
   try {
-    const response = await axios.get(`${API_BASE_URL}/nse/nifty50`);
-    return response.data;
+    const response = await fetch(`${API_BASE_URL}/nse/nifty50`);
+    if (!response.ok) {
+      throw new Error("Network response was not ok");
+    }
+    const data = await response.json();
+    return data;
   } catch (error) {
     console.error("Error fetching symbols:", error);
     throw error;
@@ -66,8 +89,12 @@ export const fetchNifty50Symbols = async () => {
 };
 export const fetchEveryDaySymbols = async () => {
   try {
-    const response = await axios.get(`${API_BASE_URL}/nse/daily-use-brands`);
-    return response.data;
+    const response = await fetch(`${API_BASE_URL}/nse/daily-use-brands`);
+    if (!response.ok) {
+      throw new Error("Network response was not ok");
+    }
+    const data = await response.json();
+    return data;
   } catch (error) {
     console.error("Error fetching symbols:", error);
     throw error;
@@ -79,8 +106,11 @@ export const fetchNseProfile = async (symbol) => {
   const makeRequest = async (retry = 0) => {
     try {
       
-      const response = await axios.get(`${API_BASE_URL}/nse/profile?symbol=${symbol.symbol}`);
-      const result = response.data;
+      const response = await fetch(`${API_BASE_URL}/nse/profile?symbol=${symbol.symbol}`);
+      if (!response.ok) {
+        throw new Error("Network response was not ok");
+      }
+      const result = await response.json();
       result.popularBrand = symbol.popularBrands;
       return result;
     } catch (error) {
@@ -101,8 +131,12 @@ export const fetchNseProfile = async (symbol) => {
 
 export const fetchWeeklyData = async (symbol) => {
   try {
-    const response = await axios.get(`${API_BASE_URL}/nse/weekly?symbol=${symbol}`);
-    return response.data;
+    const response = await fetch(`${API_BASE_URL}/nse/weekly?symbol=${symbol}`);
+    if (!response.ok) {
+      throw new Error("Network response was not ok");
+    }
+    const data = await response.json();
+    return data;
   } catch (error) {
     console.error("Error fetching symbols:", error);
     throw error;

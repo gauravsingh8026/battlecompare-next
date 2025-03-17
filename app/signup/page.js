@@ -1,14 +1,14 @@
 'use client';
 
 import React, { useEffect, useState } from "react";
-import { auth } from "@/app/services/firebase";
+import { auth } from "@/services/firebase";
 import {
     createUserWithEmailAndPassword,
 
     signInWithPopup,
     GoogleAuthProvider,
 } from "firebase/auth";
-import { useUser } from '@/app/context/UserContext';
+import { useUser } from '@/context/UserContext';
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 
