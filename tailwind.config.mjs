@@ -25,7 +25,7 @@ export default {
         headerHight: "var(--header-height)",
       },
       height: {
-        mainheight: "calc(100vh - var(--header-height))",
+        mainheight: "calc(100dvh - var(--header-height))",
       },
     },
   },

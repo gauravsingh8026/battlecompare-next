@@ -1,12 +1,14 @@
 'use client';
 import React, { useState, useEffect, useCallback } from "react";
+import Keyboard from "./keyboard";
 
 const WordGame = () => {
     const allowedLetters = new Set("QWERTYUIOPASDFGHJKLZXCVBNM");
     const keyboardLayout = [
         [..."QWERTYUIOP"],
         [..."ASDFGHJKL"],
-        ["⌫", ..."ZXCVBNM", "ENTER"]
+        ["H1", ..."ZXCVBNM", "⌫"],
+        ["H2",'H3','ENTER']
     ];
 
     const [gameState, setGameState] = useState(null);
@@ -134,7 +136,7 @@ const WordGame = () => {
         const row = board[currentAttempt];
         const guess = row.map(tile => tile.letter).join("");
         if (guess.length !== gameState.wordLength) return;
-        
+
         const response = await fetch(`/api/word-game/guess-what/submit`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -166,36 +168,38 @@ const WordGame = () => {
         });
     };
 
-    
 
-   
+
+
 
     return (
-        <div className={`h-full flex flex-col items-center justify-start sm:justify-between p-4`}>
-    <div className="sm:flex-1 overflow-auto w-full max-w-xs" id="game-section">
-        {gameState && gameState.board.map((row, rowIndex) => (
-            <div key={rowIndex} className="flex justify-center mb-2">
-                {row.map((tile, i) => (
-                    <div key={i} className={`w-10 h-10 flex items-center justify-center border m-1 uppercase text-onPrimary ${tile.result === "correct" ? "bg-green-500" : tile.result === "present" ? "bg-yellow-500" : "bg-primary"}`}>{tile.letter}</div>
+        <div className={`h-full flex flex-col items-center justify-start sm:justify-between py-4 px-2 sm:px-4`}>
+            <div className="sm:flex-1 overflow-auto w-full max-w-xs" id="game-section">
+                {gameState && gameState.board.map((row, rowIndex) => (
+                    <div key={rowIndex} className="flex justify-center mb-2">
+                        {row.map((tile, i) => (
+                            <div key={i} className={`w-10 h-10 flex items-center justify-center border m-1 uppercase text-onPrimary ${tile.result === "correct" ? "bg-green-500" : tile.result === "present" ? "bg-yellow-500" : "bg-primary"}`}>{tile.letter}</div>
+                        ))}
+                    </div>
                 ))}
             </div>
-        ))}
-    </div>
-    {error && <p className="text-red-500 my-2">{error}</p>}
-    <div className="grid grid-cols-10 gap-1 mt-4 w-full max-w-3xl" id="keyboard">
-        {keyboardLayout.flat().map((key, i) => {
-            const { wrongKeys, rightKeys } = gameState || {};
-            let className = "p-2 bg-secondary text-onSecondary rounded";
-            if (wrongKeys && wrongKeys.has(key)) className = "p-2 bg-gray-600 rounded";
-            else if (rightKeys && rightKeys.has(key)) className = "p-2 bg-green-500 rounded";
-            if (key === "ENTER") className += " col-span-3";
-            return (
-            <button key={i} className={className} onClick={() => handleNewLetter(key)}>
-                {key==='ENTER'? '⏎':key}
-            </button>
-        )})}
-    </div>
-</div>    );
+            {error && <p className="text-red-500 my-2">{error}</p>}
+            <div className="grid grid-cols-10 gap-1 mt-4 w-full max-w-3xl" id="keyboard">
+                {keyboardLayout.flat().map((key, i) => {
+                    const { wrongKeys, rightKeys } = gameState || {};
+                    let className = "text-center py-2 px-2 bg-secondary text-onSecondary rounded";
+                    if (wrongKeys && wrongKeys.has(key)) className = "py-2 px-4 bg-gray-600 rounded";
+                    else if (rightKeys && rightKeys.has(key)) className = "py-2 px-4 bg-green-500 rounded";
+                    if (key === "ENTER") className += " col-span-3";
+                    return (
+                        <button key={i} className={className} onClick={() => handleNewLetter(key)}>
+                            {key === 'ENTER' ? '⏎' : key}
+                        </button>
+                    )
+                })}
+            </div>
+            <Keyboard onKeyClick={handleNewLetter} />
+        </div>);
 };
 
 export default WordGame;

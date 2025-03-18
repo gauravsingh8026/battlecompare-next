@@ -43,7 +43,7 @@ Dictionary.create = async (dictFileName) => {
     path.join(DICT_DIR, dictFileName),
     "utf8"
   );
-  return new Dictionary(contents.split("\n").filter((w) => w.length > 0));
+  return new Dictionary(contents.split("\r\n").filter((w) => w.length > 0));
 };
 
 Dictionary.getAllAvailableDictionaries = async () => {
