@@ -1,5 +1,6 @@
 'use client';
 import React, { useState, useEffect, useCallback } from "react";
+import Keyboard from "./keyboard";
 
 const WordGame = () => {
     const allowedLetters = new Set("QWERTYUIOPASDFGHJKLZXCVBNM");
@@ -171,7 +172,7 @@ const WordGame = () => {
    
 
     return (
-        <div className={`h-full flex flex-col items-center justify-start sm:justify-between p-4`}>
+        <div className={`h-full flex flex-col items-center justify-between p-4`}>
     <div className="sm:flex-1 overflow-auto w-full max-w-xs" id="game-section">
         {gameState && gameState.board.map((row, rowIndex) => (
             <div key={rowIndex} className="flex justify-center mb-2">
@@ -182,7 +183,7 @@ const WordGame = () => {
         ))}
     </div>
     {error && <p className="text-red-500 my-2">{error}</p>}
-    <div className="grid grid-cols-10 gap-1 mt-4 w-full max-w-3xl" id="keyboard">
+    {/* <div className="grid grid-cols-10 gap-1 mt-4 w-full max-w-3xl" id="keyboard">
         {keyboardLayout.flat().map((key, i) => {
             const { wrongKeys, rightKeys } = gameState || {};
             let className = "p-2 bg-secondary text-onSecondary rounded";
@@ -194,7 +195,8 @@ const WordGame = () => {
                 {key==='ENTER'? '⏎':key}
             </button>
         )})}
-    </div>
+            </div> */}
+            <Keyboard onKeyPress={handleNewLetter} />
 </div>    );
 };
 
