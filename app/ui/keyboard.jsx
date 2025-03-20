@@ -3,7 +3,7 @@
 import { useEffect } from "react"
 import { Button } from "./button"
 import { SkipBackIcon as Backspace } from "lucide-react"
-
+import { useHapticFeedback } from "@/hooks/use-haptic-feedback"
 
 export default function Keyboard({
     onKeyPress,
@@ -12,14 +12,31 @@ export default function Keyboard({
     maxHints = 3,
     onUseHint = () => { },
     wrongKeys= new Set(),
-    rightKeys= new Set(),
+    rightKeys = new Set(),
+    enableHaptic = true,
 }) {
     const rows = [
         ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
         ["A", "S", "D", "F", "G", "H", "J", "K", "L"],
         ["Z", "X", "C", "V", "B", "N", "M"],
     ]
-
+    const { triggerHaptic } = useHapticFeedback()
+    const handleKeyPress = (key) => {
+        if (enableHaptic) {
+            if (key === "ENTER" || key === "BACKSPACE") {
+                triggerHaptic("medium")
+            } else {
+                triggerHaptic("short")
+            }
+        }
+        onKeyPress(key)
+    }
+    const handleHintPress = () => {
+        if (enableHaptic) {
+            triggerHaptic("long")
+        }
+        onUseHint()
+    }
     // const handleKeyDown = (e) => {
     //     const key = e.key.toUpperCase()
 
@@ -50,7 +67,7 @@ export default function Keyboard({
                         key={`hint-${index}`}
                         variant={index < usedHints ? "outline" : "default"}
                         className={`h-10 px-4 ${index < usedHints ? "opacity-50" : ""}`}
-                        onClick={onUseHint}
+                        onClick={handleHintPress}
                         disabled={index < usedHints || hintsRemaining === 0}
                     >
                         {index < usedHints ? "Used" : "Hint"}
@@ -63,7 +80,7 @@ export default function Keyboard({
                 {rows.map((row, rowIndex) => (
                     <div key={`row-${rowIndex}`} className="flex justify-center gap-1.5 w-full">
                         {rowIndex === 2 && (
-                            <Button className="h-12 px-2 sm:px-4" onClick={() => onKeyPress("BACKSPACE")}>
+                            <Button className="h-12 px-2 sm:px-4" onClick={() => handleKeyPress("BACKSPACE")}>
                                 <Backspace className="h-4 w-4 sm:h-5 sm:w-5" />
                             </Button>
                             
@@ -75,7 +92,7 @@ export default function Keyboard({
                                 variant={rightKeys.has(key) ? 'right-outline':(wrongKeys.has(key) ? 'wrong-outline':'outline')}
                                 className={`h-12 w-8 sm:w-10 md:w-12 text-sm sm:text-base font-medium ${disabledKeys.includes(key) ? "opacity-50 bg-muted" : ""
                                     }`}
-                                onClick={() => onKeyPress(key)}
+                                onClick={() => handleKeyPress(key)}
                                 disabled={disabledKeys.includes(key)}
                             >
                                 {key}
@@ -83,7 +100,9 @@ export default function Keyboard({
                         ))}
 
                         {rowIndex === 2 && (
-                            <Button className="h-12 px-2 sm:px-4 text-xs sm:text-sm font-medium" onClick={() => onKeyPress("ENTER")}>
+                            <Button className="h-12 px-2 sm:px-4 text-xs sm:text-sm font-medium"
+                                onClick={() => handleKeyPress("ENTER")}
+                            >
                                 Enter
                             </Button>
                         )}
