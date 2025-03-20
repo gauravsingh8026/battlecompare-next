@@ -13,12 +13,15 @@ const Button = forwardRef(
         ref
     ) => {
         const baseStyles =
-            "inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none";
+            "inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 hover:outline-none hover:ring-2 hover:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none disabled:bg-muted";
 
         const variantStyles = {
-            default: "bg-primary text-primary-foreground hover:bg-primary/90",
-            outline:
-                "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
+            default: "bg-primary text-primary-foreground",
+            "right": "bg-green-500",
+            "wrong": "bg-gray-500",
+            outline: "border border-input bg-background ",
+            "right-outline": "border border-input bg-green-500",
+            "wrong-outline": "border border-input bg-gray-500"
         };
 
         const sizeStyles = {
