@@ -1,8 +1,8 @@
 "use client"
 
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 import { Button } from "./button"
-import { SkipBackIcon as Backspace } from "lucide-react"
+import { SkipBackIcon as Backspace, Vibrate, VibrateIcon, VibrateOff } from "lucide-react"
 import { useHapticFeedback } from "@/hooks/use-haptic-feedback"
 
 export default function Keyboard({
@@ -13,14 +13,15 @@ export default function Keyboard({
     onUseHint = () => { },
     wrongKeys= new Set(),
     rightKeys = new Set(),
-    enableHaptic = true,
+    // enableHaptic = true,
 }) {
+    const [enableHaptic, setEnableHaptic] = useState(true);
     const rows = [
         ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
         ["A", "S", "D", "F", "G", "H", "J", "K", "L"],
         ["Z", "X", "C", "V", "B", "N", "M"],
     ]
-    const { triggerHaptic } = useHapticFeedback()
+    const { triggerHaptic, hapticSupported } = useHapticFeedback()
     const handleKeyPress = (key) => {
         if (enableHaptic) {
             if (key === "ENTER" || key === "BACKSPACE") {
@@ -62,6 +63,16 @@ export default function Keyboard({
         <div className="w-full max-w-3xl mx-auto p-2 select-none">
             {/* Hint buttons row */}
             <div className="flex justify-center mb-4 gap-2">
+                {hapticSupported  && <Button
+                    
+                    variant="default"
+                    className={`h-10 px-4`}
+                    onClick={()=>setEnableHaptic(!enableHaptic)}
+                    
+                >
+                    {enableHaptic ? <Vibrate className="h-4 w-4 sm:h-5 sm:w-5" /> :
+                        <VibrateOff className="h-4 w-4 sm:h-5 sm:w-5" />}
+                </Button>}
                 {Array.from({ length: maxHints }).map((_, index) => (
                     <Button
                         key={`hint-${index}`}

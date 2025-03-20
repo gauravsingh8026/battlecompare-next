@@ -4,6 +4,7 @@ import Keyboard from "./keyboard";
 
 const WordGame = () => {
     const allowedLetters = new Set("QWERTYUIOPASDFGHJKLZXCVBNM");
+    const [usedHints, setUsedHints] = useState(0)
 
 
     const [gameState, setGameState] = useState(null);
@@ -69,18 +70,6 @@ const WordGame = () => {
             addLetter(key);
         }
     };
-
-    // const addLetter = (letter) => {
-    //     debugger;
-    //     if (!allowedLetters.has(letter)) return;
-    //     setGameState((prev) => {
-    //         const board = [...prev.board];
-    //         const row = board[prev.currentAttempt];
-    //         const emptyTile = row.find(tile => tile.letter === undefined);
-    //         if (emptyTile) emptyTile.letter = letter;
-    //         return { ...prev, board };
-    //     });
-    // };
 
     const addLetter = (letter) => {
         if (!allowedLetters.has(letter)) return;
@@ -163,7 +152,38 @@ const WordGame = () => {
     };
 
     
+    // const handleUseHint = () => {
+    //     if (usedHints < 3) {
+    //         // Reveal a random letter from the target word that isn't already in the current word
+    //         const currentWord = gameState.board[gameState.currentAttempt].map(tile => tile.letter).join("");
+    //         const availablePositions = targetWord
+    //             .split("")
+    //             .map((letter, index) => ({ letter, index }))
+    //             .filter(({ letter, index }) => index >= currentWord.length || currentWord[index] !== letter)
 
+    //         if (availablePositions.length > 0) {
+    //             const randomHint = availablePositions[Math.floor(Math.random() * availablePositions.length)]
+
+    //             // If the hint position is within the current word, replace that letter
+    //             if (randomHint.index < currentWord.length) {
+    //                 const newWord = currentWord.split("")
+    //                 newWord[randomHint.index] = randomHint.letter
+    //                 setCurrentWord(newWord.join(""))
+    //             } else {
+    //                 // Otherwise, add letters until we reach the hint position
+    //                 let newWord = currentWord
+    //                 while (newWord.length < randomHint.index) {
+    //                     newWord += "_"
+    //                 }
+    //                 newWord += randomHint.letter
+    //                 setCurrentWord(newWord)
+    //             }
+
+    //             setUsedHints((prev) => prev + 1)
+    //             setMessage(`Hint: Letter ${randomHint.index + 1} is "${randomHint.letter}"`)
+    //         }
+    //     }
+    // }
    
 
     return (
