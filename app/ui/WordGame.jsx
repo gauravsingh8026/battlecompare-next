@@ -4,15 +4,10 @@ import Keyboard from "./keyboard";
 
 const WordGame = () => {
     const allowedLetters = new Set("QWERTYUIOPASDFGHJKLZXCVBNM");
-    const keyboardLayout = [
-        [..."QWERTYUIOP"],
-        [..."ASDFGHJKL"],
-        ["⌫", ..."ZXCVBNM", "ENTER"]
-    ];
+
 
     const [gameState, setGameState] = useState(null);
     const [error, setError] = useState(null);
-    const [darkMode, setDarkMode] = useState(false);
 
     const parseQueryString = () => {
         const queryString = window.location.search;
@@ -196,7 +191,7 @@ const WordGame = () => {
             </button>
         )})}
             </div> */}
-            <Keyboard onKeyPress={handleNewLetter} />
+            {gameState && <Keyboard onKeyPress={handleNewLetter} wrongKeys={gameState.wrongKeys} rightKeys={gameState.rightKeys}/>}
 </div>    );
 };
 

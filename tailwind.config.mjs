@@ -20,6 +20,7 @@ export default {
         secondary: "var(--secondary)",
         onPrimary: "var(--on-primary)",
         onSecondary: "var(--on-secondary)",
+        background: "var(--background)",
       },
       spacing: {
         headerHight: "var(--header-height)",

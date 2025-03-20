@@ -11,6 +11,8 @@ export default function Keyboard({
     usedHints = 0,
     maxHints = 3,
     onUseHint = () => { },
+    wrongKeys= new Set(),
+    rightKeys= new Set(),
 }) {
     const rows = [
         ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
@@ -70,7 +72,7 @@ export default function Keyboard({
                         {row.map((key) => (
                             <Button
                                 key={key}
-                                variant="outline"
+                                variant={rightKeys.has(key) ? 'right-outline':(wrongKeys.has(key) ? 'wrong-outline':'outline')}
                                 className={`h-12 w-8 sm:w-10 md:w-12 text-sm sm:text-base font-medium ${disabledKeys.includes(key) ? "opacity-50 bg-muted" : ""
                                     }`}
                                 onClick={() => onKeyPress(key)}
