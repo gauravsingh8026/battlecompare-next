@@ -50,6 +50,7 @@ class WordGuessGame {
     this.finished = false;
     this.won = false;
     this.currentGuess = 0;
+    this.hintUsed = 0;
   }
 
   start() {
@@ -94,6 +95,34 @@ class WordGuessGame {
       currentGuess: this.currentGuess,
     };
   }
+  getHint(guess) {
+    if (this.finished) {
+      throw new Error("Game finished");
+    }
+    if (this.hintUsed >= 3) {
+      return {
+        error: "No more hints",
+      };
+    }
+    this.hintUsed++;
+    // return a correct letter along with the position of the letter that is not in the correct position
+    const correct = this.word.split("");
+    const guessLetters = guess.split("");
+    const hint = [];
+    for (let i = 0; i < correct.length; i++) {
+      if (guessLetters[i] === correct[i]) {
+        continue;
+      }
+      if (correct.includes(guessLetters[i])) {
+        hint.push(guessLetters[i]);
+        hint.push(i);
+        break;
+      }
+    }
+    
+    
+  }
+  
 }
 
 export  {WordGuessGame};
