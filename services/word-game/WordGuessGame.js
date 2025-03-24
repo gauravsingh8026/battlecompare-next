@@ -95,7 +95,7 @@ class WordGuessGame {
       currentGuess: this.currentGuess,
     };
   }
-  getHint(guess) {
+  getHint(guess, correctLetters) {
     if (this.finished) {
       throw new Error("Game finished");
     }
@@ -105,22 +105,23 @@ class WordGuessGame {
       };
     }
     this.hintUsed++;
-    // return a correct letter along with the position of the letter that is not in the correct position
+    
     const correct = this.word.split("");
-    const guessLetters = guess.split("");
-    const hint = [];
+    const guessLetters = guess.toUpperCase().split("");
+    
+    // Find a letter from the correct word that hasn't been discovered yet
     for (let i = 0; i < correct.length; i++) {
-      if (guessLetters[i] === correct[i]) {
-        continue;
-      }
-      if (correct.includes(guessLetters[i])) {
-        hint.push(guessLetters[i]);
-        hint.push(i);
-        break;
+      if (!correctLetters.includes(correct[i])) {
+        return {
+          letter: correct[i],
+          position: i
+        };
       }
     }
     
-    
+    return {
+      error: "No new letters to hint"
+    };
   }
   
 }

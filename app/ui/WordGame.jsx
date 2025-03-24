@@ -1,11 +1,12 @@
 'use client';
 import React, { useState, useEffect, useCallback } from "react";
 import Keyboard from "./keyboard";
+import { set } from "js-cookie";
 
 const WordGame = () => {
     const allowedLetters = new Set("QWERTYUIOPASDFGHJKLZXCVBNM");
     const [usedHints, setUsedHints] = useState(0)
-
+    const [hint, setHint] = useState(null)
 
     const [gameState, setGameState] = useState(null);
     const [error, setError] = useState(null);
@@ -33,6 +34,7 @@ const WordGame = () => {
             board: Array.from({ length: totalAttempts }, () =>
                 Array.from({ length: wordLength }, () => ({ letter: undefined, result: undefined }))
             ),
+            isHintUsedinCurrentAttempt:false,
             wrongKeys: new Set(),
             rightKeys: new Set(),
             finished: false,
@@ -88,7 +90,7 @@ const WordGame = () => {
     };
 
     const deleteLetter = () => {
-        debugger;
+        // debugger;
         const prev = { ...gameState };
         const board = [...prev.board];
         const row = [...board[prev.currentAttempt]];
@@ -132,7 +134,7 @@ const WordGame = () => {
             setTimeout(() => setError(null), 5000);
             return;
         }
-
+        setHint(null);
         setGameState((prev) => {
             const newBoard = [...prev.board];
             row.forEach((tile, i) => {
@@ -146,44 +148,50 @@ const WordGame = () => {
                 finished: data.finished || prev.finished,
                 won: data.won || prev.won,
                 revealedWord: data.finished ? data.word : prev.revealedWord,
-                currentAttempt: prev.currentAttempt + 1
+                currentAttempt: prev.currentAttempt + 1,
+                isHintUsedinCurrentAttempt:false
             };
         });
     };
 
     
-    // const handleUseHint = () => {
-    //     if (usedHints < 3) {
-    //         // Reveal a random letter from the target word that isn't already in the current word
-    //         const currentWord = gameState.board[gameState.currentAttempt].map(tile => tile.letter).join("");
-    //         const availablePositions = targetWord
-    //             .split("")
-    //             .map((letter, index) => ({ letter, index }))
-    //             .filter(({ letter, index }) => index >= currentWord.length || currentWord[index] !== letter)
+    const handleUseHint = async () => {
+        if (usedHints < 3) {
+            try {
+                const { id, board, currentAttempt, rightKeys,isHintUsedinCurrentAttempt } = gameState;
+                if(isHintUsedinCurrentAttempt)
+                {
+                    throw new Error("You can use only one hint per attempt");
+                }
+            const row = board[currentAttempt];
+            const guess = row.map(tile => tile.letter).join("");
+                const correctKeys = Array.from(rightKeys).map(l => l.toUpperCase()).join("");
 
-    //         if (availablePositions.length > 0) {
-    //             const randomHint = availablePositions[Math.floor(Math.random() * availablePositions.length)]
-
-    //             // If the hint position is within the current word, replace that letter
-    //             if (randomHint.index < currentWord.length) {
-    //                 const newWord = currentWord.split("")
-    //                 newWord[randomHint.index] = randomHint.letter
-    //                 setCurrentWord(newWord.join(""))
-    //             } else {
-    //                 // Otherwise, add letters until we reach the hint position
-    //                 let newWord = currentWord
-    //                 while (newWord.length < randomHint.index) {
-    //                     newWord += "_"
-    //                 }
-    //                 newWord += randomHint.letter
-    //                 setCurrentWord(newWord)
-    //             }
-
-    //             setUsedHints((prev) => prev + 1)
-    //             setMessage(`Hint: Letter ${randomHint.index + 1} is "${randomHint.letter}"`)
-    //         }
-    //     }
-    // }
+            const response = await fetch(`/api/word-game/guess-what/get-hint`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ id, guess, rightKeys: correctKeys })
+            });
+                const data = await response.json();
+                
+            // debugger;
+            if (data.error) {
+                throw new Error(data.error);
+            }
+            const { letter, position } = data;
+            setUsedHints((prev) => prev + 1)
+                setGameState((prev) => {
+                    return {...prev,isHintUsedinCurrentAttempt : true}
+                })
+                setHint(`Hint: Letter ${position + 1} is "${letter}"`)
+            }
+            catch (ex)
+            {
+                setError(ex?.message);
+                setTimeout(() => setError(null), 5000);
+            }
+        }
+    }
    
 
     return (
@@ -197,6 +205,7 @@ const WordGame = () => {
             </div>
         ))}
     </div>
+    {hint && <p className="text-red-500 my-2">{hint}</p>}
     {error && <p className="text-red-500 my-2">{error}</p>}
     {/* <div className="grid grid-cols-10 gap-1 mt-4 w-full max-w-3xl" id="keyboard">
         {keyboardLayout.flat().map((key, i) => {
@@ -211,7 +220,7 @@ const WordGame = () => {
             </button>
         )})}
             </div> */}
-            {gameState && <Keyboard onKeyPress={handleNewLetter} wrongKeys={gameState.wrongKeys} rightKeys={gameState.rightKeys}/>}
+            {gameState && <Keyboard onKeyPress={handleNewLetter} onUseHint={handleUseHint} wrongKeys={gameState.wrongKeys} rightKeys={gameState.rightKeys} usedHints={usedHints}/>}
 </div>    );
 };
 
