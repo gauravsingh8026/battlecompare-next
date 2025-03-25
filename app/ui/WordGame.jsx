@@ -1,14 +1,15 @@
 'use client';
 import React, { useState, useEffect, useCallback } from "react";
 import Keyboard from "./keyboard";
-import { set } from "js-cookie";
+import { Badge } from "./badge";
 
-const WordGame = () => {
+
+const WordGame = ({gameData}) => {
     const allowedLetters = new Set("QWERTYUIOPASDFGHJKLZXCVBNM");
     const [usedHints, setUsedHints] = useState(0)
-    const [hint, setHint] = useState(null)
+    const [message, setMessage] = useState(null)
 
-    const [gameState, setGameState] = useState(null);
+    const [gameState, setGameState] = useState(gameData);
     const [error, setError] = useState(null);
 
     const parseQueryString = () => {
@@ -43,9 +44,9 @@ const WordGame = () => {
         });
     }, []);
 
-    useEffect(() => {
-        startGame();
-    }, [startGame]);
+    // useEffect(() => {
+    //     startGame();
+    // }, [startGame]);
 
     useEffect(() => {
         const handleKeyDown = (event) => {
@@ -134,7 +135,7 @@ const WordGame = () => {
             setTimeout(() => setError(null), 5000);
             return;
         }
-        setHint(null);
+        setMessage(null);
         setGameState((prev) => {
             const newBoard = [...prev.board];
             row.forEach((tile, i) => {
@@ -152,6 +153,12 @@ const WordGame = () => {
                 isHintUsedinCurrentAttempt:false
             };
         });
+        if (data.finished) {
+            if (data.won)
+                setMessage(`Congratulations! You guessed the word "${data.word}" in ${currentAttempt + 1} attempts.`);
+            else
+                setMessage(`Game over! The word was "${data.word}".`);
+        }
     };
 
     
@@ -183,7 +190,7 @@ const WordGame = () => {
                 setGameState((prev) => {
                     return {...prev,isHintUsedinCurrentAttempt : true}
                 })
-                setHint(`Hint: Letter ${position + 1} is "${letter}"`)
+                setMessage(`Hint: Letter ${position + 1} is "${letter}"`)
             }
             catch (ex)
             {
@@ -205,7 +212,11 @@ const WordGame = () => {
             </div>
         ))}
     </div>
-    {hint && <p className="text-red-500 my-2">{hint}</p>}
+            {message && (
+                <div className="text-center my-2">
+                    <Badge variant={message.includes("Congratulations") ? "default" : "outline"}>{message}</Badge>
+                </div>
+            )}
     {error && <p className="text-red-500 my-2">{error}</p>}
     {/* <div className="grid grid-cols-10 gap-1 mt-4 w-full max-w-3xl" id="keyboard">
         {keyboardLayout.flat().map((key, i) => {
@@ -220,7 +231,8 @@ const WordGame = () => {
             </button>
         )})}
             </div> */}
-            {gameState && <Keyboard onKeyPress={handleNewLetter} onUseHint={handleUseHint} wrongKeys={gameState.wrongKeys} rightKeys={gameState.rightKeys} usedHints={usedHints}/>}
+            {gameState && !gameState.finished && <Keyboard onKeyPress={handleNewLetter} onUseHint={handleUseHint} wrongKeys={gameState.wrongKeys} rightKeys={gameState.rightKeys} usedHints={usedHints} />}
+            {(!gameState || gameState.finished) && <button className="bg-primary text-onPrimary p-2 rounded" onClick={startGame}>Start New Game</button>}
 </div>    );
 };
 
