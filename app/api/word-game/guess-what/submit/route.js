@@ -5,10 +5,10 @@ export async function POST(req)
 {
   const { id, guess } = await req.json();
   // return Response.json(gameCache);
-  console.log("id", id);
-  console.log("game-cache", gameCache.keys());
+  // console.log("id", id);
+  // console.log("game-cache", gameCache.keys());
   const game = gameCache.get(String(id));
-  console.log("game", game);
+  // console.log("game", game);
   if (game === undefined) {
     return Response.json({
       error: "Game not found",

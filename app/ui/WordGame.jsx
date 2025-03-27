@@ -12,6 +12,10 @@ const WordGame = ({gameData}) => {
     const [gameState, setGameState] = useState(gameData);
     const [error, setError] = useState(null);
 
+    const [isSearchingHint, setIsSearchingHint] = useState(false)
+    const [hintIndex, setHintIndex] = useState(null)
+
+
     const parseQueryString = () => {
         const queryString = window.location.search;
         const params = new URLSearchParams(queryString);
@@ -27,6 +31,9 @@ const WordGame = ({gameData}) => {
         const newGameData = await response.json();
         const { id, totalAttempts, wordLength } = newGameData;
         console.log(newGameData);
+        setMessage(null);
+        setError(null);
+        setUsedHints(0)
         setGameState({
             id,
             totalAttempts,
@@ -135,6 +142,7 @@ const WordGame = ({gameData}) => {
             setTimeout(() => setError(null), 5000);
             return;
         }
+        console.log(data);
         setMessage(null);
         setGameState((prev) => {
             const newBoard = [...prev.board];
@@ -143,6 +151,12 @@ const WordGame = ({gameData}) => {
                 if (tile.result === "wrong") prev.wrongKeys.add(tile.letter);
                 else prev.rightKeys.add(tile.letter);
             });
+            if (data.finished) {
+                if (data.won)
+                    setMessage(`Congratulations! You guessed the word "${data.word}" in ${currentAttempt + 1} attempts.`);
+                else
+                    setMessage(`Game over! The word was "${data.word}".`);
+            }
             return {
                 ...prev,
                 board: newBoard,
@@ -153,18 +167,15 @@ const WordGame = ({gameData}) => {
                 isHintUsedinCurrentAttempt:false
             };
         });
-        if (data.finished) {
-            if (data.won)
-                setMessage(`Congratulations! You guessed the word "${data.word}" in ${currentAttempt + 1} attempts.`);
-            else
-                setMessage(`Game over! The word was "${data.word}".`);
-        }
+        
     };
 
     
     const handleUseHint = async () => {
         if (usedHints < 3) {
             try {
+                setIsSearchingHint(true)
+                setMessage("Searching for a hint...")
                 const { id, board, currentAttempt, rightKeys,isHintUsedinCurrentAttempt } = gameState;
                 if(isHintUsedinCurrentAttempt)
                 {
@@ -184,13 +195,19 @@ const WordGame = ({gameData}) => {
             // debugger;
             if (data.error) {
                 throw new Error(data.error);
-            }
-            const { letter, position } = data;
-            setUsedHints((prev) => prev + 1)
-                setGameState((prev) => {
-                    return {...prev,isHintUsedinCurrentAttempt : true}
-                })
-                setMessage(`Hint: Letter ${position + 1} is "${letter}"`)
+                }
+                const { letter, position } = data;
+                setHintIndex(position)
+                setTimeout(() => {
+                    
+                setUsedHints((prev) => prev + 1)
+                    setGameState((prev) => {
+                        return {...prev,isHintUsedinCurrentAttempt : true}
+                    })
+                    setMessage(`Hint: Letter ${position + 1} is "${letter}"`)
+                    setIsSearchingHint(false)
+                    setHintIndex(null)
+                }, 5000);
             }
             catch (ex)
             {
@@ -206,9 +223,34 @@ const WordGame = ({gameData}) => {
     <div className="sm:flex-1 overflow-auto w-full max-w-xs" id="game-section">
         {gameState && gameState.board.map((row, rowIndex) => (
             <div key={rowIndex} className="flex justify-center mb-2">
-                {row.map((tile, i) => (
-                    <div key={i} className={`w-10 h-10 flex items-center justify-center border m-1 uppercase text-onPrimary ${tile.result === "correct" ? "bg-green-500" : tile.result === "present" ? "bg-yellow-500" : "bg-primary"}`}>{tile.letter}</div>
-                ))}
+                {row.map((tile, i) => {
+                    if (rowIndex === gameState?.currentAttempt)
+                    {
+                        let animationClass = ""
+                        let delayMs = 0
+                        if (isSearchingHint) {
+                            // Calculate a delay based on the index to create a wave effect
+                            delayMs = (i+1) * 150
+                            animationClass = `animate-pulse-delayed transition-all duration-300 delay-[${delayMs}ms]`
+                        }
+
+                        // Add a highlight effect if this is the hint index
+                        const isHintBox = hintIndex === i
+                        const hintClass = isHintBox ? "ring-2 ring-primary ring-offset-2" : ""
+                        return (
+                            <div key={i} className={`w-10 h-10 flex items-center justify-center border m-1 uppercase text-onPrimary ${tile.result === "correct" ? "bg-green-500" : tile.result === "present" ? "bg-yellow-500" : "bg-primary"} ${animationClass} ${hintClass}`}
+                                style={{
+                                    animationDelay: isSearchingHint ? `${delayMs}ms` : "0ms",
+                                }}
+                            >{tile.letter}</div>
+                        )
+                    }
+                    else {
+                        return (
+                            <div key={i} className={`w-10 h-10 flex items-center justify-center border m-1 uppercase text-onPrimary ${tile.result === "correct" ? "bg-green-500" : tile.result === "present" ? "bg-yellow-500" : "bg-primary"}`}>{tile.letter}</div>
+                        )
+                    }
+                    })}
             </div>
         ))}
     </div>

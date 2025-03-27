@@ -23,3 +23,24 @@
 .slide-top {
   animation: slideTop 0.5s ease-out;
 }
+
+@keyframes pulse-delayed {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+    border-color: rgba(var(--color-primary), 0.5);
+    background-color: transparent;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.9;
+    border-color: rgba(var(--color-primary), 1);
+    background-color: rgba(var(--color-primary), 0.1);
+  }
+}
+
+.animate-pulse-delayed {
+  animation: pulse-delayed 0.8s ease-in-out infinite;
+}
+

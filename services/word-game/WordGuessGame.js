@@ -54,6 +54,7 @@ class WordGuessGame {
   }
 
   start() {
+    console.log("Starting game with word:", this.word);
     return {
       totalAttempts: this.totalAttempts,
       wordLength: this.dictionary.getWordLength(),
@@ -79,6 +80,7 @@ class WordGuessGame {
         finished: true,
         won: true,
         result: computeResult(guess, this.word),
+        word: this.word,
       };
     }
     if (this.currentGuess >= this.totalAttempts) {
