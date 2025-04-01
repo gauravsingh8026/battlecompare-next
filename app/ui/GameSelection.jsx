@@ -42,7 +42,27 @@ const GameSelection = () => {
                         </div>
                     </div>
                 ))}
-               
+                <div className="mb-6 w-full max-w-md">
+                    <h1 className="text-2xl font-semibold theme-heading">Word Guessing</h1>
+                    <p className="theme-subtitle mb-4">Guess the word in 7 tries.</p>    
+                    <div className="flex justify-start flex-wrap mb-4 gap-2">
+                        <div className="flex flex-col items-center">
+                            <Link href={`/word-game/guess-what`}>
+                                <button className="theme-btn-primary capitalize">
+                                    5 letter word
+                                </button>
+                            </Link>
+                        </div>
+                        <div className="flex flex-col items-center">
+                            <Link href={`/word-game/guess-what/6?dictName=ro-ro-6`}>
+                                <button className="theme-btn-primary capitalize">
+                                    6 letter word
+                                </button>
+                            </Link>
+                        </div>
+                        
+                    </div>
+                </div>
                 <Feedback />
                 {/* <p className="text-sm theme-secondary">Indian version coming soon!</p> */}
                
