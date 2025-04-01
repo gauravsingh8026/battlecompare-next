@@ -42,7 +42,7 @@ const Feedback = () => {
 
     return (
         <>
-            {loggedIn ? (
+            {loggedIn && (
                 <div className="p-4 w-full sm:w-96 shadow-md rounded-md">
                     <form className="flex flex-col space-y-4" onSubmit={handleSubmit}>
                         <p className='theme-paragraph'>Got any suggestion?</p>
@@ -78,18 +78,7 @@ const Feedback = () => {
                         )}
                     </form>
                 </div>
-            ) : (
-                    <div className="flex flex-col space-y-4 w-full sm:w-96">
-                        <p className='theme-paragraph'>Sign up or log in to compete with the best!</p>
-                       
-                    <Link href="/login">
-                        <button className="theme-btn-primary w-full">Login</button>
-                    </Link>
-                    <Link href="/signup">
-                        <button className="theme-btn-secondary w-full">Sign Up</button>
-                    </Link>
-                </div>
-            )}
+            ) }
             
         </>
     );
