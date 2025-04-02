@@ -36,6 +36,22 @@ const computeResult = (guess, correct) => {
 
   return result.join("");
 };
+async function getWordMeaning(word) {
+  try {
+    // Using the free Dictionary API
+    const response = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${word.toLowerCase()}`);
+    const data = await response.json();
+
+    if (data.title === 'No Definitions Found') {
+      return 'No definition found for this word';
+    }
+
+    // Return the first definition found
+    return data[0]?.meanings[0]?.definitions[0]?.definition || 'No definition found';
+  } catch (error) {
+    return 'Error fetching word definition';
+  }
+}
 
 class WordGuessGame {
   constructor(dictionary, options = {}) {
@@ -61,7 +77,7 @@ class WordGuessGame {
     };
   }
 
-  submitGuess(guess) {
+  async submitGuess(guess) {
     guess = guess.toUpperCase();
     if (!this.dictionary.hasWord(guess)) {
       return {
@@ -81,6 +97,7 @@ class WordGuessGame {
         won: true,
         result: computeResult(guess, this.word),
         word: this.word,
+        meaning: await getWordMeaning(this.word),
       };
     }
     if (this.currentGuess >= this.totalAttempts) {
@@ -89,6 +106,7 @@ class WordGuessGame {
         result: computeResult(guess, this.word),
         finished: this.finished,
         word: this.word,
+        meaning: await getWordMeaning(this.word),
       };
     }
 

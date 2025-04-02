@@ -3,6 +3,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import Keyboard from "./keyboard";
 import { Badge } from "./badge";
 import "@/app/styles/animations.css";
+import { Button } from "./button";
 
 
 const WordGame = ({ gameData }) => {
@@ -48,7 +49,8 @@ const WordGame = ({ gameData }) => {
             rightKeys: new Set(),
             finished: false,
             won: false,
-            revealedWord: undefined
+            revealedWord: undefined,
+            meaning: undefined
         });
     }, []);
 
@@ -169,7 +171,8 @@ const WordGame = ({ gameData }) => {
                 won: data.won || prev.won,
                 revealedWord: data.finished ? data.word : prev.revealedWord,
                 currentAttempt: prev.currentAttempt + 1,
-                isHintUsedinCurrentAttempt: false
+                isHintUsedinCurrentAttempt: false,
+                meaning: data.finished ? data.meaning : prev.meaning,
             };
         });
 
@@ -280,6 +283,11 @@ const WordGame = ({ gameData }) => {
                     <Badge variant={message.includes("Congratulations") ? "default" : "outline"}>{message}</Badge>
                 </div>
             )}
+            {gameState && gameState.meaning && (
+                <div className="text-center my-2">
+                    <Badge variant="outline">{gameState.meaning}</Badge>
+                </div>
+            )}
             {error && <p className="text-red-500 my-2">{error}</p>}
             {/* <div className="grid grid-cols-10 gap-1 mt-4 w-full max-w-3xl" id="keyboard">
         {keyboardLayout.flat().map((key, i) => {
@@ -295,7 +303,12 @@ const WordGame = ({ gameData }) => {
         )})}
             </div> */}
             {gameState && !gameState.finished && <Keyboard onKeyPress={handleNewLetter} onUseHint={handleUseHint} wrongKeys={gameState.wrongKeys} rightKeys={gameState.rightKeys} usedHints={usedHints} />}
-            {(!gameState || gameState.finished) && <button className="bg-primary text-onPrimary p-2 rounded" onClick={startGame}>Start New Game</button>}
+            {(!gameState || gameState.finished) &&
+                // <button className="bg-primary text-onPrimary p-2 rounded" onClick={startGame}>Start New Game</button>
+                <Button variant="outline" onClick={startGame} className="mt-4">
+                    Start New Game
+                </Button>
+            }
         </div>);
 };
 
