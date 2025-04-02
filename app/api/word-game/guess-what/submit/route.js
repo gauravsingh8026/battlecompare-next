@@ -15,7 +15,7 @@ export async function POST(req)
     },{stauts:404});
   }
 
-  const result = game.submitGuess(guess)
+  const result = await game.submitGuess(guess)
   if (result.won) {
     // cleanup
     gameCache.delete(id);

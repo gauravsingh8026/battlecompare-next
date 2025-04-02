@@ -25,7 +25,8 @@ export default async function Game({ searchParams }) {
         rightKeys: new Set(),
         finished: false,
         won: false,
-        revealedWord: undefined
+        revealedWord: undefined,
+        meaning: undefined,
     }
     return <WordGame gameData={gameState}/>;
 }
