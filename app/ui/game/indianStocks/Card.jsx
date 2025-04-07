@@ -14,7 +14,7 @@ export default function Card({ company, known, handleHigherClick, handleLowerCli
     const [marketCap, marketCapUnit] = formatNumber(mktCap);
     const { isMobile } = useResponsive();
     return (
-        <div className={` ${known ? 'theme-bg' : 'theme-secondary-bg'} relative p-8  shadow-md h-full w-full text-center flex flex-col items-center justify-center sm:justify-start ${className}`} >
+        <div className={` ${known ? 'theme-bg sm:pt-8' : 'theme-secondary-bg pt-8'} relative px-8 pb-8 shadow-md h-full w-full text-center flex flex-col items-center justify-center sm:justify-start ${className}`} >
 
             <CompanyLogo imageUrl={image} companySymbol={symbol} companyName={name} imageWidth={100} imageHeight={100} imageClass="w-14 h-14 sm:w-20 sm:h-20" />
 
@@ -64,12 +64,12 @@ export default function Card({ company, known, handleHigherClick, handleLowerCli
             </button>
         </div>}
      
-            <div className="absolute bottom-0 w-full p-2 sm:p-4 flex justify-between items-center z-10">
+            {isMobile || <div className={`absolute bottom-0 w-full p-2 sm:p-4 flex justify-between items-center z-10`}>
                 <p className="text-xs text-foreground" title="symbol">{ symbol}</p>
                 <p className="text-xs text-foreground" title="company website">
                     <a href={`${company.assetProfile.website}`} target="_blank" className="flex items-center gap-2">{company.assetProfile.website} <ImNewTab /></ a>
                 </p>
-            </div>
+            </div>}
             {known && !isMobile && <StockTrendChart symbol={symbol} />}
     </div>);
 }

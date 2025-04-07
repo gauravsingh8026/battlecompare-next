@@ -87,6 +87,7 @@ export const fetchNifty50Symbols = async () => {
 };
 export const fetchEveryDaySymbols = async () => {
   try {
+    console.log(`${API_BASE_URL}/nse/daily-use-brands`);
     const response = await fetch(`${API_BASE_URL}/nse/daily-use-brands`);
     if (!response.ok) {
       throw new Error("Network response was not ok");
@@ -103,7 +104,7 @@ export const fetchNseProfile = async (symbol) => {
   const retryDelay = 500;
   const makeRequest = async (retry = 0) => {
     try {
-      
+      console.log(`${API_BASE_URL}/nse/profile?symbol=${symbol.symbol}\n`);
       const response = await fetch(`${API_BASE_URL}/nse/profile?symbol=${symbol.symbol}`);
       if (!response.ok) {
         throw new Error("Network response was not ok");

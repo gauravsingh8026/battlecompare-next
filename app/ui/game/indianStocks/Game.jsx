@@ -156,7 +156,7 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany }) 
                             {/* Middle Element */}
                             {result && <div className={`absolute bottom-[-2rem] left-1/2 -translate-x-1/2 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 sm:left-auto sm:right-[-6rem]
                                z-10  p-3 rounded-full shadow-md 
-                               text-2xl sm:text-3xl font-bold  w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center transition-all duration-700 ease-in-out
+                               text-base sm:text-3xl font-bold  w-16 h-16 sm:w-24 sm:h-24 flex items-center justify-center transition-all duration-700 ease-in-out
                                ${
                                 !animationClass && result.result !== null
                                     ? (result.result ? 'bg-green-800 text-white':'bg-red-600 text-white')
