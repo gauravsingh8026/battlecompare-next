@@ -245,6 +245,8 @@ const WordGame = ({ gameData }) => {
 
     return (
         <div className={`h-full flex flex-col items-center justify-between p-4`}>
+            {gameState && !gameState.finished && (
+                <>
             <div className="sm:flex-1 overflow-auto w-full max-w-xs" id="game-section">
                 {gameState && gameState.board.map((row, rowIndex) => (
                     <div key={rowIndex} className="flex justify-center mb-2">
@@ -283,31 +285,24 @@ const WordGame = ({ gameData }) => {
                     <Badge variant={message.includes("Congratulations") ? "default" : "outline"}>{message}</Badge>
                 </div>
             )}
-            {gameState && gameState.meaning && (
+            
+            {error && <p className="text-red-500 my-2">{error}</p>}
+           
+            {gameState && !gameState.finished && <Keyboard onKeyPress={handleNewLetter} onUseHint={handleUseHint} wrongKeys={gameState.wrongKeys} rightKeys={gameState.rightKeys} usedHints={usedHints} />}
+                </>
+            )}
+            {(!gameState || gameState.finished) &&
+                <div className="flex flex-col items-center justify-center w-full max-w-xs">
+                    {gameState && gameState.meaning && (
                 <div className="text-center my-2">
                     <Badge variant="outline">{gameState.meaning}</Badge>
                 </div>
             )}
-            {error && <p className="text-red-500 my-2">{error}</p>}
-            {/* <div className="grid grid-cols-10 gap-1 mt-4 w-full max-w-3xl" id="keyboard">
-        {keyboardLayout.flat().map((key, i) => {
-            const { wrongKeys, rightKeys } = gameState || {};
-            let className = "p-2 bg-secondary text-onSecondary rounded";
-            if (wrongKeys && wrongKeys.has(key)) className = "p-2 bg-gray-600 rounded";
-            else if (rightKeys && rightKeys.has(key)) className = "p-2 bg-green-500 rounded";
-            if (key === "ENTER") className += " col-span-3";
-            return (
-            <button key={i} className={className} onClick={() => handleNewLetter(key)}>
-                {key==='ENTER'? '⏎':key}
-            </button>
-        )})}
-            </div> */}
-            {gameState && !gameState.finished && <Keyboard onKeyPress={handleNewLetter} onUseHint={handleUseHint} wrongKeys={gameState.wrongKeys} rightKeys={gameState.rightKeys} usedHints={usedHints} />}
-            {(!gameState || gameState.finished) &&
-                // <button className="bg-primary text-onPrimary p-2 rounded" onClick={startGame}>Start New Game</button>
+                
                 <Button variant="outline" onClick={startGame} className="mt-4">
                     Start New Game
                 </Button>
+                </div>
             }
         </div>);
 };
