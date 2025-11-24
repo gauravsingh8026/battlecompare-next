@@ -1,11 +1,21 @@
 import axios from "axios";
 
-// const API_BASE_URL =  "/api"
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3000/api'; // Fallback for local development
+// Get the base URL - works for both server and client
+const getApiBaseUrl = () => {
+  // If we're on the server, use the full URL
+  if (typeof window === 'undefined') {
+    return process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3000/api';
+  }
+  // If we're on the client, use relative path
+  return '/api';
+};
+
+const API_BASE_URL = getApiBaseUrl();
 
 export const fetchStockData = async (symbol) => {
   try {
     const response = await fetch(`${API_BASE_URL}/nasdaq/game-data?symbol=${symbol}`);
+    console.log(`${API_BASE_URL}/nasdaq/game-data?symbol=${symbol}`);
     if (!response.ok) {
       throw new Error("Network response was not ok");
     }
@@ -47,7 +57,7 @@ export const fetchPopularNasdaqSymbols = async () => {
 
 export const logError = async (error) => { 
   try {
-    await fetch('${API_BASE_URL}/log-error', {
+    await fetch(`${API_BASE_URL}/log-error`, {
       method: 'POST',
       headers: {
       'Content-Type': 'application/json'
