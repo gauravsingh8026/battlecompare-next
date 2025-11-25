@@ -1,4 +1,4 @@
-import { getShuffledPopularSymbols } from "@/utils/popularNasdaq";
+import { getShuffledPopularSymbols } from "@/utils/data/popularNasdaq";
 
 export async function GET() {
   try {

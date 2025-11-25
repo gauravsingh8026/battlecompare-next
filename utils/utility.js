@@ -1,5 +1,5 @@
-import {dailyUseBrands} from "./dailyUseBrands";
-import {nifty50} from "./nifty50";
+import {dailyUseBrands} from "./data/dailyUseBrands";
+import {nifty50} from "./data/nifty50";
 
 function shuffle(list) {
   // Create a copy of the array to avoid modifying the original
