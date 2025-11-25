@@ -101,7 +101,7 @@ export async function GET(req) {
     );
 
     // Store in cache
-    cache.set(symbol, { results, expiryTimestamp: nextExpiryTimestamp });
+    cache.set(NSSYMBOL, { data: results, expiryTimestamp: nextExpiryTimestamp });
 
     console.log("Fetched fresh Yahoo Finance data and cached it.");
     return Response.json(results);
