@@ -74,52 +74,17 @@ export default async function Page({ params,searchParams }) {
         variant === "easy"
           ? await fetchPopularNasdaqSymbols()
           : await fetchNasdaqSymbols();
-      const firstCompany = await fetchStockData(symbols[0]);
-      const secondCompany = await fetchStockData(symbols[1]);
-      return (
-        <>
-          <Head>
-            <link
-              rel="canonical"
-              href={`https://battlecompare.vercel.app/game/${gamePath}`}
-              key="canonical"
-            />
-          </Head>
-          <NasdaqPriceGame
-            variantParam={variant}
-            searchParams={await searchParams}
-            initialSymbols={symbols}
-            firstCompany={firstCompany}
-            secondCompany={secondCompany}
-          />
-        </>
-      );
+      // Redirect to stock1/vs/stock2 pattern
+      redirect(`/game/${gamePath}/${variant}/${symbols[0]}/vs/${symbols[1]}`);
     case "indian-stocks":
       const NSESymbols =
         variant === "indian-brands"
           ? await fetchEveryDaySymbols()
           : await fetchNifty50Symbols();
-      const NSEfirstCompany = await fetchNseProfile(NSESymbols[0]);
-      const NSEsecondCompany = await fetchNseProfile(NSESymbols[1]);
-      
-      return (
-        <>
-          <Head>
-            <link
-              rel="canonical"
-              href={`https://battlecompare.vercel.app/game/${gamePath}`}
-              key="canonical"
-            />
-          </Head>
-          <IndianStockPriceGame
-            variantParam={variant}
-            searchParams={await searchParams}
-            initialSymbols={NSESymbols}
-            firstCompany={NSEfirstCompany}
-            secondCompany={NSEsecondCompany}
-          />
-        </>
-      );
+      // Redirect to stock1/vs/stock2 pattern
+      const stock1 = NSESymbols[0].symbol || NSESymbols[0];
+      const stock2 = NSESymbols[1].symbol || NSESymbols[1];
+      redirect(`/game/${gamePath}/${variant}/${stock1}/vs/${stock2}`);
     default:
       redirect("/404");
   }

@@ -26,12 +26,14 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany }) 
     useEffect(() => {
         console.log(currentCompany,nextCompany)
         // Update URL without adding to history stack or triggering navigation
-        window.history.replaceState(
-            null,
-            '',
-            '/game/indian-stocks/nifty50/' + currentCompany.price.symbol + '/vs/' + nextCompany.price.symbol
-        )
-    }, [currentCompany])
+        if (currentCompany && nextCompany) {
+            window.history.replaceState(
+                null,
+                '',
+                `/game/indian-stocks/${variant}/${currentCompany.price.symbol}/vs/${nextCompany.price.symbol}`
+            );
+        }
+    }, [currentCompany, nextCompany, variant])
 
 
     const handlewrongAnswer = () => {
