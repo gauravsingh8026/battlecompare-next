@@ -21,6 +21,17 @@ const Game = ({ stockSymbols, stopGame, variant, firstCompany, secondCompany }) 
     const { highscores } = useHighscore();
     const highscore = highscores.nasdaqStocks[variant] || 0;
     
+    useEffect(() => {
+        if (currentCompany && nextCompany) {
+            // Update URL without adding to history stack or triggering navigation
+            window.history.replaceState(
+                null,
+                '',
+                `/game/nasdaq-price/${variant}/${currentCompany.symbol}/vs/${nextCompany.symbol}`
+            );
+        }
+    }, [currentCompany, nextCompany, variant]);
+    
 
     const handlewrongAnswer = () => {
         

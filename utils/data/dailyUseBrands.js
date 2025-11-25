@@ -111,16 +111,3 @@ const dailyUseBrands = [
   { symbol: "UBL", popularBrands: ["Kingfisher", "Heineken India"] },
 ];
 export {dailyUseBrands};
-// console.log(list.length);
-// const mergedList = Object.values(list.reduce((acc, curr) => {
-//   if (!acc[curr.symbol]) {
-//     acc[curr.symbol] = {
-//       symbol: curr.symbol,
-//       popularBrands: [curr.popularBrand]
-//     };
-//   } else {
-//     acc[curr.symbol].popularBrands.push(curr.popularBrand);
-//   }
-//   return acc;
-// }, {}));
-// console.log(mergedList);

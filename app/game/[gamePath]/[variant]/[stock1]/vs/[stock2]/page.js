@@ -15,7 +15,7 @@ import {
 import Head from "next/head";
 import IndianStockPriceGame from "@/app/ui/game/indianStocks/IndianStockPriceGame";
 export async function generateMetadata({ params }) {
-  const { gamePath, variant } = await params;
+  const { gamePath, variant, stock1, stock2 } = await params;
   const game = gameVarinats.find((game) => game.path === gamePath);
 
   const difficultyTitles = {
@@ -27,34 +27,50 @@ export async function generateMetadata({ params }) {
 
   const gameTitle = game.good_name;
   const difficultyTitle = variant ? difficultyTitles[variant] : "Normal Mode";
+  
+  // Normalize stock symbols for display
+  const stock1Display = stock1?.toUpperCase().replace('.NS', '') || '';
+  const stock2Display = stock2?.toUpperCase().replace('.NS', '') || '';
+  
+  // Generate dynamic OG image URL (can be enhanced later to generate actual images)
+  const ogImageUrl = stock1Display && stock2Display
+    ? `https://battlecompare.vercel.app/api/og?stock1=${stock1Display}&stock2=${stock2Display}`
+    : "https://battlecompare.vercel.app/assets/game-play.png";
+
+  const title = stock1Display && stock2Display
+    ? `${stock1Display} vs ${stock2Display} - ${gameTitle} | BattleCompare`
+    : `${gameTitle} - ${difficultyTitle} | BattleCompare`;
+  
+  const description = stock1Display && stock2Display
+    ? `Compare ${stock1Display} vs ${stock2Display} stock prices. Test your knowledge and guess which stock has a higher price!`
+    : `Play the ${gameTitle} in ${difficultyTitle}. Test your stock market knowledge and guess stock prices!`;
 
   return {
-    title: `${gameTitle} - ${difficultyTitle} | BattleCompare`,
-    description: `Play the ${gameTitle} in ${difficultyTitle}. Test your stock market knowledge and guess stock prices!`,
-    keywords: `NASDAQ game, stock price guessing, ${difficultyTitle}, financial education, investment games`,
-    // canonical: `https://battlecompare.vercel.app/game/${gamePath}`,
-    canonicalUrl: `https://battlecompare.vercel.app/game/${gamePath}`,
+    title,
+    description,
+    keywords: `${stock1Display}, ${stock2Display}, stock price guessing, ${difficultyTitle}, financial education, investment games`,
+    canonicalUrl: `https://battlecompare.vercel.app/game/${gamePath}/${variant}/${stock1}/vs/${stock2}`,
     openGraph: {
-      title: `${gameTitle} - ${difficultyTitle}`,
-      description: `Challenge yourself in ${difficultyTitle} mode and guess stock prices correctly!`,
-      url: `https://battlecompare.vercel.app/game/${gamePath}/${variant}`,
+      title: stock1Display && stock2Display ? `${stock1Display} vs ${stock2Display}` : `${gameTitle} - ${difficultyTitle}`,
+      description,
+      url: `https://battlecompare.vercel.app/game/${gamePath}/${variant}/${stock1}/vs/${stock2}`,
       siteName: "BattleCompare",
       type: "website",
       images: [
         {
-          url: "https://battlecompare.vercel.app/assets/game-play.png",
+          url: ogImageUrl,
           width: 1200,
           height: 630,
-          alt: "BattleCompare - Stock Market Trivia",
+          alt: stock1Display && stock2Display ? `${stock1Display} vs ${stock2Display} - Stock Price Comparison` : "BattleCompare - Stock Market Trivia",
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${gameTitle} - ${difficultyTitle}`,
-      description: `Can you guess the stock prices correctly? Play now!`,
+      title: stock1Display && stock2Display ? `${stock1Display} vs ${stock2Display}` : `${gameTitle} - ${difficultyTitle}`,
+      description,
       site: "@ICoderGaurav",
-      images: ["https://battlecompare.vercel.app/assets/game-play.png"],
+      images: [ogImageUrl],
     },
   };
 }
@@ -106,7 +122,7 @@ export default async function Page({ params,searchParams }) {
           <Head>
             <link
               rel="canonical"
-              href={`https://battlecompare.vercel.app/game/${gamePath}`}
+              href={`https://battlecompare.vercel.app/game/${gamePath}/${variant}/${stock1}/vs/${stock2}`}
               key="canonical"
             />
           </Head>
@@ -134,7 +150,7 @@ export default async function Page({ params,searchParams }) {
           <Head>
             <link
               rel="canonical"
-              href={`https://battlecompare.vercel.app/game/${gamePath}`}
+              href={`https://battlecompare.vercel.app/game/${gamePath}/${variant}/${stock1}/vs/${stock2}`}
               key="canonical"
             />
           </Head>
