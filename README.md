@@ -214,7 +214,7 @@ This project is private. All rights reserved.
 
 ## 👤 Author
 
-**Gaurav** - [@ICoderGaurav](https://twitter.com/ICoderGaurav)
+**Gaurav** - [@Leapofcode](https://x.com/Leapofcode)
 
 ## 🙏 Acknowledgments
 
