@@ -114,6 +114,17 @@ export async function GET(request) {
       return name.substring(0, maxLength - 3) + '...';
     };
 
+    // Theme colors from globals.css (dark-dark theme)
+    const theme = {
+      background: '#111827', // --background
+      primaryContent: '#1f2937', // --primary-content (known card)
+      secondaryContent: '#371f37', // --secondary-content (unknown card)
+      foreground: '#ededed', // --foreground
+      primaryText: '#ffffff', // --primary-text
+      secondaryText: '#76C7C0', // --secondary-text
+      secondary: '#76C7C0', // --secondary (for VS and price)
+    };
+
     return new ImageResponse(
       (
         <div
@@ -122,11 +133,11 @@ export async function GET(request) {
             flexDirection: 'row',
             width: '100%',
             height: '100%',
-            backgroundColor: '#0F172A',
+            backgroundColor: theme.background,
             fontFamily: 'system-ui',
           }}
         >
-          {/* Stock 1 Card */}
+          {/* Stock 1 Card (Known - shows price) */}
           <div
             style={{
               display: 'flex',
@@ -135,8 +146,8 @@ export async function GET(request) {
               justifyContent: 'center',
               flex: 1,
               padding: '40px',
-              backgroundColor: '#1E293B',
-              color: '#F1F5F9',
+              backgroundColor: theme.primaryContent,
+              color: theme.primaryText,
             }}
           >
             {stock1Info.logo && (
@@ -158,17 +169,18 @@ export async function GET(request) {
                 textAlign: 'center',
                 margin: '10px 0',
                 maxWidth: '100%',
+                color: theme.primaryText,
               }}
             >
               {truncateName(stock1Info.name)}
             </h1>
-            <p style={{ fontSize: '20px', margin: '5px 0', opacity: 0.8 }}>
+            <p style={{ fontSize: '20px', margin: '5px 0', opacity: 0.9, color: '#ffffff' }}>
               {stock1Info.symbol}
             </p>
-            <p style={{ fontSize: '16px', margin: '5px 0', opacity: 0.7 }}>
+            <p style={{ fontSize: '16px', margin: '5px 0', opacity: 0.8, color: '#ffffff' }}>
               <em>Industry:</em> {stock1Info.industry}
             </p>
-            <p style={{ fontSize: '16px', margin: '5px 0', opacity: 0.7 }}>
+            <p style={{ fontSize: '16px', margin: '5px 0', opacity: 0.8, color: '#ffffff' }}>
               <em>Sector:</em> {stock1Info.sector}
             </p>
             <h2
@@ -176,7 +188,7 @@ export async function GET(request) {
                 fontSize: '36px',
                 fontWeight: 'bold',
                 marginTop: '20px',
-                color: '#60A5FA',
+                color: '#ffffff',
               }}
             >
               {formatPrice(stock1Info.price, stock1Info.currency)}
@@ -190,22 +202,38 @@ export async function GET(request) {
               alignItems: 'center',
               justifyContent: 'center',
               width: '120px',
-              backgroundColor: '#334155',
+              backgroundColor: theme.background,
+              position: 'relative',
             }}
           >
             <div
               style={{
-                fontSize: '48px',
-                fontWeight: 'bold',
-                color: '#FBBF24',
-                textShadow: '2px 2px 4px rgba(0,0,0,0.5)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                width: '100px',
+                height: '100px',
+                borderRadius: '50%',
+                backgroundColor: theme.secondaryContent,
+                border: '4px solid #ffffff',
+                boxShadow: '0 4px 12px rgba(0,0,0,0.3), inset 0 2px 4px rgba(255,255,255,0.1)',
               }}
             >
-              VS
+              <div
+                style={{
+                  fontSize: '42px',
+                  fontWeight: '900',
+                  color: '#ffffff',
+                  textShadow: '2px 2px 8px rgba(0,0,0,0.5), 0 0 20px rgba(118,199,192,0.3)',
+                  letterSpacing: '2px',
+                }}
+              >
+                VS
+              </div>
             </div>
           </div>
 
-          {/* Stock 2 Card */}
+          {/* Stock 2 Card (Unknown - price hidden) */}
           <div
             style={{
               display: 'flex',
@@ -214,8 +242,8 @@ export async function GET(request) {
               justifyContent: 'center',
               flex: 1,
               padding: '40px',
-              backgroundColor: '#1E293B',
-              color: '#F1F5F9',
+              backgroundColor: theme.secondaryContent,
+              color: theme.primaryText,
             }}
           >
             {stock2Info.logo && (
@@ -237,29 +265,35 @@ export async function GET(request) {
                 textAlign: 'center',
                 margin: '10px 0',
                 maxWidth: '100%',
+                color: theme.primaryText,
               }}
             >
               {truncateName(stock2Info.name)}
             </h1>
-            <p style={{ fontSize: '20px', margin: '5px 0', opacity: 0.8 }}>
+            <p style={{ fontSize: '20px', margin: '5px 0', opacity: 0.9, color: '#ffffff' }}>
               {stock2Info.symbol}
             </p>
-            <p style={{ fontSize: '16px', margin: '5px 0', opacity: 0.7 }}>
+            <p style={{ fontSize: '16px', margin: '5px 0', opacity: 0.8, color: '#ffffff' }}>
               <em>Industry:</em> {stock2Info.industry}
             </p>
-            <p style={{ fontSize: '16px', margin: '5px 0', opacity: 0.7 }}>
+            <p style={{ fontSize: '16px', margin: '5px 0', opacity: 0.8, color: '#ffffff' }}>
               <em>Sector:</em> {stock2Info.sector}
             </p>
-            <h2
+            {/* Price is hidden for the second card */}
+            <div
               style={{
                 fontSize: '36px',
                 fontWeight: 'bold',
                 marginTop: '20px',
-                color: '#60A5FA',
+                color: '#ffffff',
+                opacity: 0.6,
+                padding: '10px 40px',
+                borderRadius: '8px',
+                border: '2px dashed #ffffff',
               }}
             >
-              {formatPrice(stock2Info.price, stock2Info.currency)}
-            </h2>
+              ???
+            </div>
           </div>
         </div>
       ),
