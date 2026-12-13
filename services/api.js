@@ -1,5 +1,3 @@
-import axios from "axios";
-
 // Get the base URL - works for both server and client
 const getApiBaseUrl = () => {
   // If we're on the server, use the full URL
@@ -14,8 +12,7 @@ const API_BASE_URL = getApiBaseUrl();
 
 export const fetchStockData = async (symbol) => {
   try {
-    const response = await fetch(`${API_BASE_URL}/nasdaq/game-data?symbol=${symbol}`);
-    console.log(`${API_BASE_URL}/nasdaq/game-data?symbol=${symbol}`);
+    const response = await fetch(`${API_BASE_URL}/nasdaq/game-data?symbol=${encodeURIComponent(symbol)}`);
     if (!response.ok) {
       throw new Error("Network response was not ok");
     }
@@ -110,37 +107,15 @@ export const fetchEveryDaySymbols = async () => {
   }
 };
 
-export const fetchNseProfile = async (symbol) => { 
-  const retryDelay = 500;
-  const makeRequest = async (retry = 0) => {
-    try {
-      console.log(`${API_BASE_URL}/nse/profile?symbol=${symbol.symbol}\n`);
-      const response = await fetch(`${API_BASE_URL}/nse/profile?symbol=${symbol.symbol}`);
-      if (!response.ok) {
-        throw new Error("Network response was not ok");
-      }
-      const result = await response.json();
-      result.popularBrand = symbol.popularBrands;
-      return result;
-    } catch (error) {
-      console.error(error);
-      if (error.response && error.response.status === 500) {
-        await new Promise(resolve => setTimeout(resolve, retryDelay));
-        if (retry < 3) {
-            console.log(`Retrying request for ${symbol.symbol} (Attempt ${retry + 1})`);
-            return makeRequest(retry + 1);
-          }
-      }
-      console.error("Error fetching symbols:", error);
-      throw error;
-    }
-  };
-  return makeRequest();
+export const fetchNseProfile = async ({ symbol, popularBrands }) => {
+  const response = await fetch(`${API_BASE_URL}/nse/profile?symbol=${encodeURIComponent(symbol)}`);
+  if (!response.ok) throw new Error("NSE profile unavailable");
+  return { ...await response.json(), popularBrand: popularBrands };
 };
 
 export const fetchWeeklyData = async (symbol) => {
   try {
-    const response = await fetch(`${API_BASE_URL}/nse/weekly?symbol=${symbol}`);
+    const response = await fetch(`${API_BASE_URL}/nse/weekly?symbol=${encodeURIComponent(symbol)}`);
     if (!response.ok) {
       throw new Error("Network response was not ok");
     }

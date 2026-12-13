@@ -1,10 +1,14 @@
-import GameSelection from "@/app/ui/GameSelection";
+import { cookies } from "next/headers";
+import { Suspense } from "react";
+import { MODE_COOKIE, rememberedMode } from "@/services/gameVariants";
+import StockRound from "@/app/ui/StockRound";
+import Loading from "./game/loading";
 
 export async function generateMetadata() {
   return {
     title: "BattleCompare - Play Stock Market Comparison Games",
     description:
-      "Start learning about stocks and compare them with other stocks. Play games to know about your faviroute stock in a fun way",
+      "Which stock has the higher share price? Play a quick round of Higher or Lower with NASDAQ or Indian stocks.",
     keywords:
       "stock market, stock comparison, price guessing game, financial trivia, investment games, higher lower",
     openGraph: {
@@ -36,5 +40,10 @@ export async function generateMetadata() {
 
 
 export default async function Page() {
-  return <GameSelection />;
+  const mode = rememberedMode((await cookies()).get(MODE_COOKIE)?.value);
+  return (
+    <Suspense fallback={<Loading />}>
+      <StockRound {...mode} />
+    </Suspense>
+  );
 }

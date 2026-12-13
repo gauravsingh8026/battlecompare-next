@@ -38,8 +38,9 @@ export async function GET(request) {
     }
 
     // Determine exchange type and fetch stock data
-    const isNSE1 = stock1.includes('.NS') || stock1.length > 4;
-    const isNSE2 = stock2.includes('.NS') || stock2.length > 4;
+    const gamePath = searchParams.get('gamePath');
+    const isNSE1 = gamePath ? gamePath === 'indian-stocks' : stock1.includes('.NS') || stock1.length > 4;
+    const isNSE2 = gamePath ? gamePath === 'indian-stocks' : stock2.includes('.NS') || stock2.length > 4;
 
     let stock1Data, stock2Data;
 

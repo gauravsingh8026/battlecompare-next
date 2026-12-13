@@ -8,12 +8,14 @@ const StockTrendChart = ({ symbol }) => {
     const [chartTextColor, setChartTextColor] = useState('white');
     const { theme } = useTheme();
     useEffect(() => {
-        setChartTextColor(theme.startsWith('dark') ? 'white' : 'black');
+        setChartTextColor(theme?.startsWith('dark') ? 'white' : 'black');
     }, [theme]);
     useEffect(() => {
+        let active = true;
+        setData([]);
         const fetchData = async () => {
-           
-            const result = await fetchWeeklyData(symbol);
+            const result = await fetchWeeklyData(symbol).catch(() => []);
+            if (!active || !Array.isArray(result)) return;
             // Format data for Recharts
             const formattedData = result.map(item => ({
                 date: new Date(item.date).toLocaleDateString(),
@@ -23,8 +25,10 @@ const StockTrendChart = ({ symbol }) => {
         };
 
         fetchData();
+        return () => { active = false; };
     }, [symbol]);
-    
+
+    if (!data.length) return null;
     return (
         <div className="p-4 rounded-2xl shadow-md absolute top-0 left-0 w-full h-full">
             

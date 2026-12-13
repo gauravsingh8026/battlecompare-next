@@ -7,12 +7,23 @@ A fun and interactive stock market comparison game built with Next.js. Test your
 ## 🎮 Features
 
 ### Stock Market Games
+The homepage opens directly into NASDAQ Easy on a first visit. Choose another
+mode from the market selector above the cards; the next visit starts a fresh
+round in that mode. Shared matchup URLs always open the specified pair when
+quotes are available.
+
+Choose **Higher** or **Lower** (or use ↑ / ↓) for the second stock. Tap the
+info button for company details, or **How to play** for scoring rules.
+
 - **NASDAQ Price Guessing Game**
   - Easy Mode: Popular NASDAQ stocks
   - Difficult Mode: Extended NASDAQ stock list
 - **NSE (Indian Stock Market) Games**
   - Nifty 50: Top 50 Indian stocks
   - Indian Brands: Daily-use brand stocks
+- **1v1 Stock Duel** (`/duel`): match with another guest in the same market. Both players
+  compare the same frozen prices for five rounds, 15 seconds per round. The server
+  awards one point per correct guess. Ties are draws; leaving explicitly forfeits.
 
 ### Word Guessing Game
 - Guess 5-letter words in 7 tries
@@ -20,18 +31,17 @@ A fun and interactive stock market comparison game built with Next.js. Test your
 - 6-letter word variant available
 
 ### Game Mechanics
-- **Scoring System:**
-  - Start with 0 points
-  - +10 points for each correct answer
-  - -30 points for each incorrect answer
-  - Score increases by 1 for every correct answer
-  - Game ends when points reach 0 or go negative
+- **Solo stock games:**
+  - Start with 150 points. Correct guesses earn 10 points, misses cost 50.
+  - A miss resets the current streak, not the total number of correct answers.
+  - Celebrate 5, 10, 25, 50 and every further 25 correct guesses in a row.
+  - The deck reshuffles as needed. The run ends at zero points and shows your longest streak.
 
 - **High Score System:**
   - Personal high scores tracked per user
   - Global leaderboard rankings
-  - +30 bonus points when surpassing personal best
-  - Animated bonus notifications
+  - Rankings use total correct guesses per run, not points or longest streak.
+  - The guess that beats an existing personal best earns 50 points instead of 10.
 
 - **User Features:**
   - User authentication with Firebase
@@ -56,7 +66,7 @@ A fun and interactive stock market comparison game built with Next.js. Test your
 
 ## 📋 Prerequisites
 
-- Node.js 18+ and npm/yarn
+- Node.js 22+ and npm/yarn
 - Firebase project with Authentication and Firestore enabled
 - Giphy API key (optional, for animated feedback)
 - AWS S3 bucket (optional, for company logos)
@@ -95,7 +105,9 @@ NEXT_PUBLIC_FIREBASE_MEASUREMENTID=your_firebase_measurement_id
 # Giphy API (Optional)
 NEXT_PUBLIC_GIPHY_KEY=your_giphy_api_key
 
-# AWS S3 (Optional - for company logos)
+# Logos only: no FMP API key is needed for stock prices.
+FMP_IMAGE_PATH=https://images.financialmodelingprep.com/symbol
+# AWS S3 (Optional - for caching company logos)
 AWS_ACCESS_KEY_ID=your_aws_access_key
 AWS_SECRET_ACCESS_KEY=your_aws_secret_key
 AWS_S3_BUCKET_NAME=your_s3_bucket_name
@@ -116,6 +128,31 @@ yarn dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### Test and deploy 1v1
+
+Open `/duel` in two tabs and choose the same market in both. With `npm run dev`
+and no server credentials, rooms live in one process and reset on restart.
+To test shared storage locally, set `FIRESTORE_EMULATOR_HOST=localhost:8080`
+and `NEXT_PUBLIC_FIREBASE_PROJECT_ID` for a running Firestore emulator.
+
+For production, use Node 22+ and configure Firestore **before enabling public play**:
+
+1. Keep `privateDuels` inaccessible to all browser/mobile clients in Firestore rules.
+   Check for broad wildcard grants, which would also expose answers and guest IDs.
+   Only the server accesses this collection through the Admin SDK.
+2. Set `FIREBASE_ADMIN_SERVICE_ACCOUNT` in the server environment to a service
+   account JSON string with Firestore access. Never prefix it with `NEXT_PUBLIC_`
+   or commit it. Local development also uses shared storage if this is set.
+3. Enable Firestore TTL for `privateDuels.expiresAt` to remove old rooms. The
+   app rejects rooms after ten minutes even if deletion hasn't happened yet.
+   The two queue pointers are reused. Budget for Firestore reads during polling.
+
+Production matchmaking requires shared storage; it will not silently split the
+queue across serverless instances. Solo games do not require Admin credentials.
+Yahoo quote summaries and weekly charts share 15-minute per-process caches.
+Chart metadata supplies a fallback price when summaries are unavailable; if
+both Yahoo endpoints fail, prices are not fabricated.
 
 ### 5. Build for production
 
@@ -185,6 +222,7 @@ The application includes several API routes:
 
 - `/api/nasdaq/*` - NASDAQ stock data endpoints
 - `/api/nse/*` - NSE (Indian stock market) endpoints
+- `POST /api/duel` - guest matchmaking, polling, answers and forfeits
 - `/api/word-game/*` - Word guessing game endpoints
 - `/api/og` - Open Graph image generation
 - `/api/log-error` - Error logging

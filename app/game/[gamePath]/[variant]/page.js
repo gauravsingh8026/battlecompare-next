@@ -1,32 +1,13 @@
-// "use client";
-
-import React from "react";
-import { redirect } from "next/navigation";
-import { gameVarinats } from "@/services/gameVariants";
-import NasdaqPriceGame from "@/app/ui/NasdaqPriceGame";
-import {
-  fetchNasdaqSymbols,
-  fetchPopularNasdaqSymbols,
-  fetchStockData,
-  fetchEveryDaySymbols,
-  fetchNifty50Symbols,
-  fetchNseProfile
-} from "@/services/api";
-import Head from "next/head";
-import IndianStockPriceGame from "@/app/ui/game/indianStocks/IndianStockPriceGame";
+import { notFound } from "next/navigation";
+import { gameVarinats, variantLabels } from "@/services/gameVariants";
+import StockRound from "@/app/ui/StockRound";
 export async function generateMetadata({ params }) {
   const { gamePath, variant } = await params;
   const game = gameVarinats.find((game) => game.path === gamePath);
 
-  const difficultyTitles = {
-    easy: "Easy Mode",
-    difficult: "Difficult Mode",
-    "indian-brands": "Indian Brands",
-    nifty50: "Nifty 50",
-  };
-
+  if (!game?.variants.includes(variant)) notFound();
   const gameTitle = game.good_name;
-  const difficultyTitle = variant ? difficultyTitles[variant] : "Normal Mode";
+  const difficultyTitle = variantLabels[variant];
 
   return {
     title: `${gameTitle} - ${difficultyTitle} | BattleCompare`,
@@ -60,32 +41,6 @@ export async function generateMetadata({ params }) {
 }
 
 
-export default async function Page({ params,searchParams }) {
-  // const searchParamsprop = (await searchParams);
-  const { gamePath, variant } =  await params; // Access the variant from the URL
-  const game = gameVarinats.find((game) => game.path === gamePath);
-
-  if (!game) {
-    redirect("/404");
-  }
-  switch (gamePath) {
-    case "nasdaq-price":
-      const symbols =
-        variant === "easy"
-          ? await fetchPopularNasdaqSymbols()
-          : await fetchNasdaqSymbols();
-      // Redirect to stock1/vs/stock2 pattern
-      redirect(`/game/${gamePath}/${variant}/${symbols[0]}/vs/${symbols[1]}`);
-    case "indian-stocks":
-      const NSESymbols =
-        variant === "indian-brands"
-          ? await fetchEveryDaySymbols()
-          : await fetchNifty50Symbols();
-      // Redirect to stock1/vs/stock2 pattern
-      const stock1 = NSESymbols[0].symbol || NSESymbols[0];
-      const stock2 = NSESymbols[1].symbol || NSESymbols[1];
-      redirect(`/game/${gamePath}/${variant}/${stock1}/vs/${stock2}`);
-    default:
-      redirect("/404");
-  }
+export default async function Page({ params }) {
+  return <StockRound {...await params} />;
 }

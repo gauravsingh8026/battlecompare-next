@@ -13,6 +13,8 @@ export const getPageTitle = (pathname) => {
         switch (pathname) {
             case "/":
                 return "Battle-Compare";
+            case "/duel":
+                return "Stock Duel";
             case "/login":
                 return "Login";
             case "/signup":

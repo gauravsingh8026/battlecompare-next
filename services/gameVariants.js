@@ -23,3 +23,20 @@ export const gameVarinats = [
 
     // },
 ];
+
+export const variantLabels = {
+    easy: "Easy",
+    difficult: "Difficult",
+    nifty50: "Nifty 50",
+    "indian-brands": "Everyday brands",
+};
+
+export const MODE_COOKIE = "battlecompare-mode";
+
+export function rememberedMode(value) {
+    for (const game of gameVarinats) {
+        const variant = game.variants.find((v) => value === `${game.path}/${v}`);
+        if (variant) return { gamePath: game.path, variant };
+    }
+    return { gamePath: "nasdaq-price", variant: "easy" };
+}

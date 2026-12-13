@@ -3,7 +3,10 @@
 @tailwind utilities;
 
 :root{
-  --header-height:79px;
+  --header-height:68px;
+}
+@media (max-width: 720px) {
+  :root { --header-height: 58px; }
 }
 /* Default (Light Theme) */
 :root,.light-light , [data-theme="light-light"] {

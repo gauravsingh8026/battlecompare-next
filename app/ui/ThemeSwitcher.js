@@ -1,5 +1,6 @@
 import { useTheme } from "next-themes";
-import { FaDesktop, FaSun, FaMoon, FaPalette } from "react-icons/fa";
+import { Palette } from "lucide-react";
+import styles from "./arena.module.css";
 
 const themes = [
   "light-light",
@@ -19,30 +20,15 @@ const ThemeSwitcher = () => {
     setTheme(newTheme);
   };
 
-  // Select icon based on theme
-  const getIcon = () => {
-    switch (theme) {
-      case "light-light":
-        return <FaSun className="text-yellow-500" />;
-      case "dark-dark":
-        return <FaMoon className="text-gray-900" />;
-      case "light-red_gold":
-        return <FaPalette className="text-red-500" />;
-      case "dark-midnight":
-        return <FaPalette className="text-[var(--background)]" />;
-      default:
-        return <FaPalette className="text-[var(--background)]" />;
-    }
-  };
-  // debugger;
   const themeName = theme && theme !== 'system' ? (theme.includes('-') ? theme.split('-')[1].replace("_", " "):theme) : 'system';
   return (
     <button
-      className="flex items-center gap-2 p-2 rounded theme-btn-secondary"
+      aria-label={`Switch theme. Current: ${themeName}`}
+      title={`Switch theme · ${themeName}`}
+      className={styles.iconButton}
       onClick={nextTheme}
     >
-      {getIcon()}
-      <span className="hidden sm:inline capitalize">{themeName}</span>
+      <Palette size={19} />
     </button>
   );
 };

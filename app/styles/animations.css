@@ -23,6 +23,29 @@
 .slide-top {
   animation: slideTop 0.5s ease-out;
 }
+
+.streak-pop {
+  color: var(--primary-text);
+  text-shadow: 0 0 16px #f59e0b80;
+}
+
+@keyframes streak-pop {
+  0% { transform: scale(.85); }
+  35% { transform: scale(1.18); text-shadow: 0 0 22px #f97316; }
+  65% { transform: scale(.97); }
+  100% { transform: scale(1); }
+}
+
+@keyframes stock-enter {
+  from { transform: translateY(12px); opacity: .4; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .streak-pop { animation: streak-pop .65s ease-out; }
+  .stock-enter { animation: stock-enter .3s ease-out; }
+}
+
 .animate-pulse-delayed {
   animation: pulse-delayed 0.8s ease-in-out infinite;
 }
