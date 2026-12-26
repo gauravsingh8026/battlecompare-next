@@ -147,23 +147,29 @@ so it is **not** a static export. Deploy with OpenNext for Cloudflare Workers.
 
 | Setting | Value |
 | --- | --- |
-| **Build command** | `npm run build` (on Workers Builds this runs OpenNext and writes `.open-next`) |
+| **Build command** | `npm run cf-build` (OpenNext; writes `.open-next`) |
 | **Deploy command** | `npx wrangler deploy` |
-| **Preview command** | `npx wrangler preview` after a successful OpenNext build, or `npm run preview` |
+| **Preview command** | `npx wrangler preview` |
 | **Worker entry / assets** | `.open-next/worker.js` and `.open-next/assets` (`wrangler.jsonc`) |
+
+`npm run build` stays a Next.js build, because OpenNext calls it. `wrangler.jsonc`
+runs `npm run cf-build` during `wrangler deploy` and `wrangler preview`, so the
+Worker entrypoint is generated even when the dashboard build command is empty or
+still `npm run build`.
+
+Branch previews need the `previews` block in `wrangler.jsonc`. Without it,
+Workers Builds fails with `Your Wrangler configuration is missing a previews block`.
 
 Do **not** use the Cloudflare Pages **Next.js (Static HTML Export)** preset.
 That preset runs `npx next build` and uploads `out/`. This app has no static
-export, so Pages fails with a missing `out` directory. A default Workers
-connection that only runs `next build` then `wrangler deploy` fails with
-`The entry-point file at ".open-next/worker.js" was not found.`
+export, so Pages fails with a missing `out` directory.
 
 ### Cloudflare dashboard (Workers)
 
 1. In **Workers & Pages**, create or open a **Worker** (not a static Pages project)
    and connect this GitHub repo. Production branch: `main`.
 2. Worker name should match `wrangler.jsonc` (`battlecompare-next`), or update that `name`.
-3. Build command: `npm run build`. Deploy command: `npx wrangler deploy`.
+3. Build command: `npm run cf-build`. Deploy command: `npx wrangler deploy`. Preview command: `npx wrangler preview`.
 4. Add **build** variables from `.env.example`, especially `NEXT_PUBLIC_SITE_URL`
    and the `NEXT_PUBLIC_FIREBASE_*` keys. Also add the same values as Worker
    **runtime** variables/secrets where the server needs them
@@ -210,7 +216,7 @@ Defined in `services/gameVariants.js`:
 ## Available Scripts
 
 - `npm run dev` — Next.js dev server
-- `npm run build` — Next.js production build locally; OpenNext Worker build on Cloudflare Workers CI
+- `npm run build` — Next.js production build (OpenNext calls this)
 - `npm run build:next` — Next.js production build only
 - `npm start` — Serve the Next.js build locally
 - `npm run lint` — ESLint

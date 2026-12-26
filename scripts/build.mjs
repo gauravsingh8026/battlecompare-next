@@ -1,13 +1,11 @@
 import { spawnSync } from "node:child_process";
 
-const isWorkersCi = process.env.WORKERS_CI === "1" || process.env.WORKERS_CI === "true";
 const isPagesCi = process.env.CF_PAGES === "1" || process.env.CF_PAGES === "true";
-const isInnerNextBuild = process.env.SHAREOFF_INNER_NEXT_BUILD === "1";
 
-function run(command, args, extraEnv = {}) {
+function run(command, args) {
   const result = spawnSync(command, args, {
     stdio: "inherit",
-    env: { ...process.env, ...extraEnv },
+    env: process.env,
     shell: process.platform === "win32",
   });
   if (result.error) {
@@ -17,7 +15,7 @@ function run(command, args, extraEnv = {}) {
   process.exit(result.status ?? 1);
 }
 
-if (isPagesCi && !isInnerNextBuild) {
+if (isPagesCi) {
   console.error(`
 ShareOff cannot deploy as a static Cloudflare Pages site.
 
@@ -25,21 +23,18 @@ This app uses SSR and API routes, so Pages presets that run a Next.js build
 and look for an \`out/\` directory will fail.
 
 Create a Cloudflare Worker connected to this repo, then set:
-  Build command:  npm run build
+  Build command:  npm run cf-build
   Deploy command: npx wrangler deploy
+  Preview command: npx wrangler preview
 
-Workers Builds sets WORKERS_CI=1, and \`npm run build\` then runs the OpenNext
-Cloudflare adapter to generate .open-next/worker.js.
+wrangler.jsonc also runs \`npm run cf-build\` during deploy and preview, so
+the OpenNext Worker entrypoint is generated even when the dashboard build
+command is the default Next.js build.
 `);
   process.exit(1);
 }
 
-// OpenNext itself runs `npm run build`. Keep that inner call as a plain Next.js build.
-if (isWorkersCi && !isInnerNextBuild) {
-  console.log("Workers CI detected: building with @opennextjs/cloudflare");
-  run("npx", ["opennextjs-cloudflare", "build"], {
-    SHAREOFF_INNER_NEXT_BUILD: "1",
-  });
-}
-
+// OpenNext runs `npm run build`. Keep this a plain Next.js build so the
+// adapter can wrap the Next output. Wrangler generates `.open-next` via
+// the custom build command in wrangler.jsonc.
 run("npx", ["next", "build"]);

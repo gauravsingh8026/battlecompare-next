@@ -4,6 +4,12 @@
   "main": ".open-next/worker.js",
   "compatibility_date": "2024-12-30",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // Workers Builds may run `npm run build` (Next.js only) or skip the build
+  // command. `wrangler deploy` and `wrangler preview` run this so
+  // `.open-next/worker.js` exists before upload.
+  "build": {
+    "command": "npm run cf-build"
+  },
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
@@ -19,5 +25,17 @@
   },
   "observability": {
     "enabled": true
+  },
+  // `wrangler preview` fails in CI without a previews block. Preview
+  // deployments do not inherit top-level bindings, so IMAGES is repeated
+  // here. WORKER_SELF_REFERENCE stays production-only: a preview service
+  // binding would call the production Worker.
+  "previews": {
+    "images": {
+      "binding": "IMAGES"
+    },
+    "observability": {
+      "enabled": true
+    }
   }
 }
