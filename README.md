@@ -162,7 +162,7 @@ connection that only runs `next build` then `wrangler deploy` fails with
 
 1. In **Workers & Pages**, create or open a **Worker** (not a static Pages project)
    and connect this GitHub repo. Production branch: `main`.
-2. Worker name should match `wrangler.jsonc` (`shareoff`), or update that `name`.
+2. Worker name should match `wrangler.jsonc` (`battlecompare-next`), or update that `name`.
 3. Build command: `npm run build`. Deploy command: `npx wrangler deploy`.
 4. Add **build** variables from `.env.example`, especially `NEXT_PUBLIC_SITE_URL`
    and the `NEXT_PUBLIC_FIREBASE_*` keys. Also add the same values as Worker
