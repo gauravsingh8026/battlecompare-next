@@ -147,18 +147,29 @@ so it is **not** a static export. Deploy with OpenNext for Cloudflare Workers.
 
 | Setting | Value |
 | --- | --- |
-| **Build command** | `npx opennextjs-cloudflare build` (or `npm run cf-build`) |
-| **Deploy / preview** | `npm run deploy` / `npm run preview` |
-| **Output directory** | `.open-next` (Worker entry: `.open-next/worker.js`, assets: `.open-next/assets`) |
+| **Build command** | `npm run build` (on Workers Builds this runs OpenNext and writes `.open-next`) |
+| **Deploy command** | `npx wrangler deploy` |
+| **Preview command** | `npx wrangler preview` after a successful OpenNext build, or `npm run preview` |
+| **Worker entry / assets** | `.open-next/worker.js` and `.open-next/assets` (`wrangler.jsonc`) |
+
+Do **not** use the Cloudflare Pages **Next.js (Static HTML Export)** preset.
+That preset runs `npx next build` and uploads `out/`. This app has no static
+export, so Pages fails with a missing `out` directory. A default Workers
+connection that only runs `next build` then `wrangler deploy` fails with
+`The entry-point file at ".open-next/worker.js" was not found.`
 
 ### Cloudflare dashboard (Workers)
 
-1. Connect this GitHub repo.
-2. Set the build command to `npx opennextjs-cloudflare build`.
-3. Deploy the OpenNext Worker output (Wrangler config is in `wrangler.jsonc`).
-4. Add environment variables from `.env.example`, especially `NEXT_PUBLIC_SITE_URL`
-   pointing at your custom domain (e.g. `https://shareoff.yourdomain.com`).
-5. Ensure the Worker compatibility flags include `nodejs_compat` (already set in `wrangler.jsonc`).
+1. In **Workers & Pages**, create or open a **Worker** (not a static Pages project)
+   and connect this GitHub repo. Production branch: `main`.
+2. Worker name should match `wrangler.jsonc` (`shareoff`), or update that `name`.
+3. Build command: `npm run build`. Deploy command: `npx wrangler deploy`.
+4. Add **build** variables from `.env.example`, especially `NEXT_PUBLIC_SITE_URL`
+   and the `NEXT_PUBLIC_FIREBASE_*` keys. Also add the same values as Worker
+   **runtime** variables/secrets where the server needs them
+   (`FIREBASE_ADMIN_SERVICE_ACCOUNT` for 1v1).
+5. Compatibility flags must include `nodejs_compat` (already set in `wrangler.jsonc`).
+6. Retry the failed deployment.
 
 ### CLI deploy
 
@@ -199,7 +210,8 @@ Defined in `services/gameVariants.js`:
 ## Available Scripts
 
 - `npm run dev` — Next.js dev server
-- `npm run build` — Next.js production build
+- `npm run build` — Next.js production build locally; OpenNext Worker build on Cloudflare Workers CI
+- `npm run build:next` — Next.js production build only
 - `npm start` — Serve the Next.js build locally
 - `npm run lint` — ESLint
 - `npm test` — Jest (watch)
