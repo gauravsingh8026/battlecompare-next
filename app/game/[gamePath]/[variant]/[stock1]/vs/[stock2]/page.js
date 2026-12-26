@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import { gameVarinats, variantLabels } from "@/services/gameVariants";
 import StockRound from "@/app/ui/StockRound";
+import { OG_IMAGE_PATH, SITE_NAME, TWITTER_SITE, siteUrl } from "@/utils/site";
+
 export async function generateMetadata({ params }) {
   const { gamePath, variant, stock1, stock2 } = await params;
   const game = gameVarinats.find((game) => game.path === gamePath);
@@ -13,36 +15,37 @@ export async function generateMetadata({ params }) {
   const stock1Display = stock1?.toUpperCase().replace('.NS', '') || '';
   const stock2Display = stock2?.toUpperCase().replace('.NS', '') || '';
   
-  // Generate dynamic OG image URL (can be enhanced later to generate actual images)
   const ogImageUrl = stock1Display && stock2Display
-    ? `https://battlecompare.vercel.app/api/og?${new URLSearchParams({ stock1: stock1Display, stock2: stock2Display, gamePath })}`
-    : "https://battlecompare.vercel.app/assets/game-play.png";
+    ? siteUrl(`/api/og?${new URLSearchParams({ stock1: stock1Display, stock2: stock2Display, gamePath })}`)
+    : siteUrl(OG_IMAGE_PATH);
 
   const title = stock1Display && stock2Display
-    ? `${stock1Display} vs ${stock2Display} - ${gameTitle} | BattleCompare`
-    : `${gameTitle} - ${difficultyTitle} | BattleCompare`;
+    ? `${stock1Display} vs ${stock2Display} - ${gameTitle} | ${SITE_NAME}`
+    : `${gameTitle} - ${difficultyTitle} | ${SITE_NAME}`;
   
   const description = stock1Display && stock2Display
     ? `Compare ${stock1Display} vs ${stock2Display} stock prices. Test your knowledge and guess which stock has a higher price!`
     : `Play the ${gameTitle} in ${difficultyTitle}. Test your stock market knowledge and guess stock prices!`;
 
+  const pageUrl = siteUrl(`/game/${gamePath}/${variant}/${stock1}/vs/${stock2}`);
+
   return {
     title,
     description,
     keywords: `${stock1Display}, ${stock2Display}, stock price guessing, ${difficultyTitle}, financial education, investment games`,
-    alternates: { canonical: `/game/${gamePath}/${variant}/${stock1}/vs/${stock2}` },
+    alternates: { canonical: pageUrl },
     openGraph: {
       title: stock1Display && stock2Display ? `${stock1Display} vs ${stock2Display}` : `${gameTitle} - ${difficultyTitle}`,
       description,
-      url: `https://battlecompare.vercel.app/game/${gamePath}/${variant}/${stock1}/vs/${stock2}`,
-      siteName: "BattleCompare",
+      url: pageUrl,
+      siteName: SITE_NAME,
       type: "website",
       images: [
         {
           url: ogImageUrl,
           width: 1200,
           height: 630,
-          alt: stock1Display && stock2Display ? `${stock1Display} vs ${stock2Display} - Stock Price Comparison` : "BattleCompare - Stock Market Trivia",
+          alt: stock1Display && stock2Display ? `${stock1Display} vs ${stock2Display} - Stock Price Comparison` : `${SITE_NAME} - Stock Market Trivia`,
         },
       ],
     },
@@ -50,7 +53,7 @@ export async function generateMetadata({ params }) {
       card: "summary_large_image",
       title: stock1Display && stock2Display ? `${stock1Display} vs ${stock2Display}` : `${gameTitle} - ${difficultyTitle}`,
       description,
-      site: "@ICoderGaurav",
+      site: TWITTER_SITE,
       images: [ogImageUrl],
     },
   };

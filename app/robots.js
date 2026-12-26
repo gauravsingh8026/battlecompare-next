@@ -1,10 +1,12 @@
+import { siteUrl } from "@/utils/site";
+
 export default function robots() {
   return {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/login", "/signup","/signout"],
+      disallow: ["/login", "/signup", "/signout"],
     },
-    sitemap: "https://battlecompare.vercel.app/sitemap.xml",
+    sitemap: siteUrl("/sitemap.xml"),
   };
 }

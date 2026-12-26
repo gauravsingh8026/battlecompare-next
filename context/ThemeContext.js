@@ -5,7 +5,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 const ThemeContext = createContext();
 
 export function ThemeProvider({ children }) {
-  const [pageTitle, setPageTitle] = useState("BattleCompare"); // Default Title
+  const [pageTitle, setPageTitle] = useState("ShareOff"); // Default Title
   const [theme, setTheme] = useState(() => {
     if (typeof window !== "undefined") {
       return localStorage.getItem("theme") || "dark-dark";

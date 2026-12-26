@@ -1,4 +1,3 @@
-
 import createMDX from '@next/mdx'
  
 /** @type {import('next').NextConfig} */
@@ -6,7 +5,6 @@ const nextConfig = {
   // Configure `pageExtensions` to include markdown and MDX files
   pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
 
-  // Optionally, add any other Next.js config below
   images: {
     remotePatterns: [
       {
@@ -23,7 +21,6 @@ const nextConfig = {
       {
         protocol: "https",
         hostname: "battlecompare-stock-symbols.s3.amazonaws.com",
-        // pathname: "/symbol/**",
       },
       {
         protocol: "https",
@@ -41,10 +38,12 @@ const withMDX = createMDX({
     remarkPlugins: [],
     rehypePlugins: [],
   },
-  // Add markdown plugins here, as desired
 });
  
-// Merge MDX config with Next.js config
-export default withMDX(nextConfig)
+export default withMDX(nextConfig);
 
-// // https://media0.giphy.com/media/YmUzSPKT2X0DC/giphy.gif?cid=d35af2d4basq2df0m4d59hw1y09wblunr3wt1sl80nww5bsz&ep=v1_gifs_random&rid=giphy.gif&ct=g
+// Only wire OpenNext bindings during local `next dev` — skip during build/CI.
+if (process.env.NODE_ENV === "development") {
+  const { initOpenNextCloudflareForDev } = await import("@opennextjs/cloudflare");
+  initOpenNextCloudflareForDev();
+}

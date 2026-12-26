@@ -1,6 +1,7 @@
 {
-  "short_name": "Battle Compare",
-  "name": "Battle Compare",
+  "short_name": "ShareOff",
+  "name": "ShareOff",
+  "description": "Which stock has the higher share price? Play Higher or Lower with NASDAQ or Indian stocks.",
   "icons": [
     {
       "src": "favicon.ico",
@@ -16,10 +17,20 @@
       "src": "logo512.png",
       "type": "image/png",
       "sizes": "512x512"
+    },
+    {
+      "src": "android-chrome-192x192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "android-chrome-512x512.png",
+      "type": "image/png",
+      "sizes": "512x512"
     }
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#2563eb",
-  "background_color": "#ffffff"
+  "theme_color": "#5741d9",
+  "background_color": "#f5f5fc"
 }

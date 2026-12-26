@@ -47,7 +47,7 @@ We all make dumb mistakes (like off-by-one errors or typos). Automated tests cat
 
 
 **Bonus Reality Check:**  
-Imagine launching [BattleCompare’s new game mode](https://battlecompare.vercel.app/game/indian-stocks/indian-brands) without tests. A single price calculation bug could tank the whole experience. But with tests in place? You’re bulletproof.
+Imagine launching [ShareOff’s new game mode](/game/indian-stocks/indian-brands) without tests. A single price calculation bug could tank the whole experience. But with tests in place? You’re bulletproof.
 
 So, next time you hit that line of code, think of tests as your *debugging time machine*. You’ll thank yourself later. Ready to dive in? I’ve got your back with testing frameworks, best practices, and all that jazz. Let’s go! 🚀
 

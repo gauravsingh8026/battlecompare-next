@@ -10,7 +10,7 @@ Alright, looks like things are rolling fast! Here’s how I’d prioritize your 
 
 ### **2. Post the Testing Challenge Blog on Dev Community**
 - **Why Now?** You’re riding the momentum from this challenge. Striking while the iron’s hot means you’ll capture the energy and ideas fresh in your mind.
-- **Bonus:** Sharing it can drive some dev traffic to BattleCompare, plus you get feedback from the community on testing practices.
+- **Bonus:** Sharing it can drive some dev traffic to ShareOff, plus you get feedback from the community on testing practices.
 
 ---
 
@@ -30,8 +30,8 @@ Alright, looks like things are rolling fast! Here’s how I’d prioritize your 
 
 ---
 
-### **6. Design Blog Section in BattleCompare**
-- **Why Later?** Since the MDX setup is already complete and tested, this feels like a creative/design task that can be slotted in after the more urgent improvements and optimizations. Plus, once you’ve posted the first blog on Dev Community, you can reuse and cross-post it to your BattleCompare blog.
+### **6. Design Blog Section in ShareOff**
+- **Why Later?** Since the MDX setup is already complete and tested, this feels like a creative/design task that can be slotted in after the more urgent improvements and optimizations. Plus, once you’ve posted the first blog on Dev Community, you can reuse and cross-post it to your ShareOff blog.
 
 ---
 
@@ -41,7 +41,7 @@ Alright, looks like things are rolling fast! Here’s how I’d prioritize your 
 3. **Start Writing Tests for New Code**
 4. **Company Logo Optimization**
 5. **Discuss and Replace FMP with Yahoo Finance**
-6. **Design Blog Section in BattleCompare**
+6. **Design Blog Section in ShareOff**
 
 ---
 

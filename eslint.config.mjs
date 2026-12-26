@@ -9,6 +9,12 @@ const compat = new FlatCompat({
   baseDirectory: __dirname,
 });
 
-const eslintConfig = [...compat.extends("next/core-web-vitals")];
+/** @type {import("eslint").Linter.Config[]} */
+const eslintConfig = [
+  ...compat.extends("next/core-web-vitals"),
+  {
+    ignores: [".next/**", ".open-next/**", "node_modules/**", "coverage/**"],
+  },
+];
 
 export default eslintConfig;

@@ -1,7 +1,7 @@
 import Login from "../ui/Login";
 export async function generateMetadata({ params }) { 
     return {
-        title: "Login | BattleCompare",
+        title: "Login | ShareOff",
         robots: "noindex, nofollow",
     };
 }

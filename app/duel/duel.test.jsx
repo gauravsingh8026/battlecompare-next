@@ -39,7 +39,7 @@ test("a guest can join, poll, guess, refresh, and see the result", async () => {
     page.unmount();
     await act(async () => { render(<DuelPage />); });
     expect(screen.getByText("You win")).toBeInTheDocument();
-    expect(sessionStorage.getItem("battlecompare:duel")).toBeNull();
+    expect(sessionStorage.getItem("shareoff:duel")).toBeNull();
   } finally {
     global.fetch = originalFetch;
     AbortSignal.timeout = originalTimeout;
