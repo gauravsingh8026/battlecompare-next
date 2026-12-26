@@ -30,7 +30,7 @@ export async function GET(request) {
               fontFamily: 'system-ui',
             }}
           >
-            BattleCompare - Stock Price Game
+            ShareOff - Stock Price Game
           </div>
         ),
         { ...size }

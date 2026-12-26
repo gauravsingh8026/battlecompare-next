@@ -31,7 +31,7 @@ export const variantLabels = {
     "indian-brands": "Everyday brands",
 };
 
-export const MODE_COOKIE = "battlecompare-mode";
+export const MODE_COOKIE = "shareoff-mode";
 
 export function rememberedMode(value) {
     for (const game of gameVarinats) {

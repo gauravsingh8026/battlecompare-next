@@ -47,8 +47,11 @@ export default function StockSession({ game, variant, initialSymbols, firstCompa
           </div>
           {process.env.NEXT_PUBLIC_GIPHY_KEY && <GiphyGif score={result.correct} />}
           <p className={styles.hint}>Share your run</p>
-          <ShareButtons url={`${window.location.origin}/game/${mode}`}
-            title={`I got ${result.correct} correct with a best streak of ${result.bestStreak} on BattleCompare!`} />
+          <ShareButtons
+            showXLabel
+            url={`${window.location.origin}/game/${mode}`}
+            title={`I got ${result.correct} correct with a best streak of ${result.bestStreak} on ShareOff!`}
+          />
         </section>
       )}
     </div>

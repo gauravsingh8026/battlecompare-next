@@ -44,8 +44,8 @@ export default function Header() {
   return (
     <header className={styles.header}>
       <nav className={styles.nav} aria-label="Main">
-        <Link href="/" prefetch={false} className={styles.brand} aria-label="BattleCompare home">
-          <span><TrendingUp size={24} strokeWidth={3} /></span>BattleCompare
+        <Link href="/" prefetch={false} className={styles.brand} aria-label="ShareOff home">
+          <span><TrendingUp size={24} strokeWidth={3} /></span>ShareOff
         </Link>
         {playing ? (
           <Link className={styles.duelLink} href="/duel">

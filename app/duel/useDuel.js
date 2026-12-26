@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-const KEY = "battlecompare:duel";
+const KEY = "shareoff:duel";
 
 export function useDuel() {
   const ticket = useRef(null);

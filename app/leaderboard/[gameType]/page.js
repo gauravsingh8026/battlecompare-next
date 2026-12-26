@@ -3,29 +3,33 @@ import Leaderboard from "@/app/ui/Leaderboard";
 import { gameVarinats } from "@/services/gameVariants";
 import { collection, query, orderBy, getDocs } from "firebase/firestore";
 import { db } from "@/services/firebase";
+import { siteUrl, SITE_NAME, TWITTER_SITE } from "@/utils/site";
+
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }) {
   const { gameType } = await params;
   const game = gameVarinats.find((game) => game.path === gameType);
 
   const gameTitle = game.good_name || "Stock Market Game";
+  const pageUrl = siteUrl(`/leaderboard/${gameType}`);
 
   return {
-    title: `${gameTitle} - Leaderboard | BattleCompare`,
+    title: `${gameTitle} - Leaderboard | ${SITE_NAME}`,
     description: `Check out the top players in the ${gameTitle}. Compete and climb the leaderboard!`,
     keywords: `NASDAQ leaderboard, stock market ranking, top players, stock market challenge`,
     openGraph: {
       title: `${gameTitle} - Leaderboard`,
       description: `See who tops the leaderboard in ${gameTitle}. Can you beat the high scores?`,
-      url: `https://battlecompare.vercel.app/leaderboard/${gameType}`,
-      siteName: "BattleCompare",
+      url: pageUrl,
+      siteName: SITE_NAME,
       type: "website",
       images: [
         {
-          url: "https://battlecompare.vercel.app/assets/leaderboard.png",
+          url: siteUrl("/assets/leaderboard.png"),
           width: 1200,
           height: 630,
-          alt: "BattleCompare - Stock Market Trivia",
+          alt: `${SITE_NAME} - Stock Market Trivia`,
         },
       ],
     },
@@ -33,8 +37,8 @@ export async function generateMetadata({ params }) {
       card: "summary_large_image",
       title: `${gameTitle} - Leaderboard`,
       description: `Compete in ${gameTitle} and make it to the top!`,
-      site: "@ICoderGaurav",
-      images: ["https://battlecompare.vercel.app/assets/leaderboard.png"],
+      site: TWITTER_SITE,
+      images: [siteUrl("/assets/leaderboard.png")],
     },
   };
 }

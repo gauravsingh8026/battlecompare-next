@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import { gameVarinats, variantLabels } from "@/services/gameVariants";
 import StockRound from "@/app/ui/StockRound";
+import { OG_IMAGE_PATH, SITE_NAME, TWITTER_SITE, siteUrl } from "@/utils/site";
+
 export async function generateMetadata({ params }) {
   const { gamePath, variant } = await params;
   const game = gameVarinats.find((game) => game.path === gamePath);
@@ -8,25 +10,25 @@ export async function generateMetadata({ params }) {
   if (!game?.variants.includes(variant)) notFound();
   const gameTitle = game.good_name;
   const difficultyTitle = variantLabels[variant];
+  const pageUrl = siteUrl(`/game/${gamePath}/${variant}`);
 
   return {
-    title: `${gameTitle} - ${difficultyTitle} | BattleCompare`,
+    title: `${gameTitle} - ${difficultyTitle} | ${SITE_NAME}`,
     description: `Play the ${gameTitle} in ${difficultyTitle}. Test your stock market knowledge and guess stock prices!`,
     keywords: `NASDAQ game, stock price guessing, ${difficultyTitle}, financial education, investment games`,
-    // canonical: `https://battlecompare.vercel.app/game/${gamePath}`,
-    canonicalUrl: `https://battlecompare.vercel.app/game/${gamePath}`,
+    alternates: { canonical: siteUrl(`/game/${gamePath}/${variant}`) },
     openGraph: {
       title: `${gameTitle} - ${difficultyTitle}`,
       description: `Challenge yourself in ${difficultyTitle} mode and guess stock prices correctly!`,
-      url: `https://battlecompare.vercel.app/game/${gamePath}/${variant}`,
-      siteName: "BattleCompare",
+      url: pageUrl,
+      siteName: SITE_NAME,
       type: "website",
       images: [
         {
-          url: "https://battlecompare.vercel.app/assets/game-play.png",
+          url: OG_IMAGE_PATH,
           width: 1200,
           height: 630,
-          alt: "BattleCompare - Stock Market Trivia",
+          alt: `${SITE_NAME} - Stock Market Trivia`,
         },
       ],
     },
@@ -34,8 +36,8 @@ export async function generateMetadata({ params }) {
       card: "summary_large_image",
       title: `${gameTitle} - ${difficultyTitle}`,
       description: `Can you guess the stock prices correctly? Play now!`,
-      site: "@ICoderGaurav",
-      images: ["https://battlecompare.vercel.app/assets/game-play.png"],
+      site: TWITTER_SITE,
+      images: [OG_IMAGE_PATH],
     },
   };
 }
