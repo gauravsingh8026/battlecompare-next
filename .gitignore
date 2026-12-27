@@ -49,3 +49,5 @@ firebase-debug.log
 firestore-debug.log
 .firebase/logs/vsce-debug.log
 .vscode/*
+.cursor/*
+.vercel/*
