@@ -73,18 +73,24 @@ export default async function LeaderboardPageWrapper({ params }) {
   const defaultVariant = game.variants[0]; // Fetch data for the first variant
   let initialLeaderboardData = [];
 
-  try {
-    // await new Promise((resolve) => setTimeout(resolve, 10000));
-    const scoresRef = collection(db, "leaderboards", game.key, defaultVariant);
-    const scoresQuery = query(scoresRef, orderBy("score", "desc"));
-    const snapshot = await getDocs(scoresQuery);
+  // The browser Firestore SDK can leave its connection open after a server read.
+  // On Workers that keeps the request alive until the runtime cancels it.
+  // The client leaderboard already subscribes with onSnapshot.
+  const onWorkers = globalThis.navigator?.userAgent === "Cloudflare-Workers";
+  if (!onWorkers) {
+    try {
+      // await new Promise((resolve) => setTimeout(resolve, 10000));
+      const scoresRef = collection(db, "leaderboards", game.key, defaultVariant);
+      const scoresQuery = query(scoresRef, orderBy("score", "desc"));
+      const snapshot = await getDocs(scoresQuery);
 
-    initialLeaderboardData = snapshot.docs.map((doc) => ({
-      id: doc.id,
-      ...doc.data(),
-    }));
-  } catch (error) {
-    console.error("Failed to fetch initial leaderboard:", error);
+      initialLeaderboardData = snapshot.docs.map((doc) => ({
+        id: doc.id,
+        ...doc.data(),
+      }));
+    } catch (error) {
+      console.error("Failed to fetch initial leaderboard:", error);
+    }
   }
   
 

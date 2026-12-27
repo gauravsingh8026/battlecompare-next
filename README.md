@@ -168,7 +168,7 @@ export, so Pages fails with a missing `out` directory.
 
 1. In **Workers & Pages**, create or open a **Worker** (not a static Pages project)
    and connect this GitHub repo. Production branch: `main`.
-2. Worker name should match `wrangler.jsonc` (`battlecompare-next`), or update that `name`.
+2. Worker name should match `wrangler.jsonc` (`shareoff`), or update that `name` and the `WORKER_SELF_REFERENCE` service together.
 3. Build command: `npm run cf-build`. Deploy command: `npx wrangler deploy`. Preview command: `npx wrangler preview`.
 4. Add **build** variables from `.env.example`, especially `NEXT_PUBLIC_SITE_URL`
    and the `NEXT_PUBLIC_FIREBASE_*` keys. Also add the same values as Worker

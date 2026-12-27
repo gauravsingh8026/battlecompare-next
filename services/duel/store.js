@@ -1,6 +1,3 @@
-import { cert, getApps, initializeApp } from "firebase-admin/app";
-import { getFirestore } from "firebase-admin/firestore";
-
 // Local development uses a single process. Serialize transactions and commit
 // only after every read and game rule has succeeded.
 function localTransaction(work) {
@@ -21,17 +18,16 @@ function localTransaction(work) {
   return result;
 }
 
-export function transaction(work) {
-  if (process.env.NODE_ENV === "test") return localTransaction(work);
-  const config = process.env.FIREBASE_ADMIN_SERVICE_ACCOUNT;
-  if (!config && !process.env.FIRESTORE_EMULATOR_HOST) {
-    if (process.env.NODE_ENV !== "production") return localTransaction(work);
-    throw new Error("Shared matchmaking is not configured");
-  }
+function runsOnCloudflareWorkers() {
+  return globalThis.navigator?.userAgent === "Cloudflare-Workers";
+}
 
+async function adminTransaction(config, work) {
+  const { cert, getApps, initializeApp } = await import("firebase-admin/app");
+  const { getFirestore } = await import("firebase-admin/firestore");
   const app = getApps().find((item) => item.name === "duels") || initializeApp(
     config ? { credential: cert(JSON.parse(config)) } : { projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID },
-    "duels"
+    "duels",
   );
   const db = getFirestore(app);
   const docs = db.collection("privateDuels");
@@ -43,4 +39,23 @@ export function transaction(work) {
     },
     set: (id, data) => tx.set(docs.doc(id), data),
   }));
+}
+
+export async function transaction(work) {
+  if (process.env.NODE_ENV === "test") return localTransaction(work);
+  const config = process.env.FIREBASE_ADMIN_SERVICE_ACCOUNT;
+  if (!config && !process.env.FIRESTORE_EMULATOR_HOST) {
+    if (process.env.NODE_ENV !== "production") return localTransaction(work);
+    throw new Error("Shared matchmaking is not configured");
+  }
+
+  // firebase-admin cannot load inside a Worker: its Firestore client evaluates
+  // protobuf descriptors with `new Function()`, which the runtime rejects.
+  if (runsOnCloudflareWorkers()) {
+    if (!config) throw new Error("Shared matchmaking is not configured");
+    const { restTransaction } = await import("./firestore-rest");
+    return restTransaction(JSON.parse(config), work);
+  }
+
+  return adminTransaction(config, work);
 }
