@@ -17,7 +17,7 @@
   "services": [
     {
       "binding": "WORKER_SELF_REFERENCE",
-      "service": "battlecompare-next"
+      "service": "shareoff"
     }
   ],
   "images": {
